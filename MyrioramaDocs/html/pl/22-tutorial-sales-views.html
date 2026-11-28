@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprzedaż 4: Widoki i przestawianie – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/22-tutorial-sales-views.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li class="current"><a href="22-tutorial-sales-views.html" aria-current="page">Sprzedaż 4: Widoki i przestawianie</a>
+<ol class="onpage">
+<li><a href="#sales-second-view">Utwórz drugi widok</a></li>
+<li><a href="#sales-measure-pages">Pokaż jedną miarę naraz</a></li>
+<li><a href="#sales-hide-item">Ukryj produkt</a></li>
+<li><a href="#sales-sort">Posortuj produkty</a></li>
+<li><a href="#sales-note">Napisz notatkę</a></li>
+<li><a href="#sales-switch-views">Przełączaj między widokami</a></li>
+</ol>
+</li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-views"><a name="tutorial-sales-views"></a>Sprzedaż 4: Widoki i przestawianie</h1>
+<p>Widok to jeden układ danych arkusza. W tej lekcji zostawiasz pełną tabelę w jednym widoku i tworzysz drugi widok, który pokazuje tylko przychód. Zacznij od modelu Sprzedaż z lekcji <a href="21-tutorial-sales-groups.html">Grupy i podsumowania</a>.</p>
+<h2 id="sales-second-view"><a name="sales-second-view"></a>Utwórz drugi widok</h2>
+<p>Nowy widok powstaje jako kopia pokazywanego widoku.</p>
+<ol>
+<li>Wybierz polecenie Create &gt; View. W oknie pojawia się kopia widoku, View2. Na pasku bocznym pod wierszem Sprzedaż są teraz widoki View1 i View2.</li>
+<li>Na pasku bocznym zaznacz View1 i naciśnij Return. Otwiera się pole nazwy.</li>
+<li>Naciśnij Command-A, wpisz <code>Według produktu</code> i naciśnij Return.</li>
+<li>Zaznacz View2 i naciśnij Return.</li>
+<li>Naciśnij Command-A, wpisz <code>Przychód</code> i naciśnij Return.</li>
+</ol>
+<p>Pasek boczny pokazuje teraz pod Sprzedaż widoki Według produktu i Przychód, a okno pokazuje Przychód.</p>
+<h2 id="sales-measure-pages"><a name="sales-measure-pages"></a>Pokaż jedną miarę naraz</h2>
+<ol>
+<li>Kliknij kafelek Miara z klawiszem Control i wybierz Move to Pages. Tabela ma teraz jeden wiersz na każdy produkt, a menu podręczne obok kafelka Miara pokazuje Sztuki.</li>
+<li>Wybierz Przychód z menu podręcznego obok kafelka Miara.</li>
+</ol>
+<p>Tabela pokazuje przychód każdego produktu w każdym kwartale i sumę roczną.</p>
+<h2 id="sales-hide-item"><a name="sales-hide-item"></a>Ukryj produkt</h2>
+<p>Ukrywanie usuwa elementy z widoku, nie z modelu.</p>
+<ol>
+<li>Kliknij nazwę wiersza Kakao.</li>
+<li>Wybierz polecenie Worksheet &gt; Hide Items. Wiersz Kakao znika z tego widoku, a znacznik pokazuje, gdzie był. Formuły nadal go liczą, a widok Według produktu nadal go pokazuje.</li>
+<li>Wybierz polecenie Worksheet &gt; Show All.</li>
+</ol>
+<p>Wiersz Kakao wraca.</p>
+<h2 id="sales-sort"><a name="sales-sort"></a>Posortuj produkty</h2>
+<p>Sortowanie zmienia kolejność elementów we wszystkich widokach.</p>
+<ol>
+<li>Kliknij nazwę wiersza Kawa, a potem kliknij nazwę wiersza Kakao z klawiszem Shift. Trzy produkty są zaznaczone.</li>
+<li>Wybierz polecenie Worksheet &gt; Sort Items….</li>
+<li>W Sort by zaznacz Item names. Order ma już wartość Ascending.</li>
+<li>Kliknij Sort.</li>
+</ol>
+<p>Wiersze to teraz Herbata, Kakao i Kawa.</p>
+<h2 id="sales-note"><a name="sales-note"></a>Napisz notatkę</h2>
+<p>Każdy widok ma notatkę na twoje uwagi.</p>
+<ol>
+<li>Wybierz polecenie View &gt; Show Inspector.</li>
+<li>Kliknij Notes u góry inspektora.</li>
+<li>Kliknij pole notatki i wpisz <code>Przychód według produktu, przed podatkiem.</code></li>
+<li>Kliknij komórkę tabeli.</li>
+</ol>
+<p>Notatka jest przechowywana razem z widokiem Przychód.</p>
+<h2 id="sales-switch-views"><a name="sales-switch-views"></a>Przełączaj między widokami</h2>
+<ol>
+<li>Na pasku bocznym kliknij Według produktu. Okno znów pokazuje pełną tabelę, ze wszystkimi trzema miarami w wierszach. Produkty są w nowej kolejności – Herbata, Kakao i Kawa – bo sortowanie zmienia każdy widok. Notatka widoku Przychód nie jest tu pokazywana; każdy widok ma własną.</li>
+<li>Kliknij Przychód na pasku bocznym.</li>
+</ol>
+<p>Okno znów pokazuje widok przychodu.</p>
+<p>Model ma teraz dwa widoki tych samych danych. W następnej lekcji, <a href="23-tutorial-sales-presentation.html">Prezentacja z wykresem</a>, umieszczasz przychód na stronie.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="21-tutorial-sales-groups.html"><span>Poprzedni</span> Sprzedaż 3: Grupy i podsumowania</a>
+<a class="next" rel="next" href="23-tutorial-sales-presentation.html"><span>Następny</span> Sprzedaż 5: Prezentacja z wykresem</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

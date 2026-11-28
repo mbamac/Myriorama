@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozwiązywanie problemów – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/15-troubleshooting.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li class="current"><a href="15-troubleshooting.html" aria-current="page">Rozwiązywanie problemów</a>
+<ol class="onpage">
+<li><a href="#name-messages">Nazwy</a></li>
+<li><a href="#item-messages">Elementy i kategorie</a></li>
+<li><a href="#group-messages">Grupy</a></li>
+<li><a href="#view-messages">Widoki i arkusze</a></li>
+<li><a href="#data-messages">Dane i obliczenia</a></li>
+<li><a href="#formula-messages">Komunikaty o formułach</a></li>
+<li><a href="#format-messages">Formaty</a></li>
+<li><a href="#file-messages">Pliki</a></li>
+<li><a href="#chart-messages">Wykresy</a></li>
+<li><a href="#hints">Inne komunikaty i podpowiedzi</a></li>
+</ol>
+</li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="troubleshooting"><a name="troubleshooting"></a>Rozwiązywanie problemów</h1>
+<p>Myriorama mówi, dlaczego czegoś nie zrobiła albo na co spojrzeć po zmianie. Większość komunikatów pojawia się na pasku stanu; gdy otwarte jest okno dialogowe, jego komunikaty pojawiają się w tym oknie. Gdy zmianę można cofnąć, obok komunikatu na pasku stanu pojawia się przycisk Undo. Ten rozdział wymienia komunikaty, ich przyczyny i to, co zrobić. W komunikatach poniżej wielokropek (…), w cudzysłowie lub bez, oznacza tekst, który wstawia Myriorama, np. nazwę, funkcję albo listę arkuszy.</p>
+<h2 id="name-messages"><a name="name-messages"></a>Nazwy</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Przyczyna</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The name “…” is already used by another item or category.</td>
+<td>Nazwy używa kategoria albo element lub grupa w innym miejscu arkusza.</td>
+<td>Wybierz inną nazwę. Elementy w różnych grupach tej samej kategorii mogą mieć tę samą nazwę.</td>
+</tr>
+<tr>
+<td>A name can’t be empty.</td>
+<td>Nazwa została wyczyszczona.</td>
+<td>Wpisz nazwę albo naciśnij Esc.</td>
+</tr>
+<tr>
+<td>A name can’t contain line breaks.</td>
+<td>Nazwa zawiera podział wiersza.</td>
+<td>Usuń podział wiersza.</td>
+</tr>
+<tr>
+<td>The name “…” is already used by another worksheet.</td>
+<td>Nazwy arkuszy muszą być niepowtarzalne.</td>
+<td>Wybierz inną nazwę.</td>
+</tr>
+<tr>
+<td>The name “…” is already used by another view of this worksheet.</td>
+<td>Nazwy widoków muszą być niepowtarzalne w obrębie arkusza.</td>
+<td>Wybierz inną nazwę.</td>
+</tr>
+<tr>
+<td>Another part of the model is named “…”.</td>
+<td>Tę nazwę ma już prezentacja albo – przy zmianie nazwy prezentacji – arkusz.</td>
+<td>Wybierz inną nazwę.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="item-messages"><a name="item-messages"></a>Elementy i kategorie</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Przyczyna</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A category must keep at least one item.</td>
+<td>Próba usunięcia wszystkich elementów kategorii.</td>
+<td>Zostaw jeden element. Żeby usunąć kategorię, usuń wszystkie elementy poza jednym, a potem usuń kategorię.</td>
+</tr>
+<tr>
+<td>Deleted 1 cell with data. / Deleted … cells with data.</td>
+<td>Usunięte elementy lub grupa miały komórki z danymi.</td>
+<td>Kliknij Undo, jeśli usunięcie było niezamierzone.</td>
+</tr>
+<tr>
+<td>A worksheet can have at most 12 categories.</td>
+<td>Arkusz ma 12 kategorii.</td>
+<td>Użyj zamiast tego elementów istniejącej kategorii.</td>
+</tr>
+<tr>
+<td>An area can hold at most 4 categories.</td>
+<td>Obszar wierszy, kolumn lub stron ma już cztery kategorie.</td>
+<td>Najpierw przenieś kategorię do innego obszaru.</td>
+</tr>
+<tr>
+<td>A worksheet must keep at least one category.</td>
+<td>Próba usunięcia ostatniej kategorii.</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Delete all items but one before deleting the category.</td>
+<td>Kategoria ma więcej niż jeden element.</td>
+<td>Usuwaj jej elementy, aż zostanie jeden.</td>
+</tr>
+<tr>
+<td>Rows and columns with data are not removed.</td>
+<td>Przeciągnięcie wstecz nad elementami z danymi w siatce arkusza.</td>
+<td>Jeśli chcesz je usunąć, najpierw wyczyść dane.</td>
+</tr>
+<tr>
+<td>Drag to add or remove items</td>
+<td>Podpowiedź, gdy wskaźnik jest nad siatką arkusza.</td>
+<td>Zobacz <a href="03-data.html#adding-items">Dodawanie elementów</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="group-messages"><a name="group-messages"></a>Grupy</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Przyczyna</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only items next to each other in one group can be grouped.</td>
+<td>Zaznaczone elementy nie sąsiadują ze sobą w jednej grupie.</td>
+<td>Zaznacz ciąg sąsiednich elementów albo najpierw przenieś je obok siebie.</td>
+</tr>
+<tr>
+<td>Groups can be nested at most 8 levels deep.</td>
+<td>Nowa grupa byłaby dziewiątym poziomem.</td>
+<td>Utwórz mniej poziomów grup.</td>
+</tr>
+<tr>
+<td>A group summary can’t be moved into another group.</td>
+<td>Próba przeniesienia podsumowania.</td>
+<td>Przenieś zamiast tego pozostałe elementy.</td>
+</tr>
+<tr>
+<td>Add a group summary before collapsing the group.</td>
+<td>Zwijają się tylko grupy z podsumowaniem.</td>
+<td>Najpierw wybierz Worksheet &gt; Add Group Summary…</td>
+</tr>
+<tr>
+<td>The group already has a summary.</td>
+<td>Grupa ma najwyżej jedno podsumowanie.</td>
+<td>–</td>
+</tr>
+<tr>
+<td>Select the name of a group first.</td>
+<td>Polecenie grupy wymaga zaznaczonej nazwy grupy.</td>
+<td>Kliknij nazwę grupy.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="view-messages"><a name="view-messages"></a>Widoki i arkusze</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Przyczyna</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A model must keep at least one worksheet.</td>
+<td>Próba usunięcia ostatniego arkusza.</td>
+<td>–</td>
+</tr>
+<tr>
+<td>A view must show at least one item of each category.</td>
+<td>Ukrycie zostawiłoby w widoku kategorię bez elementów.</td>
+<td>Ukryj mniej elementów.</td>
+</tr>
+<tr>
+<td>A worksheet can have at most 16 views.</td>
+<td>Arkusz ma 16 widoków.</td>
+<td>Usuń niepotrzebny widok.</td>
+</tr>
+<tr>
+<td>Hotviews and charts of the deleted view became pictures.</td>
+<td>Usunięto widok albo arkusz pokazywany w prezentacjach.</td>
+<td>Kliknij Undo, żeby odzyskać widok razem z działającymi hotviewami i wykresami.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-messages"><a name="data-messages"></a>Dane i obliczenia</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Przyczyna</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This value overrides a calculated value.</td>
+<td>Wpisano wartość w komórce, którą liczy formuła.</td>
+<td>Kliknij Undo, żeby przywrócić obliczoną wartość.</td>
+</tr>
+<tr>
+<td>Pasted values cover calculated values.</td>
+<td>Wklejone komórki są liczone przez formuły.</td>
+<td>Kliknij Undo, jeśli chcesz zachować wyniki.</td>
+</tr>
+<tr>
+<td>Filled values cover calculated values.</td>
+<td>Data Fill wypełniło komórki liczone przez formuły.</td>
+<td>Kliknij Undo, jeśli chcesz zachować wyniki.</td>
+</tr>
+<tr>
+<td>Only the cells that fit in the worksheet were pasted.</td>
+<td>Skopiowany blok jest większy niż miejsce od zaznaczenia.</td>
+<td>Kliknij Undo, dodaj elementy i wklej ponownie albo wklej w innym miejscu.</td>
+</tr>
+<tr>
+<td>Some cells were left out: the other categories have different numbers of items.</td>
+<td>Wklejono elementy razem z ich komórkami, a pozostałe kategorie celu mają różne liczby elementów.</td>
+<td>Sprawdź wklejone komórki albo kliknij Undo.</td>
+</tr>
+<tr>
+<td>Copied cells can’t be pasted as items. Select a cell to paste cells.</td>
+<td>Wklejono komórki lub formuły przy zaznaczonych nazwach elementów.</td>
+<td>Zaznacz komórkę i wklej ponownie.</td>
+</tr>
+<tr>
+<td>Start must be a number, a date or a time. (także Step, End)</td>
+<td>Nie da się odczytać pola Data Fill.</td>
+<td>Popraw pole.</td>
+</tr>
+<tr>
+<td>To fill times, enter the step as a time, such as 0:30.</td>
+<td>Start jest czasem, a Step nie.</td>
+<td>Wpisz krok jako czas.</td>
+</tr>
+<tr>
+<td>Item names can’t be filled with times.</td>
+<td>Próba wypełnienia nazw elementów czasami.</td>
+<td>Użyj liczb albo dat.</td>
+</tr>
+<tr>
+<td>A geometric fill needs a start and a step other than 0.</td>
+<td>Start albo Step ma wartość 0 przy Geometric.</td>
+<td>Zmień Start albo Step.</td>
+</tr>
+<tr>
+<td>Cells depend on each other in …</td>
+<td>Formuły tworzą cykl w wymienionych arkuszach. To podpowiedź przycisku z okrężnymi strzałkami na pasku stanu.</td>
+<td>Kliknij przycisk, żeby przejść do formuły; zobacz <a href="04-formulas.html#circular-references">Odwołania cykliczne</a>.</td>
+</tr>
+<tr>
+<td>Some formulas have errors or warnings</td>
+<td>Formuła ma stan Error albo Mismatch. To podpowiedź trójkąta ostrzegawczego na pasku stanu.</td>
+<td>Kliknij trójkąt, żeby przejść do pierwszej takiej formuły.</td>
+</tr>
+<tr>
+<td>Results are out of date</td>
+<td>Przeliczanie jest ręczne, a dane się zmieniły. To podpowiedź wyróżnionego przycisku Calc.</td>
+<td>Kliknij Calc.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="formula-messages"><a name="formula-messages"></a>Komunikaty o formułach</h2>
+<p>Te komunikaty pojawiają się pod linią formuły, gdy jej nie edytujesz. Gdy ustawienie Inline formula errors jest wyłączone, kliknij ikonę stanu linii, żeby zobaczyć komunikat na pasku stanu.</p>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing in this worksheet is named “…”. Did you mean “…”?</td>
+<td>Popraw nazwę albo użyj podpowiedzianej.</td>
+</tr>
+<tr>
+<td>More than one item is named “…”. Write it with its group, like …</td>
+<td>Napisz nazwę razem z grupą, np. <code>Europa.Total</code>.</td>
+</tr>
+<tr>
+<td>There is no function named “…”.</td>
+<td>Popraw nazwę funkcji; zobacz <a href="05-functions.html">Funkcje</a>.</td>
+</tr>
+<tr>
+<td>A closing parenthesis is missing. / There is an extra closing parenthesis.</td>
+<td>Dopasuj do siebie nawiasy otwierające i zamykające.</td>
+</tr>
+<tr>
+<td>A closing quotation mark is missing. / A closing apostrophe is missing. / A closing bracket is missing.</td>
+<td>Dodaj znak zamykający.</td>
+</tr>
+<tr>
+<td>Something is missing after “…”.</td>
+<td>Dokończ formułę za tym miejscem.</td>
+</tr>
+<tr>
+<td>This formula needs an equals sign.</td>
+<td>Zapisz formułę jako <code>lewa strona = prawa strona</code>.</td>
+</tr>
+<tr>
+<td>The left side of a formula must name items or cells.</td>
+<td>Po lewej stronie umieść nazwy elementów, grup, kategorii albo komórek.</td>
+</tr>
+<tr>
+<td>“…” can’t be used here.</td>
+<td>Usuń albo przenieś to, co wymienia komunikat.</td>
+</tr>
+<tr>
+<td>… needs 1 value. / … needs … values. / … needs at least 1 value. / … needs at least … values. / … needs … to … values. / … takes no values.</td>
+<td>Podaj funkcji tyle argumentów, ile pokazuje jej sygnatura.</td>
+</tr>
+<tr>
+<td>… needs a reference to cells as value ….</td>
+<td>Dla tego argumentu podaj nazwę albo zakres, nie liczbę.</td>
+</tr>
+<tr>
+<td>“…” and “…” are both in …; a reference can name only one item from each category.</td>
+<td>Łącz tylko nazwy z różnych kategorii.</td>
+</tr>
+<tr>
+<td>A formula can’t use both PREV and NEXT in the same category.</td>
+<td>Użyj tylko jednego z nich.</td>
+</tr>
+<tr>
+<td>PREV, NEXT and THIS can’t be used after In.</td>
+<td>Usuń słowa pozycji z klauzuli In.</td>
+</tr>
+<tr>
+<td>All position words in a formula must follow the same category.</td>
+<td>Używaj słów pozycji z jedną kategorią albo grupą.</td>
+</tr>
+<tr>
+<td>Only [THIS] or a position number can be used on the left side.</td>
+<td>Zmień lewą stronę.</td>
+</tr>
+<tr>
+<td>Position words can’t be used with another worksheet.</td>
+<td>Usuń słowa pozycji z odwołań do innych arkuszy.</td>
+</tr>
+<tr>
+<td>Put the worksheet name inside the function, like SUM(Retail::B).</td>
+<td>Napisz <code>SUM(Detal::Sprzedaż)</code>, nie <code>Detal::SUM(Sprzedaż)</code>.</td>
+</tr>
+<tr>
+<td>The two sides of this formula cover a different number of items; some cells may show Error or stay empty.</td>
+<td>Spraw, żeby obie strony obejmowały te same elementy, albo zaakceptuj stan Mismatch.</td>
+</tr>
+<tr>
+<td>These cells depend on each other; results are found by repeating the calculation.</td>
+<td>Zobacz <a href="04-formulas.html#circular-references">Odwołania cykliczne</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="format-messages"><a name="format-messages"></a>Formaty</h2>
+<p>Te komunikaty pojawiają się w oknie dialogowym Formats. Zobacz <a href="07-formats-and-styles.html#format-codes">Kody formatów</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This format is already in the list.</td>
+<td>Użyj formatu z listy.</td>
+</tr>
+<tr>
+<td>This format can’t be used.</td>
+<td>Popraw kod.</td>
+</tr>
+<tr>
+<td>A format can have at most three sections.</td>
+<td>Usuń nadmiarowe średniki.</td>
+</tr>
+<tr>
+<td>A backslash must be followed by a character.</td>
+<td>Dodaj znak albo usuń ukośnik wsteczny.</td>
+</tr>
+<tr>
+<td>The quotation mark isn’t closed.</td>
+<td>Dodaj cudzysłów zamykający.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="file-messages"><a name="file-messages"></a>Pliki</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Przyczyna</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This model was made with a newer version of Myriorama.</td>
+<td>Plik pochodzi z nowszej wersji; mówi o tym okno z komunikatem.</td>
+<td>Otwórz go w nowszej wersji.</td>
+</tr>
+<tr>
+<td>This file isn’t a Myriorama model or is damaged.</td>
+<td>Nie da się odczytać pliku.</td>
+<td>Otwórz wcześniej zapisaną kopię, jeśli ją masz.</td>
+</tr>
+<tr>
+<td>The file can’t be opened.</td>
+<td>Import Text nie może odczytać pliku; mówi o tym pasek stanu.</td>
+<td>Sprawdź, czy plik istnieje i czy możesz go czytać.</td>
+</tr>
+<tr>
+<td>The file can’t be read in this encoding.</td>
+<td>Wybrane kodowanie nie pasuje do pliku; okno dialogowe Import Text mówi o tym pod podglądem.</td>
+<td>Wybierz inne kodowanie albo Automatic.</td>
+</tr>
+<tr>
+<td>The file is empty.</td>
+<td>Plik tekstowy nie zawiera danych; mówi o tym okno dialogowe Import Text.</td>
+<td>Wybierz inny plik.</td>
+</tr>
+<tr>
+<td>Some item names were changed to keep them unique.</td>
+<td>Nazwy w importowanym pliku powtarzają się albo są puste; komunikat pojawia się w oknie nowego modelu lub arkusza.</td>
+<td>Sprawdź elementy o zmienionych nazwach.</td>
+</tr>
+<tr>
+<td>The text file couldn’t be saved.</td>
+<td>Export Text nie zdołało zapisać pliku.</td>
+<td>Wybierz inne miejsce albo inną nazwę.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chart-messages"><a name="chart-messages"></a>Wykresy</h2>
+<table>
+<thead>
+<tr>
+<th>Komunikat</th>
+<th>Co zrobić</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A scatter chart needs two series.</td>
+<td>Pojawia się na wykresie. Utwórz wykres z danych z dwiema seriami albo wybierz inny typ wykresu.</td>
+</tr>
+<tr>
+<td>Select one chart to change it.</td>
+<td>Pojawia się na karcie Chart. Zaznacz jeden wykres.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hints"><a name="hints"></a>Inne komunikaty i podpowiedzi</h2>
+<table>
+<thead>
+<tr>
+<th>Tekst</th>
+<th>Gdzie i kiedy</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overlaps formula … / Overlaps formulas …</td>
+<td>Pod linią formuły, gdy Overlap info ma wartość On albo Audit</td>
+<td>Formuły o podanych numerach liczą część tych samych komórek z niższym priorytetem.</td>
+</tr>
+<tr>
+<td>Overlapped by formula … / Overlapped by formulas …</td>
+<td>Pod linią formuły, gdy Overlap info ma wartość On albo Audit</td>
+<td>Formuły o podanych numerach wygrywają w części komórek tej formuły.</td>
+</tr>
+<tr>
+<td>Values entered over results: … (and … more)</td>
+<td>Pod linią formuły, gdy Overlap info ma wartość Audit</td>
+<td>Komórki, w których wpisane wartości przykrywają wyniki formuły.</td>
+</tr>
+<tr>
+<td>Click to change formula priority</td>
+<td>Podpowiedź przycisku Formula Overlap</td>
+<td>Zobacz <a href="04-formulas.html#priority-and-overlap">Priorytet i nakładanie się</a>.</td>
+</tr>
+<tr>
+<td>Click a cell or a name of another category for the sort key; Esc goes back.</td>
+<td>Pasek stanu, po kliknięciu Choose in Grid w oknie dialogowym Sort Items</td>
+<td>Kliknij w tabeli, żeby wybrać klucz.</td>
+</tr>
+<tr>
+<td>Width: …, Height: …, Hide</td>
+<td>Pasek stanu, gdy przeciągasz krawędź nazwy elementu</td>
+<td>Nowy rozmiar; Hide oznacza, że element zostanie ukryty.</td>
+</tr>
+<tr>
+<td>Drag to draw a line. (an oval, a rectangle, a text block)</td>
+<td>Prezentacja, gdy wybrane jest narzędzie rysowania</td>
+<td>Przeciągnij na stronie.</td>
+</tr>
+<tr>
+<td>View not found</td>
+<td>W hotview, którego widoku brakuje</td>
+<td>Widoku tego hotview nie ma.</td>
+</tr>
+<tr>
+<td>Values calculated by formulas aren’t shown.</td>
+<td>Podgląd Quick Look</td>
+<td>Liczenie trwało dłużej niż 2 sekundy. Otwórz model w programie Myriorama, żeby zobaczyć wartości.</td>
+</tr>
+<tr>
+<td>Only part of this view fits on the page.</td>
+<td>Podgląd Quick Look</td>
+<td>Tabela jest większa niż strona podglądu.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="14-keyboard-shortcuts.html"><span>Poprzedni</span> Skróty klawiszowe</a>
+<a class="next" rel="next" href="16-tutorial-budget-first-model.html"><span>Następny</span> Budżet 1: Twój pierwszy model</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

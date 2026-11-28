@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Budget 2: Entering numbers</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-budget-data"><a name="tutorial-budget-data"></a>Budget 2: Entering numbers</h1>
+<p>In this lesson you fill in the budget, add a monthly total, and show the amounts as money. Start with the model Budget from <a href="16-tutorial-budget-first-model.html">Your first model</a>: four rows (Rent, Food, Transport, Fun) and six columns (Jan to Jun).</p>
+<h2 id="budget-fill-rent"><a name="budget-fill-rent"></a>Fill a row with one value</h2>
+<p>Rent is the same every month. Data Fill enters it in all six cells at once.</p>
+<ol>
+<li>Click the cell where Rent and Jan meet.</li>
+<li>Shift-click the cell where Rent and Jun meet. The six cells of the Rent row are selected.</li>
+<li>Choose Worksheet &gt; Data Fill….</li>
+<li>Enter <code>1200</code> in Start and <code>0</code> in Step. Leave End empty.</li>
+<li>Check that Step type is Linear, then click the Fill button.</li>
+</ol>
+<p>Every cell of the Rent row now shows 1200.</p>
+<p>Fill the Transport row the same way:</p>
+<ol>
+<li>Select the six cells of the Transport row, from Jan to Jun.</li>
+<li>Choose Worksheet &gt; Data Fill…, enter <code>120</code> in Start and <code>0</code> in Step, and click the Fill button.</li>
+</ol>
+<p>Every cell of the Transport row now shows 120.</p>
+<h2 id="budget-fill-food"><a name="budget-fill-food"></a>Fill a row with a series</h2>
+<p>Food costs a little more each month. A step of 10 adds 10 from one month to the next.</p>
+<ol>
+<li>Select the six cells of the Food row, from Jan to Jun.</li>
+<li>Choose Worksheet &gt; Data Fill….</li>
+<li>Enter <code>450</code> in Start and <code>10</code> in Step, and click the Fill button.</li>
+</ol>
+<p>The Food row now shows 450, 460, 470, 480, 490, and 500.</p>
+<h2 id="budget-type-fun"><a name="budget-type-fun"></a>Type values</h2>
+<p>Fun changes from month to month, so type the values in.</p>
+<ol>
+<li>Click the cell where Fun and Jan meet.</li>
+<li>Type <code>200</code> and press Tab. The next cell, Fun and Feb, is selected.</li>
+<li>Type <code>150</code> and press Tab.</li>
+<li>Type <code>250</code>, <code>180</code>, and <code>220</code> in the same way, pressing Tab after each.</li>
+<li>Type <code>300</code> and press Return.</li>
+</ol>
+<p>The Fun row now shows 200, 150, 250, 180, 220, and 300.</p>
+<h2 id="budget-total"><a name="budget-total"></a>Add a total</h2>
+<p>Group the four expenses and give the group a total.</p>
+<p><strong>Note:</strong> If Automatic group summary in Myriorama &gt; Settings… is set to anything but None, a new group gets that summary as soon as you create it. In that case set it to None before you start, or skip steps 4 and 5 if it’s set to Total.</p>
+<ol>
+<li>Click the row name Rent, then Shift-click the row name Fun. The four rows are selected.</li>
+<li>Choose Create &gt; Item Group. A new group name appears next to the four rows, selected for typing.</li>
+<li>Type <code>Spending</code> and press Return.</li>
+<li>Choose Worksheet &gt; Add Group Summary….</li>
+<li>Check that Summary is Total, then click Add.</li>
+</ol>
+<p>A new row, Total, appears below Fun. The formula pane below the table shows the formula <code>Spending.Total = GROUPSUM(Spending)</code>.</p>
+<p>The Total row shows 1970, 1930, 2040, 1980, 2030, and 2120. Change any number in the table, and the total follows.</p>
+<h2 id="budget-currency"><a name="budget-currency"></a>Show the amounts as money</h2>
+<p>A number format changes how values look, not the values themselves.</p>
+<ol>
+<li>Click the empty box at the top-left corner of the table, where the row names and the column names meet. All cells are selected.</li>
+<li>Choose Format &gt; Number Format &gt; Currency.</li>
+<li>Choose Format &gt; Number Format &gt; Thousands separator.</li>
+</ol>
+<p>The cells now show amounts in the currency of your region, with two decimal places and thousands separators, such as $1,200.00.</p>
+<h2 id="budget-undo"><a name="budget-undo"></a>Undo a change</h2>
+<p>Changes to the model can be taken back.</p>
+<ol>
+<li>Choose Edit &gt; Undo Change Format, or press Command-Z. The thousands separators disappear, and the cells show amounts such as $1200.00.</li>
+<li>Choose Edit &gt; Redo Change Format, or press Shift-Command-Z. The separators come back.</li>
+</ol>
+<p>You now have a complete budget for one household. In the next lesson, <a href="18-tutorial-budget-third-category.html">Adding a dimension</a>, you split it between two people.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="16-tutorial-budget-first-model.html"><span>Previous</span> Budget 1: Your first model</a>
+<a class="next" rel="next" href="18-tutorial-budget-third-category.html"><span>Next</span> Budget 3: Adding a dimension</a>
+</nav>
+</main>
+</body>
+</html>

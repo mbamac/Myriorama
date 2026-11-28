@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Formulas</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="formulas"><a name="formulas"></a>Formulas</h1>
+<p>A formula calculates cells of a worksheet from other cells, using the names of items, groups, and categories. Formulas belong to the worksheet and are listed in the formula pane; they don’t live in cells.</p>
+<h2 id="writing-a-formula"><a name="writing-a-formula"></a>Writing a formula</h2>
+<ol>
+<li>Select the cells, item names, or category to calculate.</li>
+<li>Press <code>=</code> or <code>+</code>, click New Formula in the toolbar, or choose Create &gt; Formula (Shift-Command-F).</li>
+<li>A new line opens in the formula pane with the name of the selection followed by <code>= </code>, such as <code>Profit = </code>. Type the rest of the formula.</li>
+<li>Press Return.</li>
+</ol>
+<p>Myriorama checks the formula when you press Return and calculates its cells. To write a formula without a selection, click the empty last line of the formula pane. To change a formula, double-click its line or select it and press F2. Press Esc to leave a line without changing it, and Option-Return to start a new line within a long formula.</p>
+<h3 id="pointing"><a name="pointing"></a>Pointing</h3>
+<p>While you type a formula, click a cell, an item name, or a category tile in the data pane to insert its name at the insertion point. Drag across cells to insert a range, Shift-click a cell to extend the pointed cell to a block, Shift-click another name of the same category to point at a range of items, and Shift-click a name of another category right after a pointed name to combine the two. The operators <code>= + - * / ^ &amp; &lt; &gt;</code> typed right after a pointed name get a space on each side.</p>
+<h3 id="formula-bar"><a name="formula-bar"></a>Formula bar</h3>
+<p>While you type, the formula bar at the top of the formula pane offers buttons for the symbols <code>=</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, <code>:</code>, <code>.</code>, <code>,</code>, and <code>( )</code>, and for:</p>
+<ul>
+<li>Functions… — opens a list of functions to search and insert. See <a href="05-functions.html#using-functions">Functions</a>.</li>
+<li>In — starts an <code>In</code> clause at the beginning of the line. See <a href="#in-clause">Limiting a formula</a>.</li>
+<li>This, Next, Prev — insert <code>[THIS]</code>, <code>[NEXT]</code>, and <code>[PREV]</code>. See <a href="#positions">Positions</a>.</li>
+</ul>
+<h2 id="formula-syntax"><a name="formula-syntax"></a>Formula syntax</h2>
+<p><img src="images/04-formula-pane.png" alt="The formula pane of the sample model with two formulas; the selected formula’s cells are marked in the data pane"></p>
+<p>A formula has a left side, an equals sign, and a right side:</p>
+<pre><code>Profit = Sales - Costs
+</code></pre>
+<p>The left side names the cells the formula calculates; the right side says how. The left side must name items, groups, categories, or cells; it can’t be a function or a value. A formula without an equals sign isn’t accepted.</p>
+<h3 id="names"><a name="names"></a>Names</h3>
+<ul>
+<li>Write a name as it is, including spaces: <code>This Year * 1.2</code>. Case doesn’t matter.</li>
+<li>A name containing one of the characters <code>= + * / ^ . [ ] : , ; ( ) &amp; &lt; &gt; " '</code> or the characters <code>//</code>, a name starting with a digit, a space, or a hyphen, and a name with spaces at its ends go in apostrophes: <code>'Sales/East'</code>. A hyphen inside a name needs no apostrophes: <code>Year-End</code>. Write an apostrophe inside such a name twice.</li>
+<li>A group name stands for all its members; a category name stands for all its items.</li>
+<li>When members of different groups share a name, write the name with its group, separated by a period: <code>Europe.Total</code>. A group can be written with its outer groups too: <code>Outer.Inner.Item</code>.</li>
+<li>Join names of different categories with a colon to name the cells where they meet: <code>Sales:January</code>. Each category can appear only once.</li>
+</ul>
+<h3 id="ranges"><a name="ranges"></a>Ranges</h3>
+<p>Two names joined by <code>..</code> stand for all items from the first to the second: <code>January .. March</code>. A group at either end stands for its first or last member.</p>
+<h3 id="positions"><a name="positions"></a>Positions</h3>
+<p>A word or number in brackets after a category or group name stands for an item by its position. Positions can’t follow the name of an item.</p>
+<ul>
+<li><code>[THIS]</code> — the item of the cell being calculated.</li>
+<li><code>[PREV]</code> and <code>[NEXT]</code> — the item before and after it.</li>
+<li><code>[FIRST]</code> and <code>[LAST]</code> — the first and last item.</li>
+<li><code>[n]</code> — the item at position n, counting from 1.</li>
+<li>A word can take an offset: <code>[PREV-1]</code> is two items back, <code>[NEXT+2]</code> three items ahead.</li>
+</ul>
+<p>For example, in a worksheet with the categories <code>Account</code> (items <code>Balance</code>, <code>Income</code>, <code>Expenses</code>) and <code>Month</code>, the formula <code>Balance:Month[THIS] = Balance:Month[PREV] + Income:Month[THIS] - Expenses:Month[THIS]</code> writes a running balance. On the left side only <code>[THIS]</code> and position numbers can be used. A formula can’t use both <code>PREV</code> and <code>NEXT</code> in the same category, and all position words in a formula must refer to the same category or group. Position words can’t be used in an <code>In</code> clause, at the ends of a range, or with another worksheet; position numbers can be used at the ends of a range.</p>
+<h3 id="in-clause"><a name="in-clause"></a>Limiting a formula with In</h3>
+<p>An <code>In</code> clause at the start of a formula, followed by a comma or a semicolon, limits the cells it calculates:</p>
+<pre><code>In Europe, Total = SUM(Planes .. Automobiles)
+</code></pre>
+<p>This formula calculates <code>Total</code> only in the cells of <code>Europe</code>.</p>
+<h3 id="values-and-operators"><a name="values-and-operators"></a>Values and operators</h3>
+<ul>
+<li>Numbers, such as <code>1.5</code>; texts in quotation marks, such as <code>"East"</code>; and the values <code>TRUE</code> (1), <code>FALSE</code> (0), <code>NA</code>, <code>ERR</code>, <code>PI</code>, <code>RAND</code>, <code>NOW</code>, and <code>TODAY</code>.</li>
+<li>Operators, from the lowest to the highest precedence: <code>&amp;</code> (joins texts); <code>#AND#</code> and <code>#OR#</code>; <code>#NOT#</code>; <code>&lt;=</code> and <code>&gt;=</code>; <code>&lt;</code>, <code>&gt;</code>, <code>=</code>, and <code>&lt;&gt;</code>; <code>+</code> and <code>-</code>; <code>*</code> and <code>/</code>; a minus sign before a value; <code>^</code> (power). Use parentheses to change the order.</li>
+<li>Functions, such as <code>SUM(January .. March)</code>. See <a href="05-functions.html">Functions</a>.</li>
+<li><code>//</code> starts a comment that runs to the end of the formula.</li>
+</ul>
+<h3 id="other-worksheets"><a name="other-worksheets"></a>References to other worksheets</h3>
+<p>Write the name of another worksheet of the model followed by <code>::</code> to use its cells: <code>Retail::Sales</code>. Inside a function, put the worksheet name in the argument: <code>SUM(Retail::Sales)</code>. Categories of the two worksheets are matched by name. A worksheet name before <code>::</code> can contain a hyphen, such as <code>Sales-East::Total</code>, when the model has a worksheet with that name; otherwise the hyphen is a minus sign.</p>
+<h2 id="checking-formulas"><a name="checking-formulas"></a>Checking formulas</h2>
+<p>Each formula line shows its state with an icon: Checked, Error, Mismatch, Circular, or Unchecked. See <a href="02-concepts.html#formula">Formula</a> for what they mean. When Inline formula errors is on, a message below a line with a problem says what’s wrong; otherwise, click the icon of the line to see the message in the status bar. See <a href="15-troubleshooting.html#formula-messages">Formula messages</a>.</p>
+<p>When Auto-check formulas is off, formulas you change stay Unchecked and aren’t calculated. To check them, choose Worksheet &gt; Check Formulas (Command-K), which checks the selected formulas, or all formulas when none is selected. Clicking the icon of an unchecked formula checks it.</p>
+<h2 id="priority-and-overlap"><a name="priority-and-overlap"></a>Priority and overlap</h2>
+<p>When two formulas calculate the same cell, the formula with the higher line number wins. To change the priority of a formula, drag its line to another place in the formula pane. The empty last line always stays last.</p>
+<p>When Overlap info is On, lines say which formulas they overlap: Overlaps formula 2, Overlapped by formulas 3, 4. When it’s Audit, lines also list cells where entered values cover the formula’s results. When the selected formula overlaps others, click Formula Overlap in the status bar, or Control-click the line and choose Formula Overlap…. The popover lists the formulas that share cells with it. Drag the handle of the selected formula down to raise its priority, or up to lower it.</p>
+<h2 id="marking-cells"><a name="marking-cells"></a>Marking cells</h2>
+<p>Marking shows which cells a formula calculates. With a formula line selected, choose Worksheet &gt; Mark Cells (Shift-Command-M): the cells the formula calculates are marked in the data pane in the marking color, dark where the formula calculates them and light where another formula or an entered value covers them. With cells selected and no formula selected, choose Worksheet &gt; Mark Formulas to mark the formula lines that calculate those cells.</p>
+<p>When Auto-mark calculated cells is on in the Formulas tab of the inspector, selecting a formula marks its cells without the command. The Formulas tab, with Auto-check formulas, Inline formula errors, and Overlap info, appears while a formula is selected or being typed. When Auto-mark calculating formulas is on in the View tab, shown while no formula is selected, selecting cells marks their formulas. To change the marking color, see <a href="12-settings.html#marking-color">Settings</a>.</p>
+<h2 id="recalculation"><a name="recalculation"></a>Recalculation</h2>
+<p>Myriorama recalculates formulas when their data changes. To recalculate only when you ask, open the Recalc tab of the inspector and set Recalculate to Manually; when results are out of date, the Calc button in the status bar is highlighted. Click Calc or choose Worksheet &gt; Recalculate (Command-=) to recalculate.</p>
+<h3 id="circular-references"><a name="circular-references"></a>Circular references</h3>
+<p>When cells depend on each other, their formulas show Circular and a circular-arrows button appears in the status bar; click it to go to the first such formula. Myriorama repeats the calculation of these cells the number of times set in Iterations in the Recalc tab (1 to 32,767).</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="03-data.html"><span>Previous</span> Working with data</a>
+<a class="next" rel="next" href="05-functions.html"><span>Next</span> Functions</a>
+</nav>
+</main>
+</body>
+</html>

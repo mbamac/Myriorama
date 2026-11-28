@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Trip 3: A budget on another worksheet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-budget"><a name="tutorial-trip-budget"></a>Trip 3: A budget on another worksheet</h1>
+<p>A model can hold several worksheets, and formulas can use the cells of another worksheet. In this lesson you add a worksheet with your planned budget and compare it with what the trip cost. Start with the model Trip from <a href="26-tutorial-trip-days.html">Adding days</a>.</p>
+<h2 id="trip-add-worksheet"><a name="trip-add-worksheet"></a>Add a worksheet</h2>
+<ol>
+<li>Choose Create &gt; Worksheet. A new worksheet appears in the window, with a row named Item A1 and a column named Item B1, and the sidebar lists it as a line that starts with Worksheet2.</li>
+<li>In the sidebar, click the line that starts with Worksheet2 and press Return. A field for the name opens.</li>
+<li>Press Command-A, type <code>Budget</code>, and press Return.</li>
+</ol>
+<p>The sidebar now lists the worksheets Trip and Budget.</p>
+<h2 id="trip-budget-rows"><a name="trip-budget-rows"></a>Name the rows</h2>
+<p>Formulas match the categories of two worksheets by name, and their items by position. The rows of the budget therefore use the category name Expense and the same items, in the same order, as the worksheet Trip.</p>
+<ol>
+<li>Click the tile Category A, type <code>Expense</code>, and press Return.</li>
+<li>Click the row name Item A1, type <code>Hotel</code>, and press Return.</li>
+<li>Press Return, type <code>Meals</code>, and press Return.</li>
+<li>Press Return, type <code>Transport</code>, and press Return.</li>
+<li>Press Return, type <code>Museums</code>, and press Return.</li>
+</ol>
+<h2 id="trip-budget-columns"><a name="trip-budget-columns"></a>Name the columns</h2>
+<ol>
+<li>Click the tile Category B, type <code>Plan</code>, and press Return.</li>
+<li>Click the column name Item B1, type <code>Planned</code>, and press Return.</li>
+<li>Press Return, type <code>Spent</code>, and press Return.</li>
+<li>Press Return, type <code>Left</code>, and press Return.</li>
+</ol>
+<p>The budget has four rows, Hotel to Museums, and three columns: Planned, Spent, and Left.</p>
+<h2 id="trip-planned"><a name="trip-planned"></a>Enter the plan</h2>
+<ol>
+<li>Click the cell where Hotel and Planned meet.</li>
+<li>Type <code>700</code> and press Down Arrow. The cell below is selected.</li>
+<li>Type <code>300</code>, press Down Arrow, type <code>150</code>, press Down Arrow, type <code>100</code>, and press Return.</li>
+</ol>
+<h2 id="trip-spent"><a name="trip-spent"></a>Use the other worksheet</h2>
+<p>To use the cells of another worksheet, write its name followed by two colons. Inside a function, the worksheet name goes inside the parentheses.</p>
+<ol>
+<li>Click the column name Spent.</li>
+<li>Type <code>=</code>. The formula pane shows <code>Spent = </code>.</li>
+<li>Type <code>SUM(Trip::Day)</code> and press Return.</li>
+</ol>
+<p>For each expense, the formula adds up all days of that expense in the worksheet Trip: the category Expense is in both worksheets, so each row takes the expense in the same place in Trip, and <code>Day</code> stands for all its days. The Spent column shows 520, 285, 180, and 90.</p>
+<h2 id="trip-left"><a name="trip-left"></a>Calculate what’s left</h2>
+<ol>
+<li>Click the column name Left.</li>
+<li>Type <code>=</code>. The formula pane shows <code>Left = </code>.</li>
+<li>Type <code>Planned - Spent</code> and press Return.</li>
+</ol>
+<p>The Left column shows 180, 15, -30, and 10. Transport cost 30 more than planned.</p>
+<p>The formula pane shows the formulas of the worksheet shown in the window: the worksheet Budget has its own formulas, and Trip keeps its two. In the next lesson, <a href="28-tutorial-trip-export.html">Exporting and sharing</a>, you work with both worksheets side by side and export the budget.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="26-tutorial-trip-days.html"><span>Previous</span> Trip 2: Adding days</a>
+<a class="next" rel="next" href="28-tutorial-trip-export.html"><span>Next</span> Trip 4: Exporting and sharing</a>
+</nav>
+</main>
+</body>
+</html>

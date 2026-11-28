@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Myriorama · Copyright © 2026 Maciej Bartosiak · SPDX-License-Identifier: GPL-3.0-or-later -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Myriorama Model</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>org.bartosiak.Myriorama.document</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleHelpBookFolder</key>
+	<string>Myriorama.help</string>
+	<key>CFBundleHelpBookName</key>
+	<string>org.bartosiak.Myriorama.help</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Myriorama Model</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.bartosiak.Myriorama.document</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>myriorama</string>
+				</array>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Myriorama View</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.bartosiak.Myriorama.worksheet</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Myriorama Cells and Items</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.bartosiak.Myriorama.clip</string>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Myriorama Presentation Objects</string>
+			<key>UTTypeIdentifier</key>
+			<string>org.bartosiak.Myriorama.objects</string>
+		</dict>
+	</array>
+</dict>
+</plist>

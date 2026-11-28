@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Pliki</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="files"><a name="files"></a>Pliki</h1>
+<h2 id="models"><a name="models"></a>Modele</h2>
+<p>Model jest zapisywany jako jeden plik z rozszerzeniem <code>.myriorama</code>, typu Myriorama Model. Plik zawiera arkusze z ich danymi, formułami, widokami i stylami; prezentacje; ustawienia modelu; twoje kody formatów; zaznaczenie i stronę pokazywaną w każdym widoku oraz widok używany ostatnio. Wyniki formuł nie są przechowywane; Myriorama oblicza je przy otwarciu modelu.</p>
+<p>Używaj standardowych poleceń menu File: New, Open, Open Recent, Close, Save, Duplicate, Rename, Move To i Revert To. macOS zachowuje zmiany w trakcie pracy i przechowuje wcześniejsze wersje; żeby wrócić do jednej z nich, wybierz File &gt; Revert To &gt; Browse All Versions. Każdą zmianę można cofnąć poleceniem Edit &gt; Undo.</p>
+<p>Gdy pliku nie da się otworzyć, komunikat podaje przyczynę:</p>
+<ul>
+<li>This model was made with a newer version of Myriorama. – Otwórz go nowszą wersją.</li>
+<li>This file isn’t a Myriorama model or is damaged. – Otwórz kopię zapisaną wcześniej, jeśli ją masz.</li>
+</ul>
+<h2 id="sample-model"><a name="sample-model"></a>Model przykładowy</h2>
+<p>Wybierz Help &gt; Open Sample Model, żeby otworzyć gotowy model jako nowy, niezapisany dokument. Ma jeden arkusz, Travel, z kategoriami Travel, Hours i Country, widokami Full Report i View2, grupą z podsumowaniem oraz formułami, które możesz badać i zmieniać. Twoje zmiany nie wpływają na model przykładowy; żeby je zachować, zapisz model pod własną nazwą.</p>
+<h2 id="importing-text"><a name="importing-text"></a>Import tekstu</h2>
+<p>Możesz wczytać dane z pliku tekstowego, w którym pola są rozdzielone tabulatorami, przecinkami, średnikami, spacjami albo innym znakiem, na przykład z pliku wyeksportowanego z innego programu do arkuszy kalkulacyjnych.</p>
+<ol>
+<li>Wybierz File &gt; Import Text….</li>
+<li>Wybierz plik tekstowy, CSV albo TSV i kliknij Open.</li>
+<li>W oknie dialogowym Import Text ustaw opcje. Podgląd pokazuje pierwsze 10 wierszy i 50 kolumn tak, jak zostaną wczytane.</li>
+<li>Kliknij Import.</li>
+</ol>
+<p>Opcje:</p>
+<ul>
+<li>Import as – New model otwiera dane w nowym modelu; Worksheet in current model dodaje arkusz do modelu.</li>
+<li>Use first row for item names i Use first column for item names – biorą nazwy elementów z pierwszego wiersza albo pierwszej kolumny zamiast danych. Myriorama zaznacza je, gdy plik wygląda tak, jakby miał tam nazwy.</li>
+<li>Delimiter – Tab, Comma, Semicolon, Space albo Other, ze znakiem wpisanym w polu obok listy. Other przyjmuje dokładnie jeden znak, inny niż cudzysłów. Dla plików <code>.csv</code> proponowany jest Comma, a dla plików <code>.tsv</code> – Tab. Przy Space ciąg spacji liczy się jako jeden separator.</li>
+<li>Encoding – Automatic, UTF-8, UTF-16, Windows Latin 1, ISO Latin 1, Mac OS Roman, DOS Latin 1 albo DOS Latin US. Automatic używa znacznika kolejności bajtów, gdy plik go ma, potem UTF-8, gdy plik jest poprawnym UTF-8, a w pozostałych przypadkach Windows Latin 1.</li>
+</ul>
+<p>Myriorama ponownie proponuje ustawienia nazw elementów, gdy zmienisz separator albo kodowanie, więc ustaw je na końcu. Gdy plik jest pusty albo nie da się go odczytać w wybranym kodowaniu, okno dialogowe informuje o tym pod podglądem, a Import jest niedostępny. Gdy pliku w ogóle nie da się otworzyć, pasek stanu pokazuje The file can’t be opened.</p>
+<p>Każdy wiersz pliku staje się elementem kategorii <code>Category A</code> w wierszach, a każde pole – elementem kategorii <code>Category B</code> w kolumnach. Pola w cudzysłowie zostają tekstem; pozostałe pola są wczytywane tak, jakby zostały wpisane, z formatem wynikającym z ich zawartości. Puste nazwy dostają nazwy domyślne, a powtórzone nazwy – numer, na przykład <code>Wschód 2</code>; pasek stanu pokazuje wtedy Some item names were changed to keep them unique. Myriorama zapamiętuje wybrany separator po kliknięciu Import.</p>
+<h2 id="exporting-text"><a name="exporting-text"></a>Eksport tekstu</h2>
+<ol>
+<li>Wybierz File &gt; Export Text….</li>
+<li>Ustaw opcje w oknie dialogowym Export Text i kliknij Export.</li>
+<li>Wybierz nazwę i miejsce pliku, a następnie kliknij Save.</li>
+</ol>
+<p>Opcje:</p>
+<ul>
+<li>Item names – zapisuje nazwy elementów kolumn jako pierwsze wiersze, a nazwy elementów wierszy jako pierwsze pola. Element w grupie jest zapisywany razem ze swoimi grupami, na przykład <code>Europa.Francja</code>, a w narożniku stoją nazwy kategorii wierszy.</li>
+<li>Formatted values – zapisuje wartości tak, jak pokazują je komórki; w przeciwnym razie wartości są zapisywane w pełnej postaci, a liczby w zapisie twojego regionu.</li>
+<li>View separator – wstawia pusty wiersz między stronami i widokami.</li>
+<li>Scope – Current view, czyli widok w tym oknie; Open views, czyli widoki tego arkusza otwarte w oknach; albo Entire model, czyli po jednym widoku z każdego arkusza: bieżący widok dla tego arkusza i pierwszy widok dla pozostałych. W prezentacji dostępne są tylko Open views i Entire model.</li>
+<li>Delimiter – Tab, Comma, Semicolon, Space albo Other.</li>
+</ul>
+<p>Plik dostaje nazwę modelu, a dla modelu niezapisanego – Untitled, oraz rozszerzenie <code>.tsv</code> przy tabulatorach, <code>.csv</code> przy przecinkach i <code>.txt</code> w pozostałych przypadkach. Ukryte elementy są pomijane, a zwinięte grupy są zapisywane jako ich podsumowanie. Każda strona widoku jest zapisywana jako blok wierszy. Myriorama zapamiętuje twoje wybory z wyjątkiem Scope. Gdy pliku nie da się zapisać, pasek stanu pokazuje The text file couldn’t be saved; gdy anulujesz okno zapisu, okno dialogowe zostaje otwarte.</p>
+<h2 id="quick-look"><a name="quick-look"></a>Szybki przegląd</h2>
+<p>W Finderze Szybki przegląd pokazuje model bez otwierania programu Myriorama. Naciśnij Spację na pliku <code>.myriorama</code>, żeby zobaczyć każdy widok jako stronę, zaczynając od widoku używanego ostatnio, a potem widoki wszystkich arkuszy w kolejności paska bocznego. Prezentacje nie są pokazywane. Gdy obliczanie trwa dłużej niż 2 sekundy, podgląd pomija wartości obliczane przez formuły i pokazuje Values calculated by formulas aren’t shown. Gdy widok nie mieści się na stronie, podgląd pokazuje Only part of this view fits on the page. Ikona pliku modelu pokazuje lewą górną część ostatniego widoku.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="12-settings.html"><span>Poprzedni</span> Ustawienia</a>
+<a class="next" rel="next" href="14-keyboard-shortcuts.html"><span>Następny</span> Skróty klawiszowe</a>
+</nav>
+</main>
+</body>
+</html>

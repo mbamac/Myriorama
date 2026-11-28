@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/13-files.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li class="current"><a href="13-files.html" aria-current="page">Files</a>
+<ol class="onpage">
+<li><a href="#models">Models</a></li>
+<li><a href="#sample-model">Sample model</a></li>
+<li><a href="#importing-text">Importing text</a></li>
+<li><a href="#exporting-text">Exporting text</a></li>
+<li><a href="#quick-look">Quick Look</a></li>
+</ol>
+</li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="files"><a name="files"></a>Files</h1>
+<h2 id="models"><a name="models"></a>Models</h2>
+<p>A model is saved as one file with the extension <code>.myriorama</code>, of the type Myriorama Model. The file holds the worksheets with their data, formulas, views, and styles; the presentations; the model settings; your format codes; the selection and page shown in each view, and the view you used last. Results of formulas aren’t stored; Myriorama calculates them when you open the model.</p>
+<p>Use the standard commands of the File menu: New, Open, Open Recent, Close, Save, Duplicate, Rename, Move To, and Revert To. macOS saves your changes as you work and keeps earlier versions; choose File &gt; Revert To &gt; Browse All Versions to go back to one. Every change can be undone with Edit &gt; Undo.</p>
+<p>If a file can’t be opened, an alert says why:</p>
+<ul>
+<li>This model was made with a newer version of Myriorama. — Open it with the newer version.</li>
+<li>This file isn’t a Myriorama model or is damaged. — Open a copy saved earlier, if you have one.</li>
+</ul>
+<h2 id="sample-model"><a name="sample-model"></a>Sample model</h2>
+<p>Choose Help &gt; Open Sample Model to open a finished model as a new, unsaved document. It has one worksheet, Travel, with the categories Travel, Hours, and Country, the views Full Report and View2, a group with a summary, and formulas you can explore and change. Your changes don’t affect the sample; to keep them, save the model under a name of your own.</p>
+<h2 id="importing-text"><a name="importing-text"></a>Importing text</h2>
+<p>You can read data from a text file whose fields are separated by tabs, commas, semicolons, spaces, or another character, such as a file exported from another spreadsheet app.</p>
+<ol>
+<li>Choose File &gt; Import Text….</li>
+<li>Choose a text, CSV, or TSV file and click Open.</li>
+<li>In the Import Text sheet, set the options. The preview shows the first 10 rows and 50 columns as they will be read.</li>
+<li>Click Import.</li>
+</ol>
+<p>Options:</p>
+<ul>
+<li>Import as — New model opens the data in a new model; Worksheet in current model adds a worksheet to the model.</li>
+<li>Use first row for item names and Use first column for item names — take the item names from the first row or column instead of the data. Myriorama selects them when the file looks like it has names there.</li>
+<li>Delimiter — Tab, Comma, Semicolon, Space, or Other, with the character typed in the field next to the list. Other takes exactly one character, not a quotation mark. Comma is suggested for <code>.csv</code> files and Tab for <code>.tsv</code> files. With Space, runs of spaces count as one separator.</li>
+<li>Encoding — Automatic, UTF-8, UTF-16, Windows Latin 1, ISO Latin 1, Mac OS Roman, DOS Latin 1, or DOS Latin US. Automatic uses the byte order mark when the file has one, then UTF-8 when the file is valid UTF-8, and Windows Latin 1 otherwise.</li>
+</ul>
+<p>Myriorama suggests the item name settings again when you change the delimiter or encoding, so set them last. If the file is empty or can’t be read in the chosen encoding, the sheet says so under the preview and Import is unavailable. If the file can’t be opened at all, the status bar says The file can’t be opened.</p>
+<p>Each line of the file becomes an item of <code>Category A</code> in the rows, and each field becomes an item of <code>Category B</code> in the columns. Fields in quotation marks are kept as text; other fields are read as if you typed them, with the format their entry suggests. Empty names get default names, and repeated names get a number, such as <code>East 2</code>; the status bar then says Some item names were changed to keep them unique. Myriorama remembers the delimiter you chose when you click Import.</p>
+<h2 id="exporting-text"><a name="exporting-text"></a>Exporting text</h2>
+<ol>
+<li>Choose File &gt; Export Text….</li>
+<li>Set the options in the Export Text sheet and click Export.</li>
+<li>Choose a name and a place for the file and click Save.</li>
+</ol>
+<p>Options:</p>
+<ul>
+<li>Item names — writes the names of the column items as the first lines and the names of the row items as the first fields. An item in a group is written with its groups, such as <code>Europe.France</code>, and the names of the row categories stand in the corner.</li>
+<li>Formatted values — writes values as the cells show them; otherwise values are written in full, with numbers in your region’s notation.</li>
+<li>View separator — puts an empty line between pages and views.</li>
+<li>Scope — Current view, the view in this window; Open views, the views of this worksheet open in windows; or Entire model, one view of each worksheet: the current view for this worksheet and the first view for the others. In a presentation, only Open views and Entire model are offered.</li>
+<li>Delimiter — Tab, Comma, Semicolon, Space, or Other.</li>
+</ul>
+<p>The file is named after the model, or Untitled for a model that isn’t saved, and gets the extension <code>.tsv</code> for tabs, <code>.csv</code> for commas, and <code>.txt</code> otherwise. Hidden items are left out, and collapsed groups are written as their summary. Each page of a view is written as a block of rows. Myriorama remembers your choices except Scope. If the file can’t be saved, the status bar says The text file couldn’t be saved; if you cancel the save panel, the sheet stays open.</p>
+<h2 id="quick-look"><a name="quick-look"></a>Quick Look</h2>
+<p>In the Finder, Quick Look shows a model without opening Myriorama. Press Space bar on a <code>.myriorama</code> file to see each view as a page, starting with the view used last, then the views of all worksheets in the order of the sidebar. Presentations aren’t shown. If calculating takes more than 2 seconds, the preview leaves out values calculated by formulas and says Values calculated by formulas aren’t shown. When a view doesn’t fit on its page, the preview says Only part of this view fits on the page. The icon of a model file shows the top-left part of its last view.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="12-settings.html"><span>Previous</span> Settings</a>
+<a class="next" rel="next" href="14-keyboard-shortcuts.html"><span>Next</span> Keyboard shortcuts</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

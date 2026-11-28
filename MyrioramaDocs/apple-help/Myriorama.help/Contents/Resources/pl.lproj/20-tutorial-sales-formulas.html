@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sprzedaż 2: Formuły na elementach</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-formulas"><a name="tutorial-sales-formulas"></a>Sprzedaż 2: Formuły na elementach</h1>
+<p>W tej lekcji wpisujesz liczby sprzedanych sztuk i ceny, a potem piszesz jedną formułę, która oblicza przychód każdego produktu w każdym kwartale. Zacznij od modelu Sprzedaż z lekcji <a href="19-tutorial-sales-model.html">Budowa modelu sprzedaży</a>.</p>
+<h2 id="sales-units"><a name="sales-units"></a>Wpisz liczby sprzedanych sztuk</h2>
+<p>Wpisuj liczby sprzedanych sztuk po jednym produkcie naraz.</p>
+<ol>
+<li>Kliknij komórkę na przecięciu Kawa, Sztuki i K1.</li>
+<li>Wpisz <code>1200</code> i naciśnij Tab. Zostaje zaznaczona komórka K2.</li>
+<li>Wpisz <code>1350</code>, naciśnij Tab, wpisz <code>1100</code>, naciśnij Tab, wpisz <code>1500</code> i naciśnij Return.</li>
+<li>Kliknij komórkę na przecięciu Herbata, Sztuki i K1 i w ten sam sposób wpisz <code>800</code>, <code>760</code>, <code>900</code> i <code>950</code>, naciskając Tab między nimi i Return po ostatniej.</li>
+<li>Kliknij komórkę na przecięciu Kakao, Sztuki i K1 i w ten sam sposób wpisz <code>400</code>, <code>380</code>, <code>520</code> i <code>610</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Produkt</th>
+<th style="text-align:right">K1</th>
+<th style="text-align:right">K2</th>
+<th style="text-align:right">K3</th>
+<th style="text-align:right">K4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kawa</td>
+<td style="text-align:right">1200</td>
+<td style="text-align:right">1350</td>
+<td style="text-align:right">1100</td>
+<td style="text-align:right">1500</td>
+</tr>
+<tr>
+<td>Herbata</td>
+<td style="text-align:right">800</td>
+<td style="text-align:right">760</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">950</td>
+</tr>
+<tr>
+<td>Kakao</td>
+<td style="text-align:right">400</td>
+<td style="text-align:right">380</td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">610</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sales-prices"><a name="sales-prices"></a>Wpisz ceny</h2>
+<p>Każdy produkt ma tę samą cenę przez cały rok.</p>
+<ol>
+<li>Kliknij komórkę na przecięciu Kawa, Cena i K1, a potem kliknij z klawiszem Shift komórkę na przecięciu Kawa, Cena i K4.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill…, wpisz <code>4,5</code> w polu Start i <code>0</code> w polu Step, a potem kliknij przycisk Fill.</li>
+<li>W ten sam sposób wypełnij komórki Cena produktu Herbata wartością <code>3,2</code>, a produktu Kakao – wartością <code>3,8</code>.</li>
+</ol>
+<p><strong>Uwaga:</strong> Wpisuj liczby tak, jak zapisuje je twój region. W regionie, który używa kropki dziesiętnej, wpisz <code>4.5</code> zamiast <code>4,5</code>.</p>
+<p>Wiersze Przychód są wciąż puste.</p>
+<h2 id="sales-revenue-formula"><a name="sales-revenue-formula"></a>Napisz formułę</h2>
+<p>W programie Myriorama formuła posługuje się nazwami elementów, nie adresami komórek. Jedna formuła oblicza wszystkie komórki Przychód.</p>
+<ol>
+<li>Kliknij dowolną nazwę wiersza Przychód.</li>
+<li>Wpisz <code>=</code>. W panelu formuł pod tabelą otwiera się nowa linia z tekstem <code>Przychód = </code>.</li>
+<li>Wpisz <code>Sztuki * Cena</code> i naciśnij Return.</li>
+</ol>
+<p>Wiersze Przychód pokazują teraz przychód każdego produktu w każdym kwartale, na przykład 5400 dla produktu Kawa w K1. Linia formuły pokazuje znacznik wyboru w kółku: formuła ma stan Checked. Zmień liczbę sztuk, a przychód od razu się dostosuje.</p>
+<table>
+<thead>
+<tr>
+<th>Produkt</th>
+<th style="text-align:right">K1</th>
+<th style="text-align:right">K2</th>
+<th style="text-align:right">K3</th>
+<th style="text-align:right">K4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kawa</td>
+<td style="text-align:right">5400</td>
+<td style="text-align:right">6075</td>
+<td style="text-align:right">4950</td>
+<td style="text-align:right">6750</td>
+</tr>
+<tr>
+<td>Herbata</td>
+<td style="text-align:right">2560</td>
+<td style="text-align:right">2432</td>
+<td style="text-align:right">2880</td>
+<td style="text-align:right">3040</td>
+</tr>
+<tr>
+<td>Kakao</td>
+<td style="text-align:right">1520</td>
+<td style="text-align:right">1444</td>
+<td style="text-align:right">1976</td>
+<td style="text-align:right">2318</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Wskazówka:</strong> Zamiast wpisywać nazwy, możesz je wskazywać. Gdy linia formuły jest otwarta, kliknij nazwę wiersza, na przykład Sztuki, żeby wstawić ją w miejscu kursora.</p>
+<h2 id="sales-mark-cells"><a name="sales-mark-cells"></a>Zobacz, które komórki oblicza formuła</h2>
+<p>Oznaczanie pokazuje komórki, które oblicza formuła.</p>
+<ol>
+<li>Spójrz na tabelę. Linia formuły jest wciąż zaznaczona, więc komórki Przychód są oznaczone kolorem oznaczania, domyślnie zielonym. Jeśli nie są, kliknij linię formuły <code>Przychód = Sztuki * Cena</code> w panelu formuł.</li>
+<li>Kliknij komórkę Sztuki.</li>
+</ol>
+<p>Oznaczenie znika, bo żadna formuła nie jest zaznaczona.</p>
+<h2 id="sales-formula-error"><a name="sales-formula-error"></a>Popełnij błąd</h2>
+<p>Myriorama sprawdza każdą formułę i mówi, co jest w niej nie tak.</p>
+<ol>
+<li>Kliknij dwukrotnie linię formuły. Kursor przechodzi na koniec formuły.</li>
+<li>Naciśnij cztery razy Delete, żeby usunąć <code>Cena</code>.</li>
+<li>Wpisz <code>Cema</code> i naciśnij Return.</li>
+</ol>
+<p>Linia pokazuje teraz czerwoną ikonę błędu, a komunikat pod nią brzmi: Nothing in this worksheet is named “Cema”. Did you mean “Cena”? Komórki Przychód są puste, bo formuła z błędem nie oblicza niczego.</p>
+<h2 id="sales-formula-fix"><a name="sales-formula-fix"></a>Popraw błąd</h2>
+<ol>
+<li>Kliknij dwukrotnie linię formuły.</li>
+<li>Naciśnij cztery razy Delete, wpisz <code>Cena</code> i naciśnij Return.</li>
+</ol>
+<p>Formuła znowu ma stan Checked, a przychód wraca.</p>
+<p>Model oblicza teraz swój przychód. W następnej lekcji, <a href="21-tutorial-sales-groups.html">Grupy i podsumowania</a>, dodasz sumę roczną.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="19-tutorial-sales-model.html"><span>Poprzedni</span> Sprzedaż 1: Budowa modelu sprzedaży</a>
+<a class="next" rel="next" href="21-tutorial-sales-groups.html"><span>Następny</span> Sprzedaż 3: Grupy i podsumowania</a>
+</nav>
+</main>
+</body>
+</html>

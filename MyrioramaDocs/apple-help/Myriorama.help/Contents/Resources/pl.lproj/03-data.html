@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Praca z danymi</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="working-with-data"><a name="working-with-data"></a>Praca z danymi</h1>
+<p>Ten rozdział opisuje, jak wprowadzać dane, nazywać i porządkować elementy i kategorie oraz zmieniać wiele komórek naraz.</p>
+<h2 id="selecting"><a name="selecting"></a>Zaznaczanie</h2>
+<ul>
+<li>Kliknij komórkę, żeby ją zaznaczyć. Kliknij inną komórkę z klawiszem Shift albo przeciągnij, żeby zaznaczyć blok komórek.</li>
+<li>Kliknij nazwę elementu, żeby zaznaczyć element: jego nazwę i wszystkie jego komórki. Kliknij z klawiszem Shift inną nazwę tej samej kategorii, żeby zaznaczyć ciąg elementów.</li>
+<li>Gdy zaznaczone są nazwy elementów, kliknij z klawiszem Shift nazwy innej kategorii, żeby zawęzić zaznaczenie do komórek, w których obie się spotykają.</li>
+<li>Gdy zaznaczone są nazwy elementów, kliknij nazwę z klawiszem Command, żeby zostawić zaznaczone tylko nazwy, albo kliknij z klawiszem Command komórkę, żeby zostawić tylko komórki. To samo robią polecenia Edit &gt; Select Item Names i Edit &gt; Select Cells Only.</li>
+<li>Kliknij kafelek kategorii, żeby zaznaczyć kategorię.</li>
+<li>Kliknij pole na przecięciu nazw wierszy i kolumn, żeby zaznaczyć wszystkie komórki pokazanej strony. To samo robi Command-A; gdy zaznaczone są nazwy elementów, zaznacza wszystkie elementy ich kategorii.</li>
+</ul>
+<p>Klawisze strzałek przesuwają zaznaczenie; Shift ze strzałką je rozszerza, a Command ze strzałką przechodzi do krawędzi tabeli. Tab przechodzi o jedną komórkę w prawo, a Shift-Tab o jedną komórkę w lewo. Home i End przechodzą do pierwszej i ostatniej komórki strony.</p>
+<h2 id="entering-data"><a name="entering-data"></a>Wprowadzanie danych do komórek</h2>
+<p>Zaznacz komórkę i zacznij pisać; to, co wpisujesz, zastępuje zawartość komórki. Gdy najpierw wpiszesz <code>=</code> albo <code>+</code>, zaczynasz formułę; zobacz <a href="04-formulas.html">Formuły</a>. Żeby zmienić zawartość komórki, kliknij ją dwukrotnie, naciśnij F2 albo wybierz polecenie Edit &gt; Edit Selection. Naciśnij Return, żeby zakończyć i zostać w komórce, albo Tab, żeby zakończyć i przejść do następnej komórki; naciśnij Esc, żeby anulować. Gdy wpisujesz na komórce od nowa, klawisze strzałek też kończą wpis i przechodzą dalej.</p>
+<p>Myriorama rozpoznaje to, co wpisujesz:</p>
+<ul>
+<li>Liczbę, z symbolem waluty lub bez niego, z separatorami tysięcy, znakiem procentu, nawiasami dla liczby ujemnej albo wykładnikiem, np. <code>1.200 PLN</code>, <code>15%</code>, <code>(40)</code> albo <code>1,5E3</code>.</li>
+<li>Datę lub godzinę zapisaną tak, jak zapisuje je twój region, np. <code>14.03.2026</code> albo <code>9:30</code>.</li>
+<li>Wszystko inne to tekst. Żeby wpisać tekst, który wygląda jak liczba, zacznij go od cudzysłowu (<code>"</code>); cudzysłów nie zostaje zachowany.</li>
+<li><code>@NA</code> wpisuje wartość NA, a <code>@ERR</code> – wartość Error.</li>
+</ul>
+<p>Gdy w ustawieniach włączone jest Auto-format cells, komórka z formatem liczbowym General przyjmuje format tego, co wpiszesz: po wpisaniu <code>1.200 PLN</code> komórka pokazuje kwotę w walucie. Zobacz <a href="12-settings.html#auto-format-cells">Ustawienia</a>.</p>
+<p>Wartość wpisana w komórce, którą oblicza formuła, zastępuje wartość obliczoną; pasek stanu pokazuje komunikat This value overrides a calculated value z przyciskiem Undo.</p>
+<p>Żeby usunąć wpisane wartości, zaznacz komórki i naciśnij Delete. Wartości obliczane przez formuły zostają. Delete opróżnia zaznaczone komórki na stronach objętych zaznaczeniem; gdy komórki zaznaczono przez nazwy elementów, opróżnia je na wszystkich stronach.</p>
+<h2 id="adding-items"><a name="adding-items"></a>Dodawanie elementów</h2>
+<p>Najpierw zaznacz nazwę elementu, a potem:</p>
+<ul>
+<li>Żeby dodać element za nim, naciśnij Return, kliknij Add Item na pasku narzędzi albo wybierz polecenie Edit &gt; Add Item.</li>
+<li>Żeby dodać element przed nim, naciśnij Shift-Return albo wybierz polecenie Edit &gt; Add Item Before.</li>
+</ul>
+<p>Nowy element kontynuuje serię nazwy obok, np. <code>Q2</code> po <code>Q1</code> albo <code>February</code> po <code>January</code>, albo dostaje nazwę domyślną, np. <code>Item A2</code>. Jego nazwa jest zaznaczona, żeby można było wpisać nową; naciśnij Return, żeby ją zachować. Element dodany obok członka grupy dołącza do tej grupy. Gdy w ustawieniach włączone jest Replicate styles when adding items, nowy element przejmuje style i rozmiar elementu, obok którego go dodano.</p>
+<p>Żeby dodać kilka elementów naraz, zaznacz nazwę elementu i wybierz polecenie Create &gt; Items…. Wpisz liczbę elementów (od 1 do 10 000) i opcjonalnie nazwę pierwszego elementu, a żeby dodać je przed zaznaczonym elementem, zaznacz Create items before selection. Kliknij Create.</p>
+<p>Możesz też przeciągać w siatce arkusza, czyli w obszarze poza tabelą. Zacznij przeciąganie w pierwszym wierszu pod tabelą, żeby dodać wiersze, albo w pierwszej kolumnie na prawo od niej, żeby dodać kolumny; elementy są dodawane za ostatnim elementem najbardziej wewnętrznej kategorii, a ich nazwy pojawiają się w trakcie przeciągania. Przeciągnij z powrotem, żeby usunąć puste elementy z końca; elementy z danymi, także z wartościami obliczonymi, zostają, o czym informuje pasek stanu. Ustawienia Show worksheet grid w ustawieniach programu i Worksheet grid w ustawieniach widoku pokazują tylko linie siatki; przeciąganie działa w obu przypadkach.</p>
+<h2 id="renaming"><a name="renaming"></a>Zmiana nazw elementów i kategorii</h2>
+<p>Kliknij dwukrotnie nazwę elementu albo kafelek kategorii albo zaznacz go i naciśnij F2, a potem wpisz nową nazwę i naciśnij Return. Formuły, które używają starej nazwy, w tym arkuszu i w innych, zostają zmienione na nową. Gdy nazwa jest pusta, zawiera podział wiersza albo jest już używana, pasek stanu podaje przyczynę, a nazwa zostaje otwarta do edycji.</p>
+<h2 id="deleting-items"><a name="deleting-items"></a>Usuwanie elementów</h2>
+<p>Zaznacz nazwy elementów i naciśnij Delete albo wybierz polecenie Edit &gt; Delete Item (Delete Items, gdy zaznaczonych jest kilka elementów). Elementy znikają razem ze swoimi komórkami. Gdy któraś z komórek zawierała dane, pasek stanu podaje, ile ich było, z przyciskiem Undo. Kategoria zawsze zachowuje co najmniej jeden element.</p>
+<h2 id="adding-categories"><a name="adding-categories"></a>Dodawanie kategorii</h2>
+<p>Wybierz polecenie Create &gt; Category albo Edit &gt; Add Category, kliknij Add Category na pasku narzędzi albo zaznacz kafelek kategorii i naciśnij Return. Nowa kategoria trafia obok zaznaczonego kafelka, po jego zewnętrznej stronie; gdy żaden kafelek nie jest zaznaczony, trafia na koniec wierszy. Dostaje jeden element, a jej nazwa jest zaznaczona, żeby można było wpisać nową. Arkusz może mieć do 12 kategorii.</p>
+<p>Żeby usunąć kategorię, usuń wszystkie jej elementy oprócz jednego, zaznacz jej kafelek i naciśnij Delete albo wybierz polecenie Edit &gt; Delete Category. Arkusz zawsze zachowuje co najmniej jedną kategorię.</p>
+<h2 id="moving-items"><a name="moving-items"></a>Przenoszenie elementów</h2>
+<p>Żeby zmienić kolejność elementów, zaznacz ich nazwy i przeciągnij je z klawiszem Option na inną nazwę tej samej kategorii. Elementy trafiają przed tę nazwę albo za nią, zależnie od tego, na którą połowę nazwy je upuścisz, i dołączają do jej grupy. Zachowują swoje komórki i formuły. Podsumowania grupy nie można przenieść. Żeby uporządkować elementy według nazw albo wartości ich komórek, zobacz <a href="#sorting-items">Sortowanie elementów</a>.</p>
+<h2 id="groups"><a name="groups"></a>Grupy</h2>
+<p>Grupa nadaje nazwę sąsiednim elementom jednej kategorii.</p>
+<ol>
+<li>Zaznacz nazwy elementów do zgrupowania. Muszą stać obok siebie w jednej grupie albo na początku kategorii.</li>
+<li>Wybierz polecenie Create &gt; Item Group albo kliknij Group na pasku narzędzi.</li>
+<li>Wpisz nazwę grupy i naciśnij Return.</li>
+</ol>
+<p>Gdy w ustawieniach ustawione jest Automatic group summary, nowa grupa od razu dostaje to podsumowanie. Grupy mogą zawierać inne grupy, do ośmiu poziomów zagnieżdżenia.</p>
+<p>Żeby usunąć grupę, ale zachować jej elementy, zaznacz nazwę grupy i wybierz polecenie Worksheet &gt; Ungroup Items. Jej podsumowanie staje się zwykłym elementem. Żeby usunąć grupę razem z elementami, zaznacz nazwę grupy i naciśnij Delete.</p>
+<h3 id="group-summaries"><a name="group-summaries"></a>Podsumowania grup</h3>
+<p>Podsumowanie to element na końcu grupy. Żeby je dodać, zaznacz nazwę grupy i wybierz polecenie Worksheet &gt; Add Group Summary… albo kliknij Group Summary na pasku narzędzi. Wybierz Total, Average, Minimum, Maximum, Count, Standard Deviation albo Custom i kliknij Add. Każdy wybór oprócz Custom dodaje formułę, która oblicza podsumowanie z członków grupy, np. <code>GROUPSUM</code>; podsumowanie Custom to pusty element na twoją własną formułę. Grupa ma co najwyżej jedno podsumowanie.</p>
+<h3 id="collapsing-groups"><a name="collapsing-groups"></a>Zwijanie grup</h3>
+<p>Grupę z podsumowaniem można zwinąć, żeby pokazywała tylko swoją nazwę i podsumowanie. Zaznacz nazwę grupy i wybierz polecenie Worksheet &gt; Collapse Group; wybierz polecenie Worksheet &gt; Expand Group, żeby znów pokazać członków grupy. Zwiniętą grupę możesz też rozwinąć, klikając dwukrotnie jej znacznik. Zwinięcie dotyczy tylko bieżącego widoku.</p>
+<h2 id="hiding-items"><a name="hiding-items"></a>Ukrywanie i pokazywanie elementów</h2>
+<p>Żeby ukryć elementy w bieżącym widoku, zaznacz ich nazwy i wybierz polecenie Worksheet &gt; Hide Items albo kliknij Hide Items na pasku narzędzi. Gdy zaznaczysz komórki i wybierzesz Hide Items, ukryte zostaną ich wiersze. Ukryte elementy nie są usuwane, a formuły nadal je obliczają.</p>
+<p>Żeby ukryć elementy tylko tam, gdzie występują razem z określonymi elementami innej kategorii w tym samym obszarze, zaznacz nazwy, kliknij z klawiszem Shift nazwy tej drugiej kategorii i wybierz Hide Items.</p>
+<p>Gdy w ustawieniach widoku włączone jest Item markers, znacznik na krawędzi nazw pokazuje, gdzie są ukryte elementy. Żeby znów pokazać elementy:</p>
+<ul>
+<li>Kliknij dwukrotnie znacznik.</li>
+<li>Zaznacz nazwy lub komórki obok znacznika i wybierz polecenie Worksheet &gt; Show Items.</li>
+<li>Wybierz polecenie Worksheet &gt; Show All albo kliknij Show All na pasku narzędzi, żeby pokazać wszystkie ukryte elementy widoku.</li>
+</ul>
+<p>Widok musi pokazywać co najmniej jeden element każdej kategorii. Gdy ukrycie nie zostawiłoby żadnego, Myriorama nie ukrywa elementów, a pasek stanu podaje przyczynę.</p>
+<p>Elementy możesz też ukryć, przeciągając krawędź nazwy elementu najbardziej wewnętrznej kategorii, aż wiersz lub kolumna będzie węższa niż 3 punkty; pasek stanu pokazuje wtedy Hide.</p>
+<h2 id="sorting-items"><a name="sorting-items"></a>Sortowanie elementów</h2>
+<p>Sortowanie zmienia kolejność elementów we wszystkich widokach.</p>
+<ol>
+<li>Zaznacz nazwy elementów do posortowania.</li>
+<li>Wybierz polecenie Worksheet &gt; Sort Items….</li>
+<li>W polu Sort by wybierz Item names albo Cell contents.</li>
+<li>Przy sortowaniu według zawartości komórek wybierz do trzech kluczy. Klucz to połączenie elementów innych kategorii, np. <code>Zachód:Sprzedaż</code>; o kolejności decydują jego komórki. Kolejne klucze rozstrzygają między elementami, które wcześniejsze klucze zostawiają równe. Żeby wskazać klucz w tabeli, kliknij Choose in Grid i kliknij komórkę albo nazwę innej kategorii; naciśnij Esc, żeby wrócić bez wskazywania.</li>
+<li>Wybierz Ascending albo Descending – przy sortowaniu według zawartości komórek dla każdego klucza. Ignore case, domyślnie włączone, traktuje wielkie i małe litery jako równe.</li>
+<li>Kliknij Sort.</li>
+</ol>
+<p>Sortowane są tylko zaznaczone elementy, w obrębie swojej grupy i na zajmowanych przez nie miejscach. Podsumowania grup zostają na końcu, a puste wartości trafiają na koniec w obu kierunkach. Nazwy, które da się odczytać jako liczby, są sortowane jak liczby. Liczby trafiają przed teksty albo za nie zgodnie z ustawieniem Sort numbers w ustawieniach; Error i NA trafiają za teksty.</p>
+<h2 id="data-fill"><a name="data-fill"></a>Data Fill</h2>
+<p>Data Fill wypełnia zaznaczone komórki albo zaznaczone nazwy elementów ciągiem liczb, dat lub godzin.</p>
+<ol>
+<li>Zaznacz komórki do wypełnienia. Żeby wypełnić nazwy elementów, zaznacz nazwy i wybierz polecenie Edit &gt; Select Item Names.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill….</li>
+<li>Wpisz Start, Step i opcjonalnie End.</li>
+<li>W polu Step type wybierz Linear (dodawanie kroku), Geometric (mnożenie przez krok) albo – dla dat – By days, By weeks, By months lub By years.</li>
+<li>W polu Fill wybierz By row albo By column. Ten wybór nie jest dostępny dla nazw elementów.</li>
+<li>Kliknij Fill.</li>
+</ol>
+<p>Puste Start lub Step oznacza 1 (puste Step oznacza 2 dla Geometric); dla dat puste Start oznacza dzisiejszy dzień. Wypełnianie kończy się na End albo na ostatniej zaznaczonej komórce. Gdy End leży po przeciwnej stronie Start, wypełniane jest tylko Start. Żeby wypełnić godzinami, wpisz krok jako czas, np. <code>0:30</code>. Nazw elementów nie można wypełnić godzinami; nazwa, która jest już używana, zatrzymuje wypełnianie. Gdy wypełnione wartości przykrywają wartości obliczone, pasek stanu o tym informuje, z przyciskiem Undo.</p>
+<h2 id="copy-and-paste"><a name="copy-and-paste"></a>Wycinanie, kopiowanie i wklejanie</h2>
+<p>Polecenia Edit &gt; Cut, Edit &gt; Copy i Edit &gt; Paste działają na komórkach, elementach i liniach formuł.</p>
+<ul>
+<li>Copy bierze zaznaczone komórki albo zaznaczone elementy z ich komórkami, albo zaznaczone nazwy elementów. Komórki obliczane są kopiowane jako ich wartości, razem ze stylami. Inne programy dostają komórki jako tekst rozdzielony tabulatorami.</li>
+<li>Cut kopiuje, a potem usuwa zaznaczenie w jednym kroku: komórki tracą wpisane wartości, a elementy znikają razem ze swoimi komórkami. Samych nazw nie można wyciąć.</li>
+<li>Paste wstawia komórki od lewego górnego rogu zaznaczenia, a elementy – za zaznaczonym elementem. Po poleceniu Edit &gt; Select Item Names wklejanie zastępuje zaznaczone nazwy. Tekst z innego programu jest odczytywany tak, jakby został wpisany; gdy zaznaczona jest nazwa elementu, jego wiersze stają się nowymi elementami.</li>
+</ul>
+<p>Pasek stanu informuje, gdy wklejono tylko komórki mieszczące się w arkuszu, gdy wklejone wartości przykrywają wartości obliczone i gdy część komórek pominięto, bo kategorie mają różne liczby elementów.</p>
+<h3 id="paste-special"><a name="paste-special"></a>Paste Special</h3>
+<p>Wybierz polecenie Edit &gt; Paste Special…, żeby wybrać, co wkleić:</p>
+<ul>
+<li>Values, Styles albo oba.</li>
+<li>Dla wartości: Replace existing values, Add to existing values, Subtract from existing values albo Paste into empty cells only. Dodawanie i odejmowanie liczy wartości niebędące liczbami jako 0.</li>
+<li>Transpose rows and columns, żeby wiersze kopiowanego bloku stały się kolumnami.</li>
+</ul>
+<p>Paste Special nie jest dostępne, gdy zaznaczone są tylko nazwy, kafelek kategorii albo formuły.</p>
+<h2 id="clearing-cells"><a name="clearing-cells"></a>Czyszczenie komórek</h2>
+<p>Wybierz polecenie Edit &gt; Clear…, żeby wybrać, co usunąć z zaznaczonych komórek:</p>
+<ul>
+<li>Data only – usuwa wpisane wartości; wartości obliczane przez formuły wracają.</li>
+<li>Data &amp; calculated values – przykrywa pustymi komórkami także wartości obliczone; formuły zostają.</li>
+<li>Styles only – usuwa style i zachowuje dane.</li>
+</ul>
+<p>Kliknij Clear. Clear… działa na tych samych stronach co Delete.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="02-concepts.html"><span>Poprzedni</span> Pojęcia</a>
+<a class="next" rel="next" href="04-formulas.html"><span>Następny</span> Formuły</a>
+</nav>
+</main>
+</body>
+</html>

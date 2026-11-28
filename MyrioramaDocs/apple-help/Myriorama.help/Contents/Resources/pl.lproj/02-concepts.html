@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Pojęcia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="concepts"><a name="concepts"></a>Pojęcia</h1>
+<p>Myriorama nazywa dane według tego, co znaczą, a nie według tego, gdzie stoją. Ten rozdział objaśnia pojęcia, których używa reszta pomocy.</p>
+<h2 id="model"><a name="model"></a>Model</h2>
+<p>Model to jeden dokument programu Myriorama. Zawiera arkusze, prezentacje, ustawienia modelu i zdefiniowane przez ciebie formaty liczbowe. Każdy model jest zapisywany jako jeden plik z rozszerzeniem <code>.myriorama</code>. Zobacz <a href="13-files.html">Pliki</a>.</p>
+<h2 id="worksheet"><a name="worksheet"></a>Arkusz</h2>
+<p>Arkusz zawiera jeden zestaw danych: swoje kategorie, elementy, komórki, formuły i widoki. Model ma co najmniej jeden arkusz; nowy model zaczyna się od arkusza <code>Worksheet1</code>. Żeby dodać arkusz, wybierz polecenie Create &gt; Worksheet. Arkusze są wymienione na pasku bocznym. Formuły mogą korzystać z danych innego arkusza; zobacz <a href="04-formulas.html#other-worksheets">Odwołania do innych arkuszy</a>.</p>
+<h2 id="category"><a name="category"></a>Kategoria</h2>
+<p>Kategoria to lista powiązanych elementów, na przykład miesięcy, produktów lub regionów. Arkusz ma co najmniej jedną i co najwyżej 12 kategorii. Kategoria zawsze ma co najmniej jeden element. Nowe kategorie dostają nazwy domyślne, takie jak <code>Category A</code> i <code>Category B</code>; litera zostaje przy kategorii po zmianie jej nazwy i jest używana w nazwach domyślnych jej elementów. Żeby dodać kategorię, wybierz polecenie Create &gt; Category. Zobacz <a href="03-data.html#adding-categories">Dodawanie kategorii</a>.</p>
+<h2 id="item"><a name="item"></a>Element</h2>
+<p>Element to jeden składnik kategorii, na przykład <code>Styczeń</code> w kategorii <code>Miesiące</code>. Elementy są nazwami wierszy i kolumn tabeli. Nazwy elementów:</p>
+<ul>
+<li>Nie mogą być puste ani zawierać podziałów wiersza. Spacje na początku i na końcu są usuwane.</li>
+<li>Muszą się różnić od nazw kategorii, od elementów i grup innych kategorii oraz od innych elementów i grup w tej samej grupie. Elementy w różnych grupach jednej kategorii mogą mieć tę samą nazwę. Wielkość liter nie ma znaczenia przy porównywaniu nazw, ale litery ze znakami diakrytycznymi różnią się od liter bez nich.</li>
+</ul>
+<p>Elementy dodane bez nazwy dostają nazwy domyślne, takie jak <code>Item A1</code>, <code>Item A2</code>. Numer rośnie dalej, gdy usuwasz elementy. Zobacz <a href="03-data.html#adding-items">Dodawanie elementów</a>.</p>
+<h2 id="group"><a name="group"></a>Grupa</h2>
+<p>Grupa to nazwany ciąg sąsiednich elementów jednej kategorii, na przykład <code>K1</code> dla elementów <code>Styczeń</code>, <code>Luty</code> i <code>Marzec</code>. Grupy mogą zawierać inne grupy, do ośmiu poziomów zagnieżdżenia. Grupa może mieć podsumowanie: element na końcu grupy, który oblicza sumę, średnią lub inną wartość z jej składników. Grupę z podsumowaniem możesz zwinąć, żeby pokazać tylko jej nazwę i podsumowanie. Zobacz <a href="03-data.html#groups">Grupy</a>.</p>
+<h2 id="cell"><a name="cell"></a>Komórka</h2>
+<p>Komórka zawiera jedną wartość. Dla każdego połączenia po jednym elemencie z każdej kategorii arkusza istnieje jedna komórka. Nazwa komórki wymienia jej elementy rozdzielone dwukropkami, zaczynając od elementu kategorii utworzonej najpóźniej, na przykład <code>Item B1:Item A1</code>. Nazwa nie zmienia się, gdy przestawiasz widok. Pasek stanu pokazuje nazwę zaznaczonej komórki.</p>
+<p>Komórka może zawierać liczbę, tekst, datę lub godzinę albo nic. Formuły mogą też wstawić do komórki <code>Error</code> (obliczenie się nie udało) lub <code>NA</code> (wartość jest niedostępna). Żeby wpisać je samodzielnie, wpisz <code>@ERR</code> lub <code>@NA</code>.</p>
+<h2 id="formula"><a name="formula"></a>Formuła</h2>
+<p>Formuła oblicza komórki z innych komórek za pomocą nazw elementów, na przykład <code>Zysk = Sprzedaż - Koszty</code>. Formuły należą do arkusza, a nie do komórek: jedna formuła może wypełnić cały wiersz, kolumnę lub tabelę. Formuły arkusza są wymienione w panelu formuł; numer linii formuły jest jej priorytetem, więc gdy dwie formuły obliczają tę samą komórkę, wygrywa ta z wyższym numerem, niżej na liście. Wartość wpisana w komórkę zastępuje obliczony wynik. Każda formuła ma stan:</p>
+<ul>
+<li>Checked – formuła jest poprawna i liczy.</li>
+<li>Error – formuły nie da się zrozumieć, na przykład z powodu błędnie wpisanej nazwy; komunikat mówi, co jest nie tak.</li>
+<li>Mismatch – dwie strony formuły obejmują różną liczbę elementów.</li>
+<li>Circular – komórki obliczane przez formułę zależą od siebie nawzajem.</li>
+<li>Unchecked – formułę zmieniono przy wyłączonym automatycznym sprawdzaniu i nie jest liczona, dopóki jej nie sprawdzisz.</li>
+</ul>
+<p>Zobacz <a href="04-formulas.html">Formuły</a>.</p>
+<h2 id="view"><a name="view"></a>Widok</h2>
+<p>Widok to jeden układ danych arkusza. Umieszcza każdą kategorię w jednym z trzech obszarów: wierszy, kolumn lub stron. Przeniesienie kafelka kategorii do innego obszaru przestawia tabelę bez zmiany danych. Arkusz może mieć do 16 widoków; każdy widok przechowuje własne zaznaczenie, ukryte elementy, ustawienia, notatkę oraz ustawienia strony i może mieć własne style. Zobacz <a href="06-views.html">Widoki</a>.</p>
+<h2 id="page"><a name="page"></a>Strona</h2>
+<p>Kategoria w obszarze stron pokazuje jeden element naraz, jak strony książki. Tabela pokazuje komórki tego elementu; żeby przejść do innych elementów, użyj strzałek obok kafelka kategorii. Zobacz <a href="06-views.html#pages">Strony</a>.</p>
+<h2 id="hidden-items"><a name="hidden-items"></a>Ukryte elementy</h2>
+<p>Widok może ukrywać elementy bez ich usuwania. Gdy w ustawieniach widoku włączone jest Item markers, znacznik na krawędzi nazw elementów pokazuje, gdzie są ukryte elementy; kliknij go dwukrotnie, żeby znów je pokazać. Element możesz ukryć w całym widoku albo tylko tam, gdzie występuje razem z określonymi elementami innej kategorii w tym samym obszarze. Widok zawsze pokazuje co najmniej jeden element każdej kategorii. Zobacz <a href="03-data.html#hiding-items">Ukrywanie i pokazywanie elementów</a>.</p>
+<h2 id="style"><a name="style"></a>Styl</h2>
+<p>Styl to wygląd komórek, nazw elementów i linii: format liczbowy, czcionka, kolory, obramowania i wyrównanie. Style zwykle należą do arkusza i obowiązują we wszystkich jego widokach. Gdy dla widoku wyłączysz Apply styles to all views, widok dostaje własną kopię stylów. Zobacz <a href="07-formats-and-styles.html">Formaty i style</a>.</p>
+<h2 id="number-format"><a name="number-format"></a>Format liczbowy</h2>
+<p>Format liczbowy określa, jak wartość wygląda w komórce, bez zmiany samej wartości, na przykład <code>1,234.50</code>, <code>$1,235</code> lub <code>3/14/26</code>. Separator dziesiętny, separator tysięcy i symbol waluty są zgodne z ustawieniami regionu. Zobacz <a href="07-formats-and-styles.html#number-formats">Formaty liczbowe</a>.</p>
+<h2 id="presentation"><a name="presentation"></a>Prezentacja</h2>
+<p>Prezentacja to zestaw stron, na których umieszczasz linie, owale, prostokąty, bloki tekstu, obrazy, hotviewy i wykresy. Prezentacje są wymienione na pasku bocznym pod nagłówkiem Presentations. Zobacz <a href="08-presentations.html">Prezentacje</a>.</p>
+<h2 id="hotview"><a name="hotview"></a>Hotview</h2>
+<p>Hotview to żywa kopia widoku lub jego części umieszczona w prezentacji. Gdy dane się zmieniają, hotview też się zmienia. Jeśli usuniesz widok albo jego arkusz, jego hotviewy i wykresy stają się obrazami, które zachowują ostatni wygląd. Zobacz <a href="08-presentations.html#hotviews">Hotviewy</a>.</p>
+<h2 id="chart"><a name="chart"></a>Wykres</h2>
+<p>Wykres rysuje w prezentacji dane widoku lub jego części. Tak jak hotview, nadąża za danymi i staje się obrazem, gdy usuniesz jego widok albo arkusz. Zobacz <a href="08-presentations.html#charts">Wykresy</a>.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="01-introduction.html"><span>Poprzedni</span> Wprowadzenie</a>
+<a class="next" rel="next" href="03-data.html"><span>Następny</span> Praca z danymi</a>
+</nav>
+</main>
+</body>
+</html>

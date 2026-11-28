@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Formaty i style</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="formats-and-styles"><a name="formats-and-styles"></a>Formaty i style</h1>
+<p>Formaty i style zmieniają wygląd komórek, nazw elementów i linii, nie zmieniając danych. Zaznacz komórki lub nazwy elementów, a potem użyj menu Format, paska narzędzi, paska stanu albo karty Style w inspektorze.</p>
+<p>Style należą do arkusza i obowiązują we wszystkich jego widokach. Żeby nadać widokowi własne style, wyłącz Apply styles to all views na karcie View w inspektorze. Zobacz <a href="06-views.html#view-settings">Ustawienia widoku</a>.</p>
+<h2 id="number-formats"><a name="number-formats"></a>Formaty liczbowe</h2>
+<p>Format liczbowy określa, jak wyglądają liczby, daty i godziny. Wybierz polecenie Format &gt; Number Format, kliknij Number Format na pasku narzędzi, użyj menu podręcznego formatu liczbowego na pasku stanu, użyj pola Number format na karcie Style albo kliknij komórkę z klawiszem Control i wybierz Number Format:</p>
+<ul>
+<li>General – pokazuje wartość bez zmian.</li>
+<li>Number – liczba z ustawieniami poniżej. Wybierz Decimal places (od 0 do 15) i włącz lub wyłącz:
+<ul>
+<li>Currency – dodaje symbol waluty twojego regionu.</li>
+<li>Thousands separator – dzieli cyfry na grupy tysięcy. Niedostępne razem z opcją Scientific.</li>
+<li>Negative in parentheses – pokazuje liczby ujemne w nawiasach zamiast ze znakiem minus.</li>
+<li>Scientific – pokazuje liczbę z wykładnikiem, np. <code>1,5E+03</code>.</li>
+<li>Percent – pokazuje wartość pomnożoną przez 100, ze znakiem procentu.</li>
+</ul>
+Opcje Currency, Scientific i Percent wykluczają się nawzajem.</li>
+<li>Date/Time – wbudowane formaty daty i godziny, twoje własne formaty daty i godziny oraz formaty daty i godziny twojego regionu (daty krótkie, średnie i długie; godziny krótkie i średnie).</li>
+<li>Custom – wbudowane formaty liczbowe i twoje własne formaty liczbowe.</li>
+</ul>
+<p>Separator dziesiętny, separator tysięcy i symbol waluty w formacie Number zależą od ustawień regionu. Gdy w oknie Settings jest włączone Auto-format cells, komórka w formacie General przyjmuje format wpisanej treści, np. <code>1.200 PLN</code> lub <code>25-Sep-93</code>. Zobacz <a href="03-data.html#entering-data">Wprowadzanie danych</a>.</p>
+<h2 id="format-codes"><a name="format-codes"></a>Kody formatów</h2>
+<p>Żeby zdefiniować własne formaty, wybierz polecenie Worksheet &gt; Edit Formats… albo Edit Formats… na końcu podmenu Date/Time i Custom. Okno dialogowe Formats wymienia kody formatów; kody wbudowane są szare i nie można ich usunąć. Wpisz kod w polu New format. Podgląd pod polem pokazuje wartość aktywnej komórki w tym formacie; gdy aktywna komórka nie zawiera liczby, pokazuje bieżącą datę i godzinę dla kodu daty albo 1234,5 dla kodu liczbowego. Gdy kodu nie można użyć, zamiast podglądu pojawia się komunikat. Kliknij Add albo naciśnij Return w polu, żeby dodać kod; zaznacz kod i kliknij Delete, żeby go usunąć. Kliknij Done, żeby zachować zmiany; poprawny kod wpisany, ale niedodany, też zostaje dodany. Twoje formaty są zapisywane razem z modelem.</p>
+<p>Kod jest kodem liczbowym, gdy zawiera <code>0</code> lub <code>9</code> poza cudzysłowem albo nie zawiera kodów daty ani godziny; w przeciwnym razie jest kodem daty i godziny.</p>
+<p>W obu rodzajach kodów znaki, które nie są kodami, są pokazywane bez zmian, np. <code>$</code> w <code>$,0.00</code>. Żeby pokazać znak, który inaczej byłby kodem, poprzedź go ukośnikiem wstecznym (<code>\0</code>) albo ujmij tekst w cudzysłów (<code>"units"</code>).</p>
+<h3 id="number-codes"><a name="number-codes"></a>Kody liczbowe</h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Znaczenie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>Cyfra, pokazywana także wtedy, gdy jest zerem wiodącym lub końcowym.</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>Cyfra, pomijana, gdy jest zerem wiodącym lub końcowym.</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>Separator dziesiętny twojego regionu, pokazywany, gdy widać co najmniej jedną cyfrę części ułamkowej.</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>W dowolnym miejscu kodu przed kropką dziesiętną: dzieli cyfry na grupy tysięcy separatorem twojego regionu.</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Pokazuje wartość pomnożoną przez 100, a po niej <code>%</code>.</td>
+</tr>
+<tr>
+<td><code>E+0</code>, <code>E-0</code>, <code>e+0</code>, <code>e-0</code></td>
+<td>Pokazuje wykładnik. Z <code>+</code> wykładnik zawsze ma znak; z <code>-</code> znak mają tylko wykładniki ujemne. Liczba zer określa najmniejszą liczbę cyfr wykładnika.</td>
+</tr>
+</tbody>
+</table>
+<p>Kod może mieć do trzech sekcji rozdzielonych średnikami: dla liczb dodatnich, dla zera i dla liczb ujemnych. Przy dwóch sekcjach pierwsza dotyczy zera i liczb dodatnich, a druga liczb ujemnych. Liczby ujemne we własnej sekcji są pokazywane bez znaku minus, więc możesz napisać <code>0;(0)</code>.</p>
+<p>Wbudowane kody liczbowe: <code>0</code>, <code>0.00</code>, <code>0%</code>, <code>0.00%</code>, <code>0E+00</code>, <code>0.00E+00</code>, <code>0e+00</code>, <code>0.00e+00</code>, <code>$,0;($,0)</code> i <code>$,0.00;($,0.00)</code>.</p>
+<h3 id="date-time-codes"><a name="date-time-codes"></a>Kody daty i godziny</h3>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Pokazuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d</code>, <code>dd</code></td>
+<td>Dzień miesiąca: <code>5</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><code>Mo</code>, <code>MMo</code></td>
+<td>Numer miesiąca: <code>3</code>, <code>03</code></td>
+</tr>
+<tr>
+<td><code>Mon</code></td>
+<td>Skrót nazwy miesiąca: <code>Mar</code></td>
+</tr>
+<tr>
+<td><code>Month</code></td>
+<td>Nazwę miesiąca: <code>March</code></td>
+</tr>
+<tr>
+<td><code>Wday</code></td>
+<td>Skrót nazwy dnia tygodnia: <code>Mon</code></td>
+</tr>
+<tr>
+<td><code>Weekday</code></td>
+<td>Nazwę dnia tygodnia: <code>Monday</code></td>
+</tr>
+<tr>
+<td><code>yy</code></td>
+<td>Rok: dwie cyfry dla lat 1900–1999, w pozostałych przypadkach cztery cyfry</td>
+</tr>
+<tr>
+<td><code>yyyy</code></td>
+<td>Rok: cztery cyfry</td>
+</tr>
+<tr>
+<td><code>h</code>, <code>hh</code></td>
+<td>Godzinę: <code>9</code>, <code>09</code></td>
+</tr>
+<tr>
+<td><code>Mi</code>, <code>MMi</code></td>
+<td>Minuty: <code>5</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><code>s</code>, <code>ss</code></td>
+<td>Sekundy: <code>5</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><code>AMPM</code></td>
+<td>AM lub PM; przy tym kodzie godziny są liczone od 1 do 12</td>
+</tr>
+</tbody>
+</table>
+<p>Wielkość liter w kodach nie ma znaczenia; wyjątkiem są kody nazw, w których wielkość liter kodu określa wielkość liter nazwy: <code>mon</code> pokazuje <code>mar</code>, <code>Mon</code> – <code>Mar</code>, a <code>MON</code> – <code>MAR</code>. Nazwy miesięcy i dni tygodnia są zawsze po angielsku. <code>m</code> i <code>mm</code> oznaczają minuty, gdy poprzedzający je kod, oddzielony od nich tylko separatorami, jest kodem godziny; w przeciwnym razie oznaczają miesiąc.</p>
+<p>Wbudowane kody daty i godziny: <code>Mo/d/yy</code>, <code>Mo/d</code>, <code>d-Mon-yy</code>, <code>d-Mon</code>, <code>Mon-yy</code>, <code>Month d, yyyy</code>, <code>Weekday, Month d, yyyy</code>, <code>h:MMi AMPM</code>, <code>h:MMi:SS AMPM</code>, <code>HH:MMi</code>, <code>HH:MMi:SS</code> i <code>Mo/d/yy h:MMi AMPM</code>.</p>
+<h2 id="fonts"><a name="fonts"></a>Czcionki</h2>
+<ul>
+<li>Wybierz polecenie Format &gt; Bold, Italic lub Underline albo kliknij je na pasku narzędzi, żeby włączyć lub wyłączyć wyróżnienie. Format &gt; Strikethrough nie ma przycisku na pasku narzędzi.</li>
+<li>Wybierz polecenie Format &gt; Font &gt; Family, żeby wybrać rodzinę czcionek, albo System, żeby użyć czcionki systemowej.</li>
+<li>Wybierz polecenie Format &gt; Font &gt; Size, żeby wybrać rozmiar, albo ustaw dowolny rozmiar od 6 do 72 punktów na karcie Style.</li>
+<li>Wybierz polecenie Format &gt; Font &gt; Show Fonts, żeby otworzyć okno Fonts.</li>
+</ul>
+<p>Menu podręczne czcionki na pasku stanu pokazuje i zmienia czcionkę zaznaczenia. Nowe modele, nowe arkusze i arkusze zaimportowane z tekstu używają czcionki domyślnej ustawionej w oknie Settings.</p>
+<h2 id="colors"><a name="colors"></a>Kolory</h2>
+<p>Na karcie Style, w sekcji Colors:</p>
+<ul>
+<li>Text color – Automatic dostosowuje się do jasnego lub ciemnego wyglądu; możesz też wybrać kolor z palety lub z próbnika kolorów.</li>
+<li>Fill color – None albo kolor z palety lub z próbnika kolorów.</li>
+</ul>
+<p>Paleta pokazuje osiem kolorów własnych ustawionych w oknie Settings. Zobacz <a href="12-settings.html#custom-colors">Ustawienia</a>.</p>
+<h2 id="lines"><a name="lines"></a>Linie</h2>
+<p>Na karcie Style, w sekcji Lines, wybierz w polu Apply to, które linie zmienić, a potem ustaw ich Line style i Line color.</p>
+<ul>
+<li>Gdy zaznaczone są komórki, Apply to oferuje Selected item.</li>
+<li>Gdy zaznaczone są nazwy elementów, Apply to oferuje Selected item, All grid lines at this level i Divider line at this level.</li>
+<li>Gdy zaznaczona jest cała tabela, Apply to oferuje All grid lines, All divider lines, Top &amp; bottom border i Left &amp; right border.</li>
+</ul>
+<p>Style linii: None, Thin, Medium, Thick, Double, Dashed, Dotted i Dash-dot. Wartość Automatic w polu Line color używa systemowego szarego koloru linii siatki.</p>
+<h2 id="alignment"><a name="alignment"></a>Wyrównanie</h2>
+<p>Wybierz polecenie Format &gt; Alignment albo użyj pola Alignment na karcie Style:</p>
+<ul>
+<li>Smart – liczby do prawej, tekst do lewej.</li>
+<li>Left, Center, Right – wyrównują w ten sposób wszystkie wartości.</li>
+</ul>
+<h2 id="sizes"><a name="sizes"></a>Szerokości kolumn i wysokości wierszy</h2>
+<p>Przeciągnij krawędź nazwy elementu, żeby zmienić szerokość kolumny lub wysokość wiersza; podczas przeciągania pasek stanu pokazuje rozmiar. Gdy zaznaczonych jest kilka elementów, zmieniają się wszystkie. Kliknij dwukrotnie krawędź, żeby dopasować rozmiar do zawartości. Przeciągnięcie do rozmiaru mniejszego niż 3 punkty ukrywa element; pasek stanu pokazuje wtedy Hide. Rozmiary są pokazywane w jednostkach ustawionych w oknie Settings.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="06-views.html"><span>Poprzedni</span> Widoki</a>
+<a class="next" rel="next" href="08-presentations.html"><span>Następny</span> Prezentacje</a>
+</nav>
+</main>
+</body>
+</html>

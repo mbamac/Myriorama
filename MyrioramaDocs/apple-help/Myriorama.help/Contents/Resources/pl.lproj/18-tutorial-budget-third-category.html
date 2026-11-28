@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Budżet 3: Dodawanie wymiaru</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-budget-third-category"><a name="tutorial-budget-third-category"></a>Budżet 3: Dodawanie wymiaru</h1>
+<p>W tej lekcji budżet dostaje trzecią kategorię, Osoba, żeby mieścił wydatki dwóch osób: Anny i Bartka. Potem przestawiasz tabelę bez zmiany żadnych danych. Zacznij od modelu Budżet z lekcji <a href="17-tutorial-budget-data.html">Wpisywanie liczb</a>.</p>
+<h2 id="budget-add-category"><a name="budget-add-category"></a>Dodaj kategorię</h2>
+<p>Kategoria dodaje nowy wymiar do każdej komórki.</p>
+<ol>
+<li>Kliknij dowolną komórkę tabeli, żeby żaden kafelek kategorii nie był zaznaczony.</li>
+<li>Wybierz polecenie Create &gt; Category. Na końcu wierszy pojawia się nowa kategoria z zaznaczoną nazwą.</li>
+<li>Wpisz <code>Osoba</code> i naciśnij Return.</li>
+</ol>
+<p>Obok kafelka Wydatek pojawia się nowy kafelek, Osoba, a każda nazwa wydatku ma teraz jeden własny wiersz o nazwie Item C1. Wszystkie wpisane liczby należą do Item C1.</p>
+<h2 id="budget-name-people"><a name="budget-name-people"></a>Nazwij osoby</h2>
+<ol>
+<li>Kliknij dowolną nazwę wiersza Item C1.</li>
+<li>Wpisz <code>Anna</code> i naciśnij Return.</li>
+<li>Naciśnij Return. Za elementem Anna pojawia się nowy element z zaznaczoną nazwą.</li>
+<li>Wpisz <code>Bartek</code> i naciśnij Return.</li>
+</ol>
+<p>Każdy wydatek ma teraz dwa wiersze: Anna i Bartek. Wiersze Anny zawierają wpisane liczby. Wiersze Bartka są puste, z wyjątkiem wiersza Total, który pokazuje 0,00 PLN.</p>
+<h2 id="budget-pages"><a name="budget-pages"></a>Pokaż jedną osobę naraz</h2>
+<p>Kategoria w obszarze stron pokazuje naraz jeden swój element, jak strony książki.</p>
+<ol>
+<li>Kliknij kafelek Osoba z klawiszem Control, żeby otworzyć jego menu podręczne, i wybierz Move to Pages. Tabela pokazuje teraz tylko liczby Anny. Obok kafelka Osoba są menu podręczne z napisem Anna oraz przyciski poprzedniej i następnej strony.</li>
+<li>Kliknij przycisk następnej strony obok kafelka Osoba.</li>
+</ol>
+<p>Menu podręczne pokazuje teraz Bartek, a tabela – stronę Bartka: pustą, z wyjątkiem wiersza Total.</p>
+<h2 id="budget-ben-data"><a name="budget-ben-data"></a>Wpisz liczby Bartka</h2>
+<p>Bartek dzieli z Anną czynsz i jedzenie, więc w jego budżecie są tylko transport i rozrywka.</p>
+<ol>
+<li>Upewnij się, że menu podręczne obok kafelka Osoba pokazuje Bartek, a potem zaznacz sześć komórek wiersza Transport.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill…, wpisz <code>80</code> w polu Start i <code>0</code> w polu Step, a potem kliknij przycisk Fill.</li>
+<li>Zaznacz sześć komórek wiersza Rozrywka.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill…, wpisz <code>120</code> w polu Start i <code>0</code> w polu Step, a potem kliknij przycisk Fill.</li>
+</ol>
+<p>Wiersz Total Bartka pokazuje 200,00 PLN w każdym miesiącu. Podsumowanie grupy działa na każdej stronie bez nowej formuły.</p>
+<h2 id="budget-pivot"><a name="budget-pivot"></a>Obróć tabelę</h2>
+<p>Kategorie możesz w każdej chwili przenosić między wierszami, kolumnami i stronami. Dane zostają te same; zmienia się tylko układ.</p>
+<ol>
+<li>Kliknij kafelek Wydatek z klawiszem Control i wybierz Move to Columns.</li>
+<li>Kliknij kafelek Miesiąc z klawiszem Control i wybierz Move to Rows. Miesiące biegną teraz w dół wierszami, a Czynsz, Jedzenie, Transport, Rozrywka i Total – w poprzek kolumnami.</li>
+<li>Kliknij kafelek Osoba z klawiszem Control i wybierz Move to Columns.</li>
+</ol>
+<p>Każda kolumna wydatku dzieli się teraz na Anna i Bartek, więc widzisz obie osoby obok siebie. Zamiast menu podręcznego możesz też przeciągnąć kafelek do innego obszaru.</p>
+<h2 id="budget-whats-next"><a name="budget-whats-next"></a>Co dalej</h2>
+<p>Model ma teraz trzy kategorie, a jego tabela była już układana na kilka sposobów. Więcej znajdziesz tu:</p>
+<ul>
+<li><a href="03-data.html">Praca z danymi</a> – więcej sposobów dodawania, grupowania, sortowania i ukrywania elementów.</li>
+<li><a href="06-views.html">Widoki</a> – kilka układów tych samych danych obok siebie.</li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a> – czcionki, kolory i linie.</li>
+</ul>
+<p>Następny samouczek, <a href="19-tutorial-sales-model.html">Budowa modelu sprzedaży</a>, korzysta z formuł, widoków i prezentacji z wykresem.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="17-tutorial-budget-data.html"><span>Poprzedni</span> Budżet 2: Wpisywanie liczb</a>
+<a class="next" rel="next" href="19-tutorial-sales-model.html"><span>Następny</span> Sprzedaż 1: Budowa modelu sprzedaży</a>
+</nav>
+</main>
+</body>
+</html>

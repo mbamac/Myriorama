@@ -1,0 +1,307 @@
+/* Stylesheet shared by the HTML site (body.site) and the Apple Help book (body.help). */
+
+:root {
+	--bg: #ffffff;
+	--fg: #1d1d1f;
+	--muted: #6e6e73;
+	--line: #d2d2d7;
+	--accent: #0066cc;
+	--code-bg: #f5f5f7;
+	--sidebar-bg: #fafafa;
+	color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #1d1d1f;
+		--fg: #f5f5f7;
+		--muted: #a1a1a6;
+		--line: #424245;
+		--accent: #2997ff;
+		--code-bg: #2c2c2e;
+		--sidebar-bg: #232325;
+	}
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--fg);
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+/* Top bar */
+
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.6rem 1rem;
+	border-bottom: 1px solid var(--line);
+}
+
+.top .home {
+	font-weight: 600;
+	color: var(--fg);
+}
+
+.lang a,
+.lang span {
+	margin-left: 0.75rem;
+	font-size: 0.9rem;
+}
+
+.lang span[aria-current] {
+	color: var(--muted);
+}
+
+/* Site layout: sidebar + content */
+
+.layout {
+	display: grid;
+	grid-template-columns: 16rem minmax(0, 1fr);
+	min-height: calc(100vh - 3rem);
+}
+
+.sidebar {
+	padding: 1.25rem 1rem;
+	border-right: 1px solid var(--line);
+	background: var(--sidebar-bg);
+	font-size: 0.92rem;
+}
+
+.sidebar h2 {
+	margin: 0 0 0.75rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+
+.sidebar ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sidebar li {
+	margin: 0.25rem 0;
+}
+
+.sidebar li.current > a {
+	font-weight: 600;
+	color: var(--fg);
+}
+
+.sidebar .onpage {
+	margin: 0.25rem 0 0.5rem 0.9rem;
+	border-left: 2px solid var(--line);
+	padding-left: 0.6rem;
+}
+
+.sidebar .onpage a {
+	color: var(--muted);
+}
+
+main {
+	padding: 1.5rem 2.5rem 3rem;
+	max-width: 52rem;
+}
+
+body.help main {
+	padding: 1rem 1.25rem 2rem;
+	max-width: none;
+}
+
+@media (max-width: 800px) {
+	.layout {
+		grid-template-columns: 1fr;
+	}
+
+	.sidebar {
+		border-right: 0;
+		border-bottom: 1px solid var(--line);
+	}
+
+	main {
+		padding: 1rem;
+	}
+}
+
+/* Content */
+
+article h1 {
+	margin: 0 0 1rem;
+	font-size: 2rem;
+	line-height: 1.2;
+	letter-spacing: -0.01em;
+}
+
+article h2 {
+	margin: 2rem 0 0.75rem;
+	padding-top: 0.5rem;
+	font-size: 1.4rem;
+	border-top: 1px solid var(--line);
+}
+
+article h3 {
+	margin: 1.5rem 0 0.5rem;
+	font-size: 1.1rem;
+}
+
+article h4 {
+	margin: 1.25rem 0 0.5rem;
+	font-size: 1rem;
+}
+
+article p,
+article ul,
+article ol {
+	margin: 0 0 1rem;
+}
+
+article li {
+	margin: 0.3rem 0;
+}
+
+article li > ul,
+article li > ol {
+	margin-bottom: 0.3rem;
+}
+
+article code {
+	font: 0.9em "SF Mono", Menlo, Monaco, Consolas, monospace;
+	background: var(--code-bg);
+	padding: 0.1em 0.35em;
+	border-radius: 4px;
+}
+
+article pre {
+	margin: 0 0 1rem;
+	padding: 0.75rem 1rem;
+	background: var(--code-bg);
+	border-radius: 8px;
+	overflow-x: auto;
+}
+
+article pre code {
+	padding: 0;
+	background: none;
+}
+
+article kbd {
+	font: 0.85em -apple-system, BlinkMacSystemFont, sans-serif;
+	padding: 0.1em 0.4em;
+	border: 1px solid var(--line);
+	border-bottom-width: 2px;
+	border-radius: 4px;
+	background: var(--code-bg);
+}
+
+article blockquote {
+	margin: 0 0 1rem;
+	padding: 0.5rem 1rem;
+	border-left: 3px solid var(--accent);
+	color: var(--muted);
+}
+
+article table {
+	border-collapse: collapse;
+	margin: 0 0 1rem;
+	width: 100%;
+	font-size: 0.95rem;
+}
+
+article th,
+article td {
+	padding: 0.4rem 0.6rem;
+	border-bottom: 1px solid var(--line);
+	vertical-align: top;
+}
+
+article th {
+	text-align: left;
+	font-weight: 600;
+}
+
+article img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 6px;
+	border: 1px solid var(--line);
+}
+
+article hr {
+	border: 0;
+	border-top: 1px solid var(--line);
+	margin: 2rem 0;
+}
+
+/* Help book table of contents on the index page */
+
+.book ol {
+	padding-left: 1.25rem;
+}
+
+.book > ol > li {
+	margin: 0.5rem 0;
+	font-weight: 600;
+}
+
+.book ol ol li {
+	font-weight: 400;
+}
+
+/* Previous / next */
+
+.pager {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 2.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--line);
+}
+
+.pager a {
+	display: block;
+	max-width: 48%;
+}
+
+.pager a span {
+	display: block;
+	font-size: 0.8rem;
+	color: var(--muted);
+}
+
+.pager .next {
+	margin-left: auto;
+	text-align: right;
+}
+
+footer {
+	padding: 1rem;
+	border-top: 1px solid var(--line);
+	font-size: 0.8rem;
+	color: var(--muted);
+	text-align: center;
+}

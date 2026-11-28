@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sprzedaż 6: Drukowanie raportu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-printing"><a name="tutorial-sales-printing"></a>Sprzedaż 6: Drukowanie raportu</h1>
+<p>W tej lekcji ustawiasz strony wydruku całej tabeli, umieszczasz Herbatę na osobnej stronie i zapisujesz strony jako plik PDF. Potem drukujesz prezentację. Zacznij od modelu Sprzedaż z lekcji <a href="23-tutorial-sales-presentation.html">Prezentacja z wykresem</a>.</p>
+<h2 id="sales-page-setup"><a name="sales-page-setup"></a>Ustaw strony</h2>
+<p>Każdy widok i każda prezentacja ma własne ustawienia strony. Cała tabela jest szersza niż strona w orientacji pionowej, więc wydrukuj ją w orientacji poziomej.</p>
+<ol>
+<li>Na pasku bocznym kliknij Według produktu pod Sprzedaż.</li>
+<li>Wybierz polecenie File &gt; Page Setup…. Otwiera się okno dialogowe ustawień strony. Pola Myriorama są u dołu okna; jeśli są ukryte, kliknij trójkąt rozwijania obok nazwy Myriorama.</li>
+<li>W polu Orientation kliknij przycisk orientacji poziomej.</li>
+<li>W Content usuń zaznaczenie Formula pane, żeby drukowała się tylko tabela.</li>
+<li>Zaznacz Center horizontally.</li>
+<li>Kliknij Header/Footer….</li>
+<li>Kliknij pole Footer i naciśnij Command-A.</li>
+<li>Wpisz <code>{L}{V}{R}Strona {#} z {P}</code>.</li>
+<li>Kliknij pusty fragment okna dialogowego, żeby zamknąć edytor nagłówka i stopki.</li>
+<li>Kliknij OK.</li>
+</ol>
+<p>Stopka każdej strony pokazuje teraz nazwę widoku po lewej, a po prawej numer strony z liczbą stron, na przykład Strona 1 z 2. Nagłówek zostaje domyślny: nazwa modelu na środku.</p>
+<h2 id="sales-page-break"><a name="sales-page-break"></a>Dodaj podział strony</h2>
+<p>Myriorama sama dzieli dużą tabelę na strony. Możesz też wybrać, gdzie kończy się strona.</p>
+<ol>
+<li>Kliknij nazwę wiersza Herbata. Zaznaczają się trzy wiersze produktu Herbata.</li>
+<li>Wybierz polecenie Worksheet &gt; Add Page Break.</li>
+<li>Jeśli inspektor nie jest widoczny, wybierz polecenie View &gt; Show Inspector.</li>
+<li>Kliknij View u góry inspektora i zaznacz Page breaks.</li>
+</ol>
+<p>Linia pod wierszem Przychód produktu Herbata pokazuje, gdzie kończy się pierwsza strona.</p>
+<h2 id="sales-print-pdf"><a name="sales-print-pdf"></a>Zapisz strony jako PDF</h2>
+<p>Plik PDF przechowuje wydrukowane strony, żeby można je było udostępnić albo wydrukować później.</p>
+<ol>
+<li>Wybierz polecenie File &gt; Print…. Panel drukowania pokazuje podgląd pierwszej strony z wierszami produktu Herbata.</li>
+<li>Obejrzyj w podglądzie drugą stronę: są na niej Kakao i Kawa.</li>
+<li>W menu PDF u dołu panelu wybierz Save as PDF.</li>
+<li>Wpisz nazwę <code>Sprzedaż według produktu</code>, wybierz folder i kliknij Save.</li>
+</ol>
+<p>W folderze jest teraz dwustronicowy plik <code>Sprzedaż według produktu.pdf</code>. Żeby zamiast tego wydrukować na papierze, wybierz drukarkę w panelu drukowania i kliknij Print.</p>
+<h2 id="sales-print-presentation"><a name="sales-print-presentation"></a>Wydrukuj prezentację</h2>
+<p>Prezentacja ma własne ustawienia strony, z domyślnym nagłówkiem i stopką.</p>
+<ol>
+<li>Na pasku bocznym kliknij Raport.</li>
+<li>Wybierz polecenie File &gt; Print….</li>
+</ol>
+<p>Podgląd pokazuje stronę prezentacji z tytułem, wykresem i tabelą oraz z domyślnym nagłówkiem i stopką. Kliknij Print albo zapisz ją jako PDF, tak jak wcześniej.</p>
+<h2 id="sales-whats-next"><a name="sales-whats-next"></a>Co dalej</h2>
+<p>Gotowy model ma formuły, grupy, dwa widoki, prezentację i wydrukowany raport. Żeby dowiedzieć się więcej, przeczytaj:</p>
+<ul>
+<li><a href="04-formulas.html">Formuły</a> – wszystkie reguły formuł, w tym klauzule <code>In</code> i pozycje takie jak <code>[PREV]</code>.</li>
+<li><a href="05-functions.html">Funkcje</a> – wszystkie funkcje, których możesz używać w formułach.</li>
+<li><a href="08-presentations.html">Prezentacje</a> – rysunki, obrazy i wszystkie ustawienia wykresów.</li>
+<li><a href="09-printing.html">Drukowanie</a> – każde pole Page Setup i wszystkie kody nagłówka i stopki.</li>
+</ul>
+<p>Następny samouczek, <a href="25-tutorial-trip-import.html">Import pliku CSV</a>, wczytuje dane z pliku tekstowego i pracuje z datami.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="23-tutorial-sales-presentation.html"><span>Poprzedni</span> Sprzedaż 5: Prezentacja z wykresem</a>
+<a class="next" rel="next" href="25-tutorial-trip-import.html"><span>Następny</span> Podróż 1: Import pliku CSV</a>
+</nav>
+</main>
+</body>
+</html>

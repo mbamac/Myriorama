@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Budget 3: Adding a dimension</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-budget-third-category"><a name="tutorial-budget-third-category"></a>Budget 3: Adding a dimension</h1>
+<p>In this lesson the budget gets a third category, Person, so that it holds the spending of two people, Anna and Ben. Then you rearrange the table without changing any data. Start with the model Budget from <a href="17-tutorial-budget-data.html">Entering numbers</a>.</p>
+<h2 id="budget-add-category"><a name="budget-add-category"></a>Add a category</h2>
+<p>A category adds a new dimension to every cell.</p>
+<ol>
+<li>Click any cell of the table, so that no category tile is selected.</li>
+<li>Choose Create &gt; Category. A new category appears at the end of the rows, with its name selected.</li>
+<li>Type <code>Person</code> and press Return.</li>
+</ol>
+<p>A new tile, Person, joins the tile Expense, and each expense name now has one row of its own, named Item C1. All numbers you entered belong to Item C1.</p>
+<h2 id="budget-name-people"><a name="budget-name-people"></a>Name the people</h2>
+<ol>
+<li>Click any row name Item C1.</li>
+<li>Type <code>Anna</code> and press Return.</li>
+<li>Press Return. A new item appears after Anna, with its name selected.</li>
+<li>Type <code>Ben</code> and press Return.</li>
+</ol>
+<p>Each expense row now has two rows, Anna and Ben. Anna’s rows hold the numbers you entered. Ben’s rows are empty, except for the Total row, which shows $0.00.</p>
+<h2 id="budget-pages"><a name="budget-pages"></a>Show one person at a time</h2>
+<p>A category in the pages area shows one of its items at a time, like the pages of a book.</p>
+<ol>
+<li>Control-click the tile Person to open its shortcut menu, and choose Move to Pages. The table now shows only Anna’s numbers. Next to the tile Person are a pop-up menu that reads Anna and buttons for the previous and next page.</li>
+<li>Click the next page button next to the tile Person.</li>
+</ol>
+<p>The pop-up menu now reads Ben, and the table shows Ben’s page: empty, except for the Total row.</p>
+<h2 id="budget-ben-data"><a name="budget-ben-data"></a>Enter Ben’s numbers</h2>
+<p>Ben shares the rent and food with Anna, so his budget has only transport and fun.</p>
+<ol>
+<li>Make sure the pop-up menu next to the tile Person reads Ben, then select the six cells of the Transport row.</li>
+<li>Choose Worksheet &gt; Data Fill…, enter <code>80</code> in Start and <code>0</code> in Step, and click the Fill button.</li>
+<li>Select the six cells of the Fun row.</li>
+<li>Choose Worksheet &gt; Data Fill…, enter <code>120</code> in Start and <code>0</code> in Step, and click the Fill button.</li>
+</ol>
+<p>Ben’s Total row shows $200.00 in every month. The group summary works on every page without a new formula.</p>
+<h2 id="budget-pivot"><a name="budget-pivot"></a>Turn the table</h2>
+<p>You can move categories between rows, columns, and pages at any time. The data stays the same; only the layout changes.</p>
+<ol>
+<li>Control-click the tile Expense and choose Move to Columns.</li>
+<li>Control-click the tile Month and choose Move to Rows. The months now run down the rows, and Rent, Food, Transport, Fun, and Total run across the columns.</li>
+<li>Control-click the tile Person and choose Move to Columns.</li>
+</ol>
+<p>Each expense column now splits into Anna and Ben, so you see both people side by side. You can also drag a tile to another area instead of using the shortcut menu.</p>
+<h2 id="budget-whats-next"><a name="budget-whats-next"></a>What’s next</h2>
+<p>You have built a model with three categories and arranged it in several ways. To learn more:</p>
+<ul>
+<li><a href="03-data.html">Working with data</a> — more ways to add, group, sort, and hide items.</li>
+<li><a href="06-views.html">Views</a> — keep several layouts of the same data side by side.</li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a> — fonts, colors, and lines.</li>
+</ul>
+<p>The next tutorial, <a href="19-tutorial-sales-model.html">Building the sales model</a>, uses formulas, views, and a presentation with a chart.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="17-tutorial-budget-data.html"><span>Previous</span> Budget 2: Entering numbers</a>
+<a class="next" rel="next" href="19-tutorial-sales-model.html"><span>Next</span> Sales 1: Building the sales model</a>
+</nav>
+</main>
+</body>
+</html>

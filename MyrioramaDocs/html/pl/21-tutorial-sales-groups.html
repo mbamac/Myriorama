@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprzedaż 3: Grupy i podsumowania – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/21-tutorial-sales-groups.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li class="current"><a href="21-tutorial-sales-groups.html" aria-current="page">Sprzedaż 3: Grupy i podsumowania</a>
+<ol class="onpage">
+<li><a href="#sales-group-year">Zgrupuj kwartały</a></li>
+<li><a href="#sales-read-totals">Odczytaj sumy</a></li>
+<li><a href="#sales-average-price">Oblicz średnią cenę</a></li>
+<li><a href="#sales-overlap">Zobacz nakładanie się formuł</a></li>
+<li><a href="#sales-collapse">Zwiń rok</a></li>
+</ol>
+</li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-groups"><a name="tutorial-sales-groups"></a>Sprzedaż 3: Grupy i podsumowania</h1>
+<p>W tej lekcji grupujesz cztery kwartały w rok, dodajesz sumę roczną i decydujesz, która formuła oblicza komórkę, gdy chcą ją obliczać dwie formuły. Zacznij od modelu Sprzedaż z lekcji <a href="20-tutorial-sales-formulas.html">Formuły na elementach</a>.</p>
+<h2 id="sales-group-year"><a name="sales-group-year"></a>Zgrupuj kwartały</h2>
+<p><strong>Uwaga:</strong> Jeśli ustawienie Automatic group summary w Myriorama &gt; Settings… ma wartość inną niż None, przed rozpoczęciem ustaw je na None albo, jeśli ma wartość Total, pomiń kroki 4 i 5.</p>
+<ol>
+<li>Kliknij nazwę kolumny K1, a potem kliknij z klawiszem Shift nazwę kolumny K4. Cztery kolumny zostają zaznaczone.</li>
+<li>Wybierz polecenie Create &gt; Item Group. Nad czterema kolumnami pojawia się nazwa nowej grupy, zaznaczona do wpisania.</li>
+<li>Wpisz <code>Rok</code> i naciśnij Return.</li>
+<li>Wybierz polecenie Worksheet &gt; Add Group Summary….</li>
+<li>Sprawdź, czy Summary ma wartość Total, i kliknij Add.</li>
+</ol>
+<p>Za kolumną K4 pojawia się nowa kolumna Total, a panel formuł ma drugą formułę: <code>Rok.Total = GROUPSUM(Rok)</code>.</p>
+<h2 id="sales-read-totals"><a name="sales-read-totals"></a>Odczytaj sumy</h2>
+<p>Kolumna Total sumuje cztery kwartały w każdym wierszu. W tabeli poniżej komórki Total każdego produktu są zestawione obok siebie:</p>
+<table>
+<thead>
+<tr>
+<th>Produkt</th>
+<th style="text-align:right">Sztuki</th>
+<th style="text-align:right">Cena</th>
+<th style="text-align:right">Przychód</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kawa</td>
+<td style="text-align:right">5150</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">23175</td>
+</tr>
+<tr>
+<td>Herbata</td>
+<td style="text-align:right">3410</td>
+<td style="text-align:right">12,8</td>
+<td style="text-align:right">10912</td>
+</tr>
+<tr>
+<td>Kakao</td>
+<td style="text-align:right">1910</td>
+<td style="text-align:right">15,2</td>
+<td style="text-align:right">7258</td>
+</tr>
+</tbody>
+</table>
+<p>Sztuki i przychód się zgadzają, ale suma czterech cen nic nie znaczy. Poprawisz to w następnej sekcji.</p>
+<p>Suma przychodu się zgadza, bo komórki, w których spotykają się Przychód i Total, obliczają dwie formuły: <code>Przychód = Sztuki * Cena</code> (linia 1) i <code>Rok.Total = GROUPSUM(Rok)</code> (linia 2). Gdy formuły się nakładają, wygrywa ta o wyższym numerze linii, więc te komórki sumują przychód z kwartałów.</p>
+<h2 id="sales-average-price"><a name="sales-average-price"></a>Oblicz średnią cenę</h2>
+<p>Roczna cena produktu to jego przychód podzielony przez liczbę sztuk. Mówi o tym formuła dla komórek Cena w kolumnie Total.</p>
+<ol>
+<li>Kliknij pustą ostatnią linię panelu formuł.</li>
+<li>Wpisz <code>Cena:Total = Przychód / Sztuki</code> i naciśnij Return.</li>
+</ol>
+<p>Dwukropek łączy nazwy z różnych kategorii, więc <code>Cena:Total</code> oznacza komórki, w których spotykają się Cena i Total. Nowa formuła ma linię 3, więc w tych komórkach wygrywa z linią 2. Kolumna Total pokazuje teraz ceny 4,5; 3,2 i 3,8.</p>
+<h2 id="sales-overlap"><a name="sales-overlap"></a>Zobacz nakładanie się formuł</h2>
+<p>Gdy formuły się nakładają, mówią o tym ich linie.</p>
+<ol>
+<li>Spójrz na panel formuł: linia 1 mówi Overlapped by formula 2, linia 2 mówi Overlaps formula 1 i Overlapped by formula 3, a linia 3 mówi Overlaps formula 2.</li>
+<li>Kliknij linię 3, żeby ją zaznaczyć, a potem kliknij Formula Overlap na pasku stanu.</li>
+</ol>
+<p>Okno wyskakujące wymienia linię 3 i formuły, które mają z nią wspólne komórki. Przeciągnięcie uchwytu linii 3 w górę lub w dół zmieniłoby jej priorytet; naciśnij Esc, żeby zamknąć okno wyskakujące bez zmian.</p>
+<h2 id="sales-collapse"><a name="sales-collapse"></a>Zwiń rok</h2>
+<p>Grupę z podsumowaniem można pokazać jako samo podsumowanie.</p>
+<ol>
+<li>Kliknij nazwę kolumny Rok.</li>
+<li>Wybierz polecenie Worksheet &gt; Collapse Group. Pod nazwą Rok zostaje tylko kolumna Total, a znacznik pokazuje, że grupa jest zwinięta.</li>
+<li>Wybierz polecenie Worksheet &gt; Expand Group.</li>
+</ol>
+<p>Kwartały wracają.</p>
+<p>Model ma teraz sumy roczne. W następnej lekcji, <a href="22-tutorial-sales-views.html">Widoki i przestawianie</a>, tworzysz drugi widok tych samych danych.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="20-tutorial-sales-formulas.html"><span>Poprzedni</span> Sprzedaż 2: Formuły na elementach</a>
+<a class="next" rel="next" href="22-tutorial-sales-views.html"><span>Następny</span> Sprzedaż 4: Widoki i przestawianie</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/11-windows.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li class="current"><a href="11-windows.html" aria-current="page">Windows</a>
+<ol class="onpage">
+<li><a href="#model-window">Model window</a></li>
+<li><a href="#shortcut-menus">Shortcut menus</a></li>
+<li><a href="#sheets">Sheets</a></li>
+<li><a href="#functions-reference-window">Functions Reference</a></li>
+<li><a href="#about-window">About Myriorama</a></li>
+</ol>
+</li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="windows"><a name="windows"></a>Windows</h1>
+<p>This chapter lists the parts of Myriorama’s windows, its shortcut menus, and the sheets that open over a model window.</p>
+<h2 id="model-window"><a name="model-window"></a>Model window</h2>
+<p>A model window has the sidebar on the left, the data pane and the formula pane in the middle (or a presentation), the status bar at the bottom, and the inspector on the right. A new or opened model opens as a tab of the model window in front. Each window remembers the height of its formula pane, whether the formula pane and the inspector are shown, and the part it shows. Unless you turned on Close windows when quitting an application in System Settings, windows come back as you left them when you open Myriorama again. See <a href="01-introduction.html#the-model-window">Introduction</a>.</p>
+<h3 id="sidebar-list"><a name="sidebar-list"></a>Sidebar</h3>
+<p>The sidebar lists the worksheets with their views under Worksheets, and the presentations under Presentations when the model has any. A worksheet with one view takes a single line, such as <code>Worksheet1 · View1</code>; a worksheet with several views has a line you can expand.</p>
+<ul>
+<li>Click a line to show that part in the window.</li>
+<li>Press Return or double-click a line to rename it; press Esc to cancel. On the single line of a worksheet with one view, this renames the worksheet; its shortcut menu has Rename Worksheet and Rename View.</li>
+<li>Press Delete to delete the selected view or presentation. Deleting the only view of a worksheet deletes the worksheet; the last worksheet can’t be deleted. Hotviews and charts that showed a deleted view become pictures. To delete a worksheet with several views, Control-click its line and choose Delete.</li>
+<li>Command-click a view or presentation line to open it in a window of its own. A window icon marks parts open in another window.</li>
+<li>While the sidebar has the keyboard, Edit &gt; Copy copies the view shown and Edit &gt; Paste pastes a copied view as a new worksheet.</li>
+<li>Click + at the bottom of the sidebar to add a worksheet.</li>
+</ul>
+<p>See <a href="06-views.html#worksheets-and-views">Worksheets and views</a>.</p>
+<h3 id="toolbar-buttons"><a name="toolbar-buttons"></a>Toolbar buttons</h3>
+<p>The toolbar shows icons without labels; hold the pointer over a button to see its name. When the window shows a view:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Formula</td>
+<td>Opens a formula line for the selection, ending in <code>=</code></td>
+</tr>
+<tr>
+<td>Add Item</td>
+<td>Adds an item after the selected one</td>
+</tr>
+<tr>
+<td>Add Category</td>
+<td>Adds a category</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Groups the selected items</td>
+</tr>
+<tr>
+<td>Group Summary</td>
+<td>Opens the Add Group Summary sheet for the selected group</td>
+</tr>
+<tr>
+<td>Bold, Italic, Underline</td>
+<td>Turn the emphasis of the selection on or off</td>
+</tr>
+<tr>
+<td>Number Format</td>
+<td>Sets the number format of the selection</td>
+</tr>
+<tr>
+<td>Hide Items</td>
+<td>Hides the selected items</td>
+</tr>
+<tr>
+<td>Show All</td>
+<td>Shows all hidden items</td>
+</tr>
+<tr>
+<td>New View</td>
+<td>Adds a copy of the current view</td>
+</tr>
+<tr>
+<td>Hotview</td>
+<td>Makes a hotview of the selection</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Shows or hides the inspector; its help tag reads Show Inspector or Hide Inspector</td>
+</tr>
+</tbody>
+</table>
+<p>When the window shows a presentation:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Select, Line, Oval, Rectangle, Text Block</td>
+<td>Choose a tool; Option-click to keep the tool after drawing</td>
+</tr>
+<tr>
+<td>Bring to Front, Send to Back</td>
+<td>Change which objects lie on top</td>
+</tr>
+<tr>
+<td>Group, Ungroup</td>
+<td>Join objects into one, or split a group</td>
+</tr>
+<tr>
+<td>Bold, Italic, Underline</td>
+<td>Change the selected text blocks</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Shows or hides the inspector; its help tag reads Show Inspector or Hide Inspector</td>
+</tr>
+</tbody>
+</table>
+<p>The toolbar can’t be customized.</p>
+<h3 id="inspector-tabs"><a name="inspector-tabs"></a>Inspector tabs</h3>
+<p>The inspector has a fixed width and shows the name of the selection at the top, or Formula and its number while one formula line is selected.</p>
+<p>For a view:</p>
+<ul>
+<li>Style — number format, font, colors, lines, and alignment of the selection. See <a href="07-formats-and-styles.html">Formats and styles</a>.</li>
+<li>View — what the view shows. See <a href="06-views.html#view-settings">View settings</a>.</li>
+<li>Formulas — appears instead of Style and View while a formula is selected or typed. See <a href="12-settings.html#model-settings">Model settings</a>.</li>
+<li>Recalc — recalculation and iterations. See <a href="04-formulas.html#recalculation">Recalculation</a>.</li>
+<li>Notes — the note of the view.</li>
+</ul>
+<p>For a presentation:</p>
+<ul>
+<li>Style — position, size, lines, colors, shadow, and text of the selected objects. See <a href="08-presentations.html#object-style">Object style</a>.</li>
+<li>Chart — the settings of the selected chart. See <a href="08-presentations.html#chart-settings">Chart settings</a>.</li>
+<li>Page — grid and pages. See <a href="08-presentations.html#pages">Pages</a>.</li>
+<li>Notes — the note of the presentation.</li>
+</ul>
+<h2 id="shortcut-menus"><a name="shortcut-menus"></a>Shortcut menus</h2>
+<p>Control-click an item to see its shortcut menu. If the item is part of the selection, the command acts on the whole selection; otherwise it acts on the item you Control-click. Rename, the commands of category tiles, and the commands of the sidebar always act on that item.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Commands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cells</td>
+<td>Cut, Copy, Paste, Paste Special…, Clear…, New Formula, Mark Formulas, Hide Items, Chart (unavailable when the selection gives no series or more than 23), Number Format</td>
+</tr>
+<tr>
+<td>Item names</td>
+<td>Add Item, Add Item Before, Delete Item (Delete Items, Delete Group), Rename, Create Item Group, Ungroup Items, Add Group Summary…, Collapse Group, Expand Group, Hide Items, Show Items, Sort Items…, New Formula</td>
+</tr>
+<tr>
+<td>Category tiles</td>
+<td>Add Category, Rename, Delete Category, Move to Rows, Move to Columns, Move to Pages, Move Earlier, Move Later</td>
+</tr>
+<tr>
+<td>Formula lines</td>
+<td>Check, Mark Cells, Formula Overlap…, Cut, Copy, Paste, Delete</td>
+</tr>
+<tr>
+<td>Sidebar, empty part</td>
+<td>New Worksheet, New Presentation, Paste</td>
+</tr>
+<tr>
+<td>Sidebar, view</td>
+<td>Open in New Window, New View, Duplicate Worksheet, Rename (Rename Worksheet and Rename View on the single line of a worksheet with one view), Copy, Paste, Delete</td>
+</tr>
+<tr>
+<td>Sidebar, worksheet</td>
+<td>New View, Duplicate Worksheet, Rename, Paste, Delete</td>
+</tr>
+<tr>
+<td>Sidebar, presentation</td>
+<td>Open in New Window, New Presentation, Rename, Delete</td>
+</tr>
+</tbody>
+</table>
+<p>Cells have no shortcut menu while you type a formula, and an empty formula line or a line being edited has none either. The presentation page and its objects have no shortcut menu.</p>
+<h2 id="sheets"><a name="sheets"></a>Sheets</h2>
+<p>These sheets open over the model window. In each, press Return for the default button and Esc to cancel.</p>
+<table>
+<thead>
+<tr>
+<th>Sheet</th>
+<th>Opens with</th>
+<th>See</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create Items</td>
+<td>Create &gt; Items…</td>
+<td><a href="03-data.html#adding-items">Adding items</a></td>
+</tr>
+<tr>
+<td>Add Group Summary</td>
+<td>Worksheet &gt; Add Group Summary…</td>
+<td><a href="03-data.html#group-summaries">Group summaries</a></td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>Edit &gt; Clear…</td>
+<td><a href="03-data.html#clearing-cells">Clearing cells</a></td>
+</tr>
+<tr>
+<td>Paste Special</td>
+<td>Edit &gt; Paste Special…</td>
+<td><a href="03-data.html#paste-special">Paste Special</a></td>
+</tr>
+<tr>
+<td>Data Fill</td>
+<td>Worksheet &gt; Data Fill…</td>
+<td><a href="03-data.html#data-fill">Data Fill</a></td>
+</tr>
+<tr>
+<td>Sort Items</td>
+<td>Worksheet &gt; Sort Items…</td>
+<td><a href="03-data.html#sorting-items">Sorting items</a></td>
+</tr>
+<tr>
+<td>Formats (Done only, no Cancel)</td>
+<td>Worksheet &gt; Edit Formats…</td>
+<td><a href="07-formats-and-styles.html#format-codes">Format codes</a></td>
+</tr>
+<tr>
+<td>Functions</td>
+<td>Functions… in the formula bar, while you type a formula</td>
+<td><a href="05-functions.html#using-functions">Using functions</a></td>
+</tr>
+<tr>
+<td>Import Text</td>
+<td>File &gt; Import Text…</td>
+<td><a href="13-files.html#importing-text">Importing text</a></td>
+</tr>
+<tr>
+<td>Export Text</td>
+<td>File &gt; Export Text…</td>
+<td><a href="13-files.html#exporting-text">Exporting text</a></td>
+</tr>
+<tr>
+<td>Add Hotview, Add Chart</td>
+<td>Create &gt; Hotview, Create &gt; Chart, when the model has presentations</td>
+<td><a href="08-presentations.html#hotviews">Hotviews</a></td>
+</tr>
+<tr>
+<td>Paste Special (presentation)</td>
+<td>Edit &gt; Paste Special… in a presentation</td>
+<td><a href="08-presentations.html#arranging-objects">Selecting and arranging objects</a></td>
+</tr>
+</tbody>
+</table>
+<p>Page Setup and Print use the system’s panels; see <a href="09-printing.html">Printing</a>.</p>
+<h3 id="functions-sheet"><a name="functions-sheet"></a>Functions</h3>
+<p>The Functions sheet lists all functions with their signatures and categories. Type part of a name in Search to narrow the list. Select a function to read its description below the list, then click Insert, press Return, or double-click the function. The formula gets the function name with placeholders for its arguments; the first one is selected, so you can type over it.</p>
+<h2 id="functions-reference-window"><a name="functions-reference-window"></a>Functions Reference</h2>
+<p>Choose Help &gt; Functions Reference to open a window with all functions. Select All Functions or a category on the left, and type part of a name in Search in the toolbar of the window to narrow the list. Select a function to see its signature, category, and description on the right. When no function matches, the list says No functions match the search.</p>
+<h2 id="about-window"><a name="about-window"></a>About Myriorama</h2>
+<p>Choose Myriorama &gt; About Myriorama to see the version. Press Esc, click the close button, or click another window of Myriorama to close it.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="10-menus.html"><span>Previous</span> Menus</a>
+<a class="next" rel="next" href="12-settings.html"><span>Next</span> Settings</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sales 4: Views and pivoting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-views"><a name="tutorial-sales-views"></a>Sales 4: Views and pivoting</h1>
+<p>A view is one arrangement of the data of a worksheet. In this lesson you keep the full table in one view and make a second view that shows only the revenue. Start with the model Sales from <a href="21-tutorial-sales-groups.html">Groups and summaries</a>.</p>
+<h2 id="sales-second-view"><a name="sales-second-view"></a>Make a second view</h2>
+<p>A new view starts as a copy of the view shown.</p>
+<ol>
+<li>Choose Create &gt; View. A copy of the view, View2, appears in the window. In the sidebar, the line of Sales now has the views View1 and View2 below it.</li>
+<li>In the sidebar, select View1 and press Return. A field for the name opens.</li>
+<li>Press Command-A, type <code>By product</code>, and press Return.</li>
+<li>Select View2 and press Return.</li>
+<li>Press Command-A, type <code>Revenue</code>, and press Return.</li>
+</ol>
+<p>The sidebar now lists the views By product and Revenue under Sales, and the window shows Revenue.</p>
+<h2 id="sales-measure-pages"><a name="sales-measure-pages"></a>Show one measure at a time</h2>
+<ol>
+<li>Control-click the tile Measure and choose Move to Pages. The table now has one row for each product, and the pop-up menu next to the tile Measure reads Units.</li>
+<li>Choose Revenue from the pop-up menu next to the tile Measure.</li>
+</ol>
+<p>The table shows the revenue of each product in each quarter and the yearly total.</p>
+<h2 id="sales-hide-item"><a name="sales-hide-item"></a>Hide a product</h2>
+<p>Hiding removes items from a view, not from the model.</p>
+<ol>
+<li>Click the row name Cocoa.</li>
+<li>Choose Worksheet &gt; Hide Items. The Cocoa row disappears from this view, and a marker shows where it was. Formulas still calculate it, and the view By product still shows it.</li>
+<li>Choose Worksheet &gt; Show All.</li>
+</ol>
+<p>The Cocoa row comes back.</p>
+<h2 id="sales-sort"><a name="sales-sort"></a>Sort the products</h2>
+<p>Sorting changes the order of items in all views.</p>
+<ol>
+<li>Click the row name Coffee, then Shift-click the row name Cocoa. The three products are selected.</li>
+<li>Choose Worksheet &gt; Sort Items….</li>
+<li>In Sort by, select Item names. Order is already Ascending.</li>
+<li>Click Sort.</li>
+</ol>
+<p>The rows now read Cocoa, Coffee, and Tea.</p>
+<h2 id="sales-note"><a name="sales-note"></a>Write a note</h2>
+<p>Each view has a note for your comments.</p>
+<ol>
+<li>Choose View &gt; Show Inspector.</li>
+<li>Click Notes at the top of the inspector.</li>
+<li>Click the note field and type <code>Revenue by product, before tax.</code></li>
+<li>Click a cell of the table.</li>
+</ol>
+<p>The note is kept with the view Revenue.</p>
+<h2 id="sales-switch-views"><a name="sales-switch-views"></a>Switch between views</h2>
+<ol>
+<li>In the sidebar, click By product. The window shows the full table again, with all three measures in the rows. The products are in the new order, Cocoa, Coffee, and Tea, because sorting changes every view. The note of the view Revenue isn’t shown here; each view has its own.</li>
+<li>Click Revenue in the sidebar.</li>
+</ol>
+<p>The window shows the revenue view again.</p>
+<p>The model now has two views of the same data. In the next lesson, <a href="23-tutorial-sales-presentation.html">A presentation with a chart</a>, you put the revenue on a page.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="21-tutorial-sales-groups.html"><span>Previous</span> Sales 3: Groups and summaries</a>
+<a class="next" rel="next" href="23-tutorial-sales-presentation.html"><span>Next</span> Sales 5: A presentation with a chart</a>
+</nav>
+</main>
+</body>
+</html>

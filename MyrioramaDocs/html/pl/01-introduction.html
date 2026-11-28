@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wprowadzenie – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/01-introduction.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li class="current"><a href="01-introduction.html" aria-current="page">Wprowadzenie</a>
+<ol class="onpage">
+<li><a href="#the-model-window">Okno modelu</a></li>
+<li><a href="#undo">Cofanie zmian</a></li>
+</ol>
+</li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="introduction"><a name="introduction"></a>Wprowadzenie</h1>
+<p>Myriorama przechowuje twoją pracę w modelu: jednym dokumencie z rozszerzeniem <code>.myriorama</code>. Model zawiera jeden lub więcej arkuszy z twoimi danymi i formułami, widoki, które pokazują każdy arkusz, oraz prezentacje. Żeby zacząć, wybierz polecenie File &gt; New. Żeby obejrzeć gotowy model, wybierz polecenie Help &gt; Open Sample Model.</p>
+<p>Nowy model ma jeden arkusz, <code>Worksheet1</code>, z jednym widokiem, <code>View1</code>, i jedną pustą linią w panelu formuł. Arkusz ma dwie kategorie: <code>Category A</code> w wierszach, z elementem <code>Item A1</code>, i <code>Category B</code> w kolumnach, z elementem <code>Item B1</code>. Zmień ich nazwy i dodaj elementy, żeby zbudować swoją tabelę. Co oznaczają te pojęcia, wyjaśnia rozdział <a href="02-concepts.html">Pojęcia</a>.</p>
+<p><img src="images/01-model-window.png" alt="Okno modelu z paskiem bocznym po lewej, panelem danych i panelem formuł pośrodku oraz inspektorem po prawej"></p>
+<h2 id="the-model-window"><a name="the-model-window"></a>Okno modelu</h2>
+<p>Każdy otwarty model ma własne okno; gdy otwierasz kilka modeli, otwierają się jako karty jednego okna. Tytuł okna to nazwa pliku; pod nim jest część modelu, którą okno pokazuje, np. <code>Worksheet1 · View1</code>, albo nazwa prezentacji.</p>
+<h3 id="sidebar"><a name="sidebar"></a>Pasek boczny</h3>
+<p>Pasek boczny po lewej wymienia części modelu. W sekcji Worksheets arkusz z jednym widokiem zajmuje jeden wiersz, np. <code>Worksheet1 · View1</code>; arkusz z kilkoma widokami ma wiersz, który możesz rozwinąć, żeby zobaczyć widoki. W sekcji Presentations są prezentacje modelu, jeśli jakieś istnieją. Kliknij wiersz, żeby pokazać w oknie ten widok lub prezentację. Żeby pokazać lub ukryć pasek boczny, kliknij przycisk paska bocznego po lewej stronie paska narzędzi. Więcej: <a href="11-windows.html#sidebar-list">Pasek boczny</a>.</p>
+<h3 id="data-pane"><a name="data-pane"></a>Panel danych</h3>
+<p>Panel danych pokazuje bieżący widok jako tabelę. Nazwy elementów kategorii wierszy biegną w dół po lewej stronie, nazwy elementów kategorii kolumn – wzdłuż górnej krawędzi, a komórki zawierają dane. Kafelki kategorii pokazują, która kategoria jest w wierszach, która w kolumnach, a która na stronach. Zobacz <a href="03-data.html">Praca z danymi</a> i <a href="06-views.html">Widoki</a>.</p>
+<h3 id="formula-pane"><a name="formula-pane"></a>Panel formuł</h3>
+<p>Panel formuł, pod panelem danych, wymienia formuły arkusza, po jednej w linii. Numer linii to priorytet formuły. Żeby pokazać lub ukryć panel, wybierz polecenie View &gt; Show Formula Pane albo View &gt; Hide Formula Pane. Przeciągnij separator nad panelem, żeby zmienić jego wysokość; kliknij separator dwukrotnie, żeby zwinąć lub przywrócić panel. Zobacz <a href="04-formulas.html">Formuły</a>.</p>
+<h3 id="status-bar"><a name="status-bar"></a>Pasek stanu</h3>
+<p>Pasek stanu u dołu okna pokazuje, od lewej do prawej:</p>
+<ul>
+<li>Nazwę zaznaczenia.</li>
+<li>Gdy okno pokazuje widok – czcionkę i format liczbowy zaznaczenia, jako menu podręczne, które je zmieniają.</li>
+<li>Wynik ostatniej czynności, np. ostrzeżenie. Gdy czynność można cofnąć, obok komunikatu pojawia się przycisk Undo.</li>
+<li>Przycisk z okrężnymi strzałkami, gdy komórki zależą od siebie nawzajem; kliknij go, żeby przejść do formuły, która to powoduje.</li>
+<li>Trójkąt ostrzegawczy, gdy niektóre formuły mają błędy lub ostrzeżenia; kliknij go, żeby przejść do pierwszej z nich.</li>
+<li>Przycisk Formula Overlap, gdy zaznaczona formuła ma wspólne komórki z innymi formułami.</li>
+<li>Przycisk Calc, który przelicza model. Gdy model jest przeliczany ręcznie, a wyniki są nieaktualne, przycisk jest wyróżniony.</li>
+</ul>
+<h3 id="toolbar"><a name="toolbar"></a>Pasek narzędzi</h3>
+<p>Pasek narzędzi zawiera najczęściej używane polecenia w postaci ikon; przytrzymaj wskaźnik nad przyciskiem, żeby zobaczyć jego nazwę. Gdy okno pokazuje widok, pasek narzędzi ma przyciski New Formula, Add Item, Add Category, Group, Group Summary, Bold, Italic, Underline, Number Format, Hide Items, Show All, New View, Hotview i Inspector. Gdy okno pokazuje prezentację, pasek narzędzi ma narzędzia rysowania i polecenia dla obiektów. Zobacz <a href="11-windows.html#toolbar-buttons">Pasek narzędzi</a>.</p>
+<h3 id="inspector"><a name="inspector"></a>Inspektor</h3>
+<p>Inspektor, po prawej stronie okna, pokazuje ustawienia zaznaczenia. Żeby go pokazać, kliknij Inspector na pasku narzędzi albo wybierz polecenie View &gt; Show Inspector. Dla widoku inspektor ma karty Style, View, Recalc i Notes; gdy zaznaczone są formuły albo wpisujesz formułę, ma zamiast nich karty Formulas, Recalc i Notes. Dla prezentacji ma karty Style, Chart, Page i Notes. Zobacz <a href="11-windows.html#inspector-tabs">Inspektor</a>.</p>
+<h2 id="undo"><a name="undo"></a>Cofanie zmian</h2>
+<p>Możesz cofać zmiany treści i ustawień modelu. Wybierz polecenie Edit &gt; Undo; menu podaje nazwę zmiany, np. Undo Add Item. Zaznaczanie, przechodzenie na inną stronę, pokazywanie innej części modelu, pokazywanie lub ukrywanie paneli i przeliczanie nie są zmianami, które się cofa.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="index.html"><span>Poprzedni</span> Pomoc programu Myriorama</a>
+<a class="next" rel="next" href="02-concepts.html"><span>Następny</span> Pojęcia</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Functions</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="functions"><a name="functions"></a>Functions</h1>
+<p>Functions calculate values you can’t write with operators alone, such as a sum, a date, or a loan payment. This chapter lists every function, grouped by category in the same order as Help &gt; Functions Reference.</p>
+<h2 id="using-functions"><a name="using-functions"></a>Using functions</h2>
+<p>Write a function in a formula by its name, followed by its arguments in parentheses, separated by commas or semicolons, such as <code>Total = SUM(January .. March)</code>. Function names can be written in uppercase or lowercase. A name can also start with <code>@</code>, such as <code>@SUM(Sales)</code>.</p>
+<p>To insert a function while you write a formula, click Functions… in the formula bar, choose the function, and click Insert. The function goes into the formula with placeholders for the arguments that you must give. To read about functions without writing a formula, choose Help &gt; Functions Reference.</p>
+<h2 id="reading-a-signature"><a name="reading-a-signature"></a>Reading a signature</h2>
+<p>Each function below starts with its signature, such as <code>ROUNDUP(x, n, [type])</code>:</p>
+<ul>
+<li>The words in parentheses are placeholders for the arguments.</li>
+<li>An argument in brackets is optional. You can leave out optional arguments from the end only.</li>
+<li><code>list</code> stands for one or more values or references. A reference in a list stands for all the cells it names; empty cells of a range are left out. In <code>CHOOSE</code>, the list is the values to choose from, one per argument.</li>
+<li><code>range</code>, <code>group</code>, and the <code>values</code> and <code>search</code> arguments of <code>LOOKUP</code> and the SELECT functions stand for one reference to a group, a category, or a range of items, which stands for all its cells.</li>
+<li>An argument followed by <code>, …</code> can be repeated: give as many as you need, such as the keys of the SELECT functions.</li>
+<li>A function without parentheses, such as <code>PI</code> or <code>TODAY</code>, is written by its name alone.</li>
+</ul>
+<h2 id="error-and-na"><a name="error-and-na"></a>Error and NA</h2>
+<p>In most functions, when an argument is <code>Error</code>, the result is <code>Error</code>; when an argument is <code>NA</code>, the result is <code>NA</code>; and when there are both, the result is <code>Error</code>. These functions follow their own rules:</p>
+<ul>
+<li><code>IF</code> and <code>CHOOSE</code> look only at the condition or position and at the value they choose.</li>
+<li><code>ISERR</code>, <code>ISNA</code>, <code>ISEMPTY</code>, <code>ISNUMBER</code>, and <code>ISSTRING</code> test values and never give <code>Error</code> or <code>NA</code> themselves.</li>
+<li><code>COUNT</code>, <code>PURECOUNT</code>, <code>GROUPCOUNT</code>, and <code>SELECTCOUNT</code> count cells holding <code>Error</code> or <code>NA</code>.</li>
+<li><code>LOOKUP</code> and the SELECT functions look only at the keys and at the values they choose.</li>
+<li><code>N</code> and <code>S</code> look only at the first cell of their range.</li>
+</ul>
+<p>Where a function expects a number, text counts as 0. A function gives <code>Error</code> when its result isn’t a finite number.</p>
+<h2 id="calendar-functions"><a name="calendar-functions"></a>Calendar functions</h2>
+<h3 id="fn-d360"><a name="fn-d360"></a>D360</h3>
+<p><code>D360(start, end)</code></p>
+<p>Gives the number of days between two dates in a year of twelve 30-day months.</p>
+<h3 id="fn-date"><a name="fn-date"></a>DATE</h3>
+<p><code>DATE(year, month, day)</code></p>
+<p>Gives the date number of a day.</p>
+<p>The year is 1900 to 2099, or 0 to 199 counted from 1900.</p>
+<h3 id="fn-datedif"><a name="fn-datedif"></a>DATEDIF</h3>
+<p><code>DATEDIF(start, end, format)</code></p>
+<p>Gives the time between two dates.</p>
+<p>Format "y" gives whole years, "m" whole months, "d" days, "md" days without the months and years, "ym" months without the years, "yd" days without the years. Start can’t be later than end.</p>
+<h3 id="fn-dateinfo"><a name="fn-dateinfo"></a>DATEINFO</h3>
+<p><code>DATEINFO(date, attribute)</code></p>
+<p>Gives a fact about a date.</p>
+<p>Attribute 1 gives the short day name, 2 the day name, 3 the day of the week (0 = Monday), 4 the week of the year, 5 the short month name, 6 the month name, 7 the days in the month, 8 the days left in the month, 9 the date number of the last day of the month, 10 the quarter, 11 whether the year is a leap year, 12 the day of the year, 13 the days left in the year.</p>
+<h3 id="fn-datevalue"><a name="fn-datevalue"></a>DATEVALUE</h3>
+<p><code>DATEVALUE(string)</code></p>
+<p>Gives the date number of a date written as text, like "23-May-87".</p>
+<h3 id="fn-day"><a name="fn-day"></a>DAY</h3>
+<p><code>DAY(date)</code></p>
+<p>Gives the day of the month of a date, 1 to 31.</p>
+<h3 id="fn-hour"><a name="fn-hour"></a>HOUR</h3>
+<p><code>HOUR(time)</code></p>
+<p>Gives the hour of a time, 0 to 23.</p>
+<h3 id="fn-minute"><a name="fn-minute"></a>MINUTE</h3>
+<p><code>MINUTE(time)</code></p>
+<p>Gives the minute of a time, 0 to 59.</p>
+<h3 id="fn-month"><a name="fn-month"></a>MONTH</h3>
+<p><code>MONTH(date)</code></p>
+<p>Gives the month of a date, 1 to 12.</p>
+<h3 id="fn-now"><a name="fn-now"></a>NOW</h3>
+<p><code>NOW</code></p>
+<p>Gives the date and time now as a date number with the time as its fraction.</p>
+<h3 id="fn-second"><a name="fn-second"></a>SECOND</h3>
+<p><code>SECOND(time)</code></p>
+<p>Gives the second of a time, 0 to 59.</p>
+<h3 id="fn-time"><a name="fn-time"></a>TIME</h3>
+<p><code>TIME(hour, minute, second)</code></p>
+<p>Gives the time number of an hour, minute and second: a fraction of a day.</p>
+<h3 id="fn-timevalue"><a name="fn-timevalue"></a>TIMEVALUE</h3>
+<p><code>TIMEVALUE(string)</code></p>
+<p>Gives the time number of a time written as text, like "08:19:27 AM".</p>
+<h3 id="fn-today"><a name="fn-today"></a>TODAY</h3>
+<p><code>TODAY</code></p>
+<p>Gives the date number of today.</p>
+<h3 id="fn-weekday"><a name="fn-weekday"></a>WEEKDAY</h3>
+<p><code>WEEKDAY(date)</code></p>
+<p>Gives the day of the week of a date: 0 for Monday to 6 for Sunday.</p>
+<h3 id="fn-workday"><a name="fn-workday"></a>WORKDAY</h3>
+<p><code>WORKDAY(start, days, [holidays], [weekends])</code></p>
+<p>Gives the date a number of working days after start, or before it when days is negative.</p>
+<p>Holidays are dates to skip; weekends is text with the days off, 0 for Monday to 6 for Sunday, "56" when left out and "7" for none.</p>
+<h3 id="fn-year"><a name="fn-year"></a>YEAR</h3>
+<p><code>YEAR(date)</code></p>
+<p>Gives the year of a date counted from 1900: 0 to 199.</p>
+<h2 id="financial-functions"><a name="financial-functions"></a>Financial functions</h2>
+<h3 id="fn-accrued"><a name="fn-accrued"></a>ACCRUED</h3>
+<p><code>ACCRUED(settlement, maturity, coupon, [par], [frequency], [basis])</code></p>
+<p>Gives the interest a bond has earned since its last coupon.</p>
+<p>Par is 100 when left out; frequency is the number of coupons a year (1, 2, 4 or 12, normally 2); basis is how days are counted: 0 = 30/360 (normal), 1 = actual/actual, 2 = actual/360, 3 = actual/365.</p>
+<h3 id="fn-cterm"><a name="fn-cterm"></a>CTERM</h3>
+<p><code>CTERM(int, fv, pv)</code></p>
+<p>Gives the number of periods an investment of pv takes to grow to fv at the interest rate int.</p>
+<h3 id="fn-db"><a name="fn-db"></a>DB</h3>
+<p><code>DB(cost, salvage, life, period)</code></p>
+<p>Gives an asset’s depreciation in one period by the declining-balance method.</p>
+<h3 id="fn-ddb"><a name="fn-ddb"></a>DDB</h3>
+<p><code>DDB(cost, salvage, life, period)</code></p>
+<p>Gives an asset’s depreciation in one period by the double-declining-balance method, never below its salvage value.</p>
+<h3 id="fn-fv"><a name="fn-fv"></a>FV</h3>
+<p><code>FV(pmt, int, n)</code></p>
+<p>Gives the future value of equal payments made at the end of each of n periods at the interest rate int.</p>
+<h3 id="fn-fval"><a name="fn-fval"></a>FVAL</h3>
+<p><code>FVAL(pmt, int, n, [type], [pv])</code></p>
+<p>Gives the future value of equal payments and of a present amount pv.</p>
+<p>Type 0 (normal) pays at the end of each period, type 1 at the start.</p>
+<h3 id="fn-ipaymt"><a name="fn-ipaymt"></a>IPAYMT</h3>
+<p><code>IPAYMT(prin, int, n, start, [end], [type], [fv])</code></p>
+<p>Gives the interest part of the loan payments in periods start to end.</p>
+<p>The payments are as PAYMT gives them with the same type and fv. When end is left out, only period start counts.</p>
+<h3 id="fn-irate"><a name="fn-irate"></a>IRATE</h3>
+<p><code>IRATE(n, pmt, pv, [type], [fv], [guess])</code></p>
+<p>Gives the interest rate per period at which n payments repay pv.</p>
+<p>Guess is where the search starts, 0.1 when left out.</p>
+<h3 id="fn-irr"><a name="fn-irr"></a>IRR</h3>
+<p><code>IRR(guess, range)</code></p>
+<p>Gives the internal rate of return of the cash flows in a range, the first one now.</p>
+<p>Guess is where the search starts.</p>
+<h3 id="fn-mirr"><a name="fn-mirr"></a>MIRR</h3>
+<p><code>MIRR(range, finance, reinvest)</code></p>
+<p>Gives the modified internal rate of return of the cash flows in a range.</p>
+<p>Negative flows are discounted at the finance rate, positive ones grow at the reinvest rate.</p>
+<h3 id="fn-nper"><a name="fn-nper"></a>NPER</h3>
+<p><code>NPER(pmt, int, fv, [type], [pv])</code></p>
+<p>Gives the number of periods payments take to reach the future value fv, starting from pv.</p>
+<p>Type 0 (normal) pays at the end of each period, type 1 at the start.</p>
+<h3 id="fn-npv"><a name="fn-npv"></a>NPV</h3>
+<p><code>NPV(int, range)</code></p>
+<p>Gives the present value of the cash flows in a range at the interest rate int, the first one at the end of the first period.</p>
+<h3 id="fn-paymt"><a name="fn-paymt"></a>PAYMT</h3>
+<p><code>PAYMT(prin, int, n, [type], [fv])</code></p>
+<p>Gives the payment per period of a loan of prin over n periods.</p>
+<p>Type 0 (normal) pays at the end of each period, type 1 at the start; fv is an amount left at the end.</p>
+<h3 id="fn-pmt"><a name="fn-pmt"></a>PMT</h3>
+<p><code>PMT(prin, int, n)</code></p>
+<p>Gives the payment per period of a loan of prin over n periods at the interest rate int.</p>
+<h3 id="fn-ppaymt"><a name="fn-ppaymt"></a>PPAYMT</h3>
+<p><code>PPAYMT(prin, int, n, start, [end], [type], [fv])</code></p>
+<p>Gives the principal part of the loan payments in periods start to end.</p>
+<p>The payments are as PAYMT gives them with the same type and fv. When end is left out, only period start counts.</p>
+<h3 id="fn-price"><a name="fn-price"></a>PRICE</h3>
+<p><code>PRICE(settlement, maturity, coupon, yield, [redemption], [frequency], [basis])</code></p>
+<p>Gives the price of a bond per 100 of its face value for a yield.</p>
+<p>Redemption is 100 when left out; frequency and basis are as in ACCRUED.</p>
+<h3 id="fn-pv"><a name="fn-pv"></a>PV</h3>
+<p><code>PV(pmt, int, n)</code></p>
+<p>Gives the present value of equal payments made at the end of each of n periods at the interest rate int.</p>
+<h3 id="fn-pval"><a name="fn-pval"></a>PVAL</h3>
+<p><code>PVAL(pmt, int, n, [type], [fv])</code></p>
+<p>Gives the present value of equal payments and of a future amount fv.</p>
+<p>Type 0 (normal) pays at the end of each period, type 1 at the start.</p>
+<h3 id="fn-rate"><a name="fn-rate"></a>RATE</h3>
+<p><code>RATE(fv, pv, n)</code></p>
+<p>Gives the interest rate per period at which pv grows to fv in n periods.</p>
+<h3 id="fn-sln"><a name="fn-sln"></a>SLN</h3>
+<p><code>SLN(cost, salvage, life)</code></p>
+<p>Gives an asset’s depreciation per period by the straight-line method.</p>
+<h3 id="fn-syd"><a name="fn-syd"></a>SYD</h3>
+<p><code>SYD(cost, salvage, life, period)</code></p>
+<p>Gives an asset’s depreciation in one period by the sum-of-the-years’-digits method.</p>
+<h3 id="fn-term"><a name="fn-term"></a>TERM</h3>
+<p><code>TERM(pmt, int, fv)</code></p>
+<p>Gives the number of equal payments made at the end of each period that reach the future value fv.</p>
+<h3 id="fn-vdb"><a name="fn-vdb"></a>VDB</h3>
+<p><code>VDB(cost, salvage, life, start, end, [factor], [switch])</code></p>
+<p>Gives an asset’s declining-balance depreciation from period start to end.</p>
+<p>Factor is 2 (200%) when left out; switch 0 (normal) moves to straight-line depreciation once that gives more, 1 never does.</p>
+<h3 id="fn-yield"><a name="fn-yield"></a>YIELD</h3>
+<p><code>YIELD(settlement, maturity, coupon, price, [redemption], [frequency], [basis])</code></p>
+<p>Gives the yield of a bond bought at a price per 100 of its face value.</p>
+<p>Redemption is 100 when left out; frequency and basis are as in ACCRUED.</p>
+<h2 id="group-functions"><a name="group-functions"></a>Group functions</h2>
+<h3 id="fn-groupavg"><a name="fn-groupavg"></a>GROUPAVG</h3>
+<p><code>GROUPAVG(group)</code></p>
+<p>Gives the average of the cells of a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupcount"><a name="fn-groupcount"></a>GROUPCOUNT</h3>
+<p><code>GROUPCOUNT(group)</code></p>
+<p>Gives the number of cells of a group or range that aren’t blank, leaving out the totals of its groups.</p>
+<h3 id="fn-groupmax"><a name="fn-groupmax"></a>GROUPMAX</h3>
+<p><code>GROUPMAX(group)</code></p>
+<p>Gives the largest value of a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupmin"><a name="fn-groupmin"></a>GROUPMIN</h3>
+<p><code>GROUPMIN(group)</code></p>
+<p>Gives the smallest value of a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupstd"><a name="fn-groupstd"></a>GROUPSTD</h3>
+<p><code>GROUPSTD(group)</code></p>
+<p>Gives the standard deviation of the population in a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupstds"><a name="fn-groupstds"></a>GROUPSTDS</h3>
+<p><code>GROUPSTDS(group)</code></p>
+<p>Gives the standard deviation of the sample in a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupsum"><a name="fn-groupsum"></a>GROUPSUM</h3>
+<p><code>GROUPSUM(group)</code></p>
+<p>Adds up the cells of a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupvar"><a name="fn-groupvar"></a>GROUPVAR</h3>
+<p><code>GROUPVAR(group)</code></p>
+<p>Gives the variance of the population in a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-groupvars"><a name="fn-groupvars"></a>GROUPVARS</h3>
+<p><code>GROUPVARS(group)</code></p>
+<p>Gives the variance of the sample in a group or range, leaving out the totals of its groups.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h2 id="logical-functions"><a name="logical-functions"></a>Logical functions</h2>
+<h3 id="fn-false"><a name="fn-false"></a>FALSE</h3>
+<p><code>FALSE</code></p>
+<p>Gives 0, the logical value false.</p>
+<h3 id="fn-if"><a name="fn-if"></a>IF</h3>
+<p><code>IF(condition, x, y)</code></p>
+<p>Gives x when the condition is true and y when it is false.</p>
+<p>Only the value given is computed.</p>
+<h3 id="fn-isempty"><a name="fn-isempty"></a>ISEMPTY</h3>
+<p><code>ISEMPTY(cell)</code></p>
+<p>Gives 1 when the cell is blank and 0 otherwise.</p>
+<p>A cell with spaces or empty text isn’t blank.</p>
+<h3 id="fn-iserr"><a name="fn-iserr"></a>ISERR</h3>
+<p><code>ISERR(x)</code></p>
+<p>Gives 1 when x is the value Error and 0 otherwise.</p>
+<h3 id="fn-isna"><a name="fn-isna"></a>ISNA</h3>
+<p><code>ISNA(x)</code></p>
+<p>Gives 1 when x is the value NA and 0 otherwise.</p>
+<h3 id="fn-isnumber"><a name="fn-isnumber"></a>ISNUMBER</h3>
+<p><code>ISNUMBER(x)</code></p>
+<p>Gives 1 when x isn’t text: a number, NA, Error or a blank cell.</p>
+<h3 id="fn-isstring"><a name="fn-isstring"></a>ISSTRING</h3>
+<p><code>ISSTRING(x)</code></p>
+<p>Gives 1 when x is text and 0 otherwise.</p>
+<h3 id="fn-true"><a name="fn-true"></a>TRUE</h3>
+<p><code>TRUE</code></p>
+<p>Gives 1, the logical value true.</p>
+<h2 id="mathematical-functions"><a name="mathematical-functions"></a>Mathematical functions</h2>
+<h3 id="fn-abs"><a name="fn-abs"></a>ABS</h3>
+<p><code>ABS(x)</code></p>
+<p>Gives the absolute value of x: the number without its sign.</p>
+<h3 id="fn-acos"><a name="fn-acos"></a>ACOS</h3>
+<p><code>ACOS(x)</code></p>
+<p>Gives the angle, in radians, whose cosine is x.</p>
+<p>x must lie between −1 and 1; the angle lies between 0 and π.</p>
+<h3 id="fn-acosh"><a name="fn-acosh"></a>ACOSH</h3>
+<p><code>ACOSH(x)</code></p>
+<p>Gives the inverse hyperbolic cosine of x, for x of 1 or more.</p>
+<h3 id="fn-acoth"><a name="fn-acoth"></a>ACOTH</h3>
+<p><code>ACOTH(x)</code></p>
+<p>Gives the inverse hyperbolic cotangent of x, for x below −1 or above 1.</p>
+<h3 id="fn-acsch"><a name="fn-acsch"></a>ACSCH</h3>
+<p><code>ACSCH(x)</code></p>
+<p>Gives the inverse hyperbolic cosecant of x, for x other than 0.</p>
+<h3 id="fn-asech"><a name="fn-asech"></a>ASECH</h3>
+<p><code>ASECH(x)</code></p>
+<p>Gives the inverse hyperbolic secant of x, for x above 0 and up to 1.</p>
+<h3 id="fn-asin"><a name="fn-asin"></a>ASIN</h3>
+<p><code>ASIN(x)</code></p>
+<p>Gives the angle, in radians, whose sine is x.</p>
+<p>x must lie between −1 and 1; the angle lies between −π/2 and π/2.</p>
+<h3 id="fn-asinh"><a name="fn-asinh"></a>ASINH</h3>
+<p><code>ASINH(x)</code></p>
+<p>Gives the inverse hyperbolic sine of x.</p>
+<h3 id="fn-atan"><a name="fn-atan"></a>ATAN</h3>
+<p><code>ATAN(x)</code></p>
+<p>Gives the angle, in radians, whose tangent is x, between −π/2 and π/2.</p>
+<h3 id="fn-atan2"><a name="fn-atan2"></a>ATAN2</h3>
+<p><code>ATAN2(x, y)</code></p>
+<p>Gives the angle, in radians, of the point (x, y) from the x axis.</p>
+<p>The angle lies between −π and π; x and y can’t both be 0.</p>
+<h3 id="fn-atanh"><a name="fn-atanh"></a>ATANH</h3>
+<p><code>ATANH(x)</code></p>
+<p>Gives the inverse hyperbolic tangent of x, for x between −1 and 1.</p>
+<h3 id="fn-beta"><a name="fn-beta"></a>BETA</h3>
+<p><code>BETA(z, w)</code></p>
+<p>Gives the beta function of z and w.</p>
+<h3 id="fn-cos"><a name="fn-cos"></a>COS</h3>
+<p><code>COS(x)</code></p>
+<p>Gives the cosine of the angle x, in radians.</p>
+<p>x lies between −1.35E10 and 1.35E10.</p>
+<h3 id="fn-cosh"><a name="fn-cosh"></a>COSH</h3>
+<p><code>COSH(x)</code></p>
+<p>Gives the hyperbolic cosine of x.</p>
+<h3 id="fn-coth"><a name="fn-coth"></a>COTH</h3>
+<p><code>COTH(x)</code></p>
+<p>Gives the hyperbolic cotangent of x, for x other than 0.</p>
+<h3 id="fn-csch"><a name="fn-csch"></a>CSCH</h3>
+<p><code>CSCH(x)</code></p>
+<p>Gives the hyperbolic cosecant of x, for x other than 0.</p>
+<h3 id="fn-decimal"><a name="fn-decimal"></a>DECIMAL</h3>
+<p><code>DECIMAL(hex)</code></p>
+<p>Gives the number written in hexadecimal digits in the text.</p>
+<p>Up to 8 digits; values from "80000000" on are negative.</p>
+<h3 id="fn-erf"><a name="fn-erf"></a>ERF</h3>
+<p><code>ERF(lower, [upper])</code></p>
+<p>Gives the error function from 0 to lower, or from lower to upper.</p>
+<h3 id="fn-exp"><a name="fn-exp"></a>EXP</h3>
+<p><code>EXP(x)</code></p>
+<p>Gives e raised to the power x.</p>
+<p>x can be at most 709.</p>
+<h3 id="fn-fact"><a name="fn-fact"></a>FACT</h3>
+<p><code>FACT(n)</code></p>
+<p>Gives the factorial of n: 1 × 2 × … × n.</p>
+<p>n can be at most 170.</p>
+<h3 id="fn-gamma"><a name="fn-gamma"></a>GAMMA</h3>
+<p><code>GAMMA(x)</code></p>
+<p>Gives the gamma function of x.</p>
+<h3 id="fn-hex"><a name="fn-hex"></a>HEX</h3>
+<p><code>HEX(x)</code></p>
+<p>Gives the whole number x written in hexadecimal digits.</p>
+<p>Negative numbers give 8 digits. x lies between −2147483648 and 2147483647.</p>
+<h3 id="fn-int"><a name="fn-int"></a>INT</h3>
+<p><code>INT(x)</code></p>
+<p>Gives the whole-number part of x, dropping the fraction.</p>
+<h3 id="fn-ln"><a name="fn-ln"></a>LN</h3>
+<p><code>LN(x)</code></p>
+<p>Gives the natural logarithm of x, for x above 0.</p>
+<h3 id="fn-log"><a name="fn-log"></a>LOG</h3>
+<p><code>LOG(x)</code></p>
+<p>Gives the base-10 logarithm of x, for x above 0.</p>
+<h3 id="fn-mod"><a name="fn-mod"></a>MOD</h3>
+<p><code>MOD(x, y)</code></p>
+<p>Gives the remainder of x divided by y, with the sign of x.</p>
+<h3 id="fn-pi"><a name="fn-pi"></a>PI</h3>
+<p><code>PI</code></p>
+<p>Gives π, 3.14159…</p>
+<h3 id="fn-rand"><a name="fn-rand"></a>RAND</h3>
+<p><code>RAND</code></p>
+<p>Gives a random number from 0 up to 1, a new one each time the model is recalculated.</p>
+<h3 id="fn-round"><a name="fn-round"></a>ROUND</h3>
+<p><code>ROUND(x, n)</code></p>
+<p>Rounds x to n digits after the decimal point, or before it when n is negative.</p>
+<p>Halves round away from zero. n lies between −100 and 100.</p>
+<h3 id="fn-rounddown"><a name="fn-rounddown"></a>ROUNDDOWN</h3>
+<p><code>ROUNDDOWN(x, n, [type])</code></p>
+<p>Rounds x down to n digits after the decimal point, or before it when n is negative.</p>
+<p>Negative numbers round away from zero, or toward it with type 1. n lies between −100 and 100.</p>
+<h3 id="fn-roundup"><a name="fn-roundup"></a>ROUNDUP</h3>
+<p><code>ROUNDUP(x, n, [type])</code></p>
+<p>Rounds x up to n digits after the decimal point, or before it when n is negative.</p>
+<p>Negative numbers round toward zero, or away from it with type 1. n lies between −100 and 100.</p>
+<h3 id="fn-sech"><a name="fn-sech"></a>SECH</h3>
+<p><code>SECH(x)</code></p>
+<p>Gives the hyperbolic secant of x.</p>
+<h3 id="fn-sin"><a name="fn-sin"></a>SIN</h3>
+<p><code>SIN(x)</code></p>
+<p>Gives the sine of the angle x, in radians.</p>
+<p>x lies between −1.35E10 and 1.35E10.</p>
+<h3 id="fn-sinh"><a name="fn-sinh"></a>SINH</h3>
+<p><code>SINH(x)</code></p>
+<p>Gives the hyperbolic sine of x.</p>
+<h3 id="fn-sqrt"><a name="fn-sqrt"></a>SQRT</h3>
+<p><code>SQRT(x)</code></p>
+<p>Gives the square root of x, for x of 0 or more.</p>
+<h3 id="fn-tan"><a name="fn-tan"></a>TAN</h3>
+<p><code>TAN(x)</code></p>
+<p>Gives the tangent of the angle x, in radians.</p>
+<h3 id="fn-tanh"><a name="fn-tanh"></a>TANH</h3>
+<p><code>TANH(x)</code></p>
+<p>Gives the hyperbolic tangent of x.</p>
+<h2 id="select-functions"><a name="select-functions"></a>Select functions</h2>
+<h3 id="fn-select"><a name="fn-select"></a>SELECT</h3>
+<p><code>SELECT(values, search, key, …)</code></p>
+<p>Finds a key in the search range and gives the value at the same position of the value range.</p>
+<p>The key must match exactly one cell.</p>
+<h3 id="fn-selectavg"><a name="fn-selectavg"></a>SELECTAVG</h3>
+<p><code>SELECTAVG(values, search, key, …)</code></p>
+<p>Gives the average of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectcount"><a name="fn-selectcount"></a>SELECTCOUNT</h3>
+<p><code>SELECTCOUNT(values, search, key, …)</code></p>
+<p>Gives the number of cells that aren’t blank at the positions where the search range holds one of the keys.</p>
+<h3 id="fn-selectmax"><a name="fn-selectmax"></a>SELECTMAX</h3>
+<p><code>SELECTMAX(values, search, key, …)</code></p>
+<p>Gives the largest of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectmin"><a name="fn-selectmin"></a>SELECTMIN</h3>
+<p><code>SELECTMIN(values, search, key, …)</code></p>
+<p>Gives the smallest of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectstd"><a name="fn-selectstd"></a>SELECTSTD</h3>
+<p><code>SELECTSTD(values, search, key, …)</code></p>
+<p>Gives the standard deviation of the population of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectstds"><a name="fn-selectstds"></a>SELECTSTDS</h3>
+<p><code>SELECTSTDS(values, search, key, …)</code></p>
+<p>Gives the standard deviation of the sample of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectsum"><a name="fn-selectsum"></a>SELECTSUM</h3>
+<p><code>SELECTSUM(values, search, key, …)</code></p>
+<p>Adds up the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectvar"><a name="fn-selectvar"></a>SELECTVAR</h3>
+<p><code>SELECTVAR(values, search, key, …)</code></p>
+<p>Gives the variance of the population of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h3 id="fn-selectvars"><a name="fn-selectvars"></a>SELECTVARS</h3>
+<p><code>SELECTVARS(values, search, key, …)</code></p>
+<p>Gives the variance of the sample of the values at the positions where the search range holds one of the keys.</p>
+<p>Cells with text count as 0; blank cells are left out.</p>
+<h2 id="special-functions"><a name="special-functions"></a>Special functions</h2>
+<h3 id="fn-cellname"><a name="fn-cellname"></a>CELLNAME</h3>
+<p><code>CELLNAME(category, …)</code></p>
+<p>Gives, as text, the names of the computed cell’s items in the named categories, joined by colons.</p>
+<p>Category names are written as text, like "Region".</p>
+<h3 id="fn-choose"><a name="fn-choose"></a>CHOOSE</h3>
+<p><code>CHOOSE(x, list)</code></p>
+<p>Gives the value at position x in the list, counting from 0: x = 0 gives the first value of the list.</p>
+<h3 id="fn-err"><a name="fn-err"></a>ERR</h3>
+<p><code>ERR</code></p>
+<p>Gives the value Error.</p>
+<h3 id="fn-getcell"><a name="fn-getcell"></a>GETCELL</h3>
+<p><code>GETCELL(worksheet, cellname)</code></p>
+<p>Gives the contents of the cell whose name is in the text, like "Sales:June".</p>
+<p>An empty worksheet name ("") means this worksheet.</p>
+<h3 id="fn-info"><a name="fn-info"></a>INFO</h3>
+<p><code>INFO(attribute)</code></p>
+<p>Gives a fact about the program.</p>
+<p>"release" gives its version, "osversion" the macOS version, "recalc" Automatic or Manual, "numfile" the number of worksheets of the model, "directory" the folder of the document.</p>
+<h3 id="fn-itemcount"><a name="fn-itemcount"></a>ITEMCOUNT</h3>
+<p><code>ITEMCOUNT(name)</code></p>
+<p>Gives the number of members of the category or group whose name is in the text.</p>
+<p>Only the top level counts; an item counts as 1.</p>
+<h3 id="fn-itemname"><a name="fn-itemname"></a>ITEMNAME</h3>
+<p><code>ITEMNAME(name, position)</code></p>
+<p>Gives the name of the member at a position, counting from 1, in the category or group whose name is in the text.</p>
+<h3 id="fn-lookup"><a name="fn-lookup"></a>LOOKUP</h3>
+<p><code>LOOKUP(key, search, values)</code></p>
+<p>Finds the key in a range sorted from low to high and gives the value at the same position of another range.</p>
+<p>The last position not above the key is used.</p>
+<h3 id="fn-na"><a name="fn-na"></a>NA</h3>
+<p><code>NA</code></p>
+<p>Gives the value NA, for a value not available.</p>
+<h2 id="statistical-functions"><a name="statistical-functions"></a>Statistical functions</h2>
+<h3 id="fn-avg"><a name="fn-avg"></a>AVG</h3>
+<p><code>AVG(list)</code></p>
+<p>Gives the average of the values in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-binomial"><a name="fn-binomial"></a>BINOMIAL</h3>
+<p><code>BINOMIAL(trials, successes, p, [type])</code></p>
+<p>Gives the probability of a number of successes in a number of trials, each succeeding with probability p.</p>
+<p>Type 0 (normal) gives exactly that many successes, 1 at most that many, 2 at least that many.</p>
+<h3 id="fn-chidist"><a name="fn-chidist"></a>CHIDIST</h3>
+<p><code>CHIDIST(x, df, [type])</code></p>
+<p>Gives the chi-square distribution with df degrees of freedom.</p>
+<p>Type 0 (normal) gives the probability of a value above x; type 1 takes x as a probability and gives the value.</p>
+<h3 id="fn-combin"><a name="fn-combin"></a>COMBIN</h3>
+<p><code>COMBIN(n, r)</code></p>
+<p>Gives the number of ways to choose r things out of n, in any order.</p>
+<h3 id="fn-count"><a name="fn-count"></a>COUNT</h3>
+<p><code>COUNT(list)</code></p>
+<p>Gives the number of cells in the list that aren’t blank.</p>
+<h3 id="fn-fdist"><a name="fn-fdist"></a>FDIST</h3>
+<p><code>FDIST(x, df1, df2, [type])</code></p>
+<p>Gives the F distribution with df1 and df2 degrees of freedom.</p>
+<p>Type 0 (normal) gives the probability of a value above x; type 1 takes x as a probability and gives the value.</p>
+<h3 id="fn-max"><a name="fn-max"></a>MAX</h3>
+<p><code>MAX(list)</code></p>
+<p>Gives the largest value in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-median"><a name="fn-median"></a>MEDIAN</h3>
+<p><code>MEDIAN(list)</code></p>
+<p>Gives the middle value of the list; for an even number of values, the average of the two in the middle.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-min"><a name="fn-min"></a>MIN</h3>
+<p><code>MIN(list)</code></p>
+<p>Gives the smallest value in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-normal"><a name="fn-normal"></a>NORMAL</h3>
+<p><code>NORMAL(x, [mean], [std], [type])</code></p>
+<p>Gives the normal distribution with the mean and standard deviation (0 and 1 when left out).</p>
+<p>Type 0 (normal) gives the probability of a value up to x; type 1 takes x as a probability and gives the value.</p>
+<h3 id="fn-permut"><a name="fn-permut"></a>PERMUT</h3>
+<p><code>PERMUT(n, r)</code></p>
+<p>Gives the number of ways to arrange r things out of n, order counting.</p>
+<h3 id="fn-pureavg"><a name="fn-pureavg"></a>PUREAVG</h3>
+<p><code>PUREAVG(list)</code></p>
+<p>Gives the average of the values in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-purecount"><a name="fn-purecount"></a>PURECOUNT</h3>
+<p><code>PURECOUNT(list)</code></p>
+<p>Gives the number of cells in the list holding a number, Error or NA.</p>
+<h3 id="fn-puremax"><a name="fn-puremax"></a>PUREMAX</h3>
+<p><code>PUREMAX(list)</code></p>
+<p>Gives the largest value in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-puremin"><a name="fn-puremin"></a>PUREMIN</h3>
+<p><code>PUREMIN(list)</code></p>
+<p>Gives the smallest value in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-purestd"><a name="fn-purestd"></a>PURESTD</h3>
+<p><code>PURESTD(list)</code></p>
+<p>Gives the standard deviation of the population in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-purestds"><a name="fn-purestds"></a>PURESTDS</h3>
+<p><code>PURESTDS(list)</code></p>
+<p>Gives the standard deviation of the sample in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-purevar"><a name="fn-purevar"></a>PUREVAR</h3>
+<p><code>PUREVAR(list)</code></p>
+<p>Gives the variance of the population in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-purevars"><a name="fn-purevars"></a>PUREVARS</h3>
+<p><code>PUREVARS(list)</code></p>
+<p>Gives the variance of the sample in the list, leaving out cells with text and blank cells.</p>
+<h3 id="fn-rank"><a name="fn-rank"></a>RANK</h3>
+<p><code>RANK(x, range, [order])</code></p>
+<p>Gives the position of x among the values of a range.</p>
+<p>Order 0 (normal) counts from the largest, 1 from the smallest; equal values share a position. x must be one of the values, and every cell of the range must hold a number.</p>
+<h3 id="fn-skewness"><a name="fn-skewness"></a>SKEWNESS</h3>
+<p><code>SKEWNESS(range, [type])</code></p>
+<p>Gives how lopsided the values of a range are around their average.</p>
+<p>Type 0 (normal) is for a population, type 1 for a sample; fewer than three values give NA.</p>
+<h3 id="fn-std"><a name="fn-std"></a>STD</h3>
+<p><code>STD(list)</code></p>
+<p>Gives the standard deviation of the population in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-stds"><a name="fn-stds"></a>STDS</h3>
+<p><code>STDS(list)</code></p>
+<p>Gives the standard deviation of the sample in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-sum"><a name="fn-sum"></a>SUM</h3>
+<p><code>SUM(list)</code></p>
+<p>Adds up the values in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-sumproduct"><a name="fn-sumproduct"></a>SUMPRODUCT</h3>
+<p><code>SUMPRODUCT(list)</code></p>
+<p>Multiplies the cells of ranges of the same shape position by position and adds up the products.</p>
+<p>Cells with text and blank cells count as 0.</p>
+<h3 id="fn-sumsq"><a name="fn-sumsq"></a>SUMSQ</h3>
+<p><code>SUMSQ(list)</code></p>
+<p>Adds up the squares of the values in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-tdist"><a name="fn-tdist"></a>TDIST</h3>
+<p><code>TDIST(x, df, [type], [tails])</code></p>
+<p>Gives Student’s t distribution with df degrees of freedom.</p>
+<p>Type 0 (normal) gives the probability of a value beyond x; type 1 takes x as a probability and gives the value. Tails is 1 or 2 (normal).</p>
+<h3 id="fn-var"><a name="fn-var"></a>VAR</h3>
+<p><code>VAR(list)</code></p>
+<p>Gives the variance of the population in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h3 id="fn-vars"><a name="fn-vars"></a>VARS</h3>
+<p><code>VARS(list)</code></p>
+<p>Gives the variance of the sample in the list.</p>
+<p>Cells with text count as 0; blank cells in a range are left out.</p>
+<h2 id="string-functions"><a name="string-functions"></a>String functions</h2>
+<h3 id="fn-char"><a name="fn-char"></a>CHAR</h3>
+<p><code>CHAR(x)</code></p>
+<p>Gives the character with the code x.</p>
+<h3 id="fn-code"><a name="fn-code"></a>CODE</h3>
+<p><code>CODE(string)</code></p>
+<p>Gives the code of the first character of the text.</p>
+<h3 id="fn-exact"><a name="fn-exact"></a>EXACT</h3>
+<p><code>EXACT(string1, string2)</code></p>
+<p>Gives 1 when two texts are exactly the same, capitals, accents and spaces included, and 0 otherwise.</p>
+<h3 id="fn-find"><a name="fn-find"></a>FIND</h3>
+<p><code>FIND(search, lookup, start)</code></p>
+<p>Gives the position of the first search text in the lookup text, looking from position start.</p>
+<p>Positions count from 0; capitals matter.</p>
+<h3 id="fn-left"><a name="fn-left"></a>LEFT</h3>
+<p><code>LEFT(string, n)</code></p>
+<p>Gives the first n characters of the text.</p>
+<h3 id="fn-length"><a name="fn-length"></a>LENGTH</h3>
+<p><code>LENGTH(string)</code></p>
+<p>Gives the number of characters in the text.</p>
+<h3 id="fn-lower"><a name="fn-lower"></a>LOWER</h3>
+<p><code>LOWER(string)</code></p>
+<p>Gives the text in lowercase letters.</p>
+<h3 id="fn-mid"><a name="fn-mid"></a>MID</h3>
+<p><code>MID(string, start, n)</code></p>
+<p>Gives n characters of the text from position start, counting from 0.</p>
+<h3 id="fn-n"><a name="fn-n"></a>N</h3>
+<p><code>N(range)</code></p>
+<p>Gives the number in the first cell of a range, or 0 when it holds text or is blank.</p>
+<h3 id="fn-proper"><a name="fn-proper"></a>PROPER</h3>
+<p><code>PROPER(string)</code></p>
+<p>Gives the text with the first letter of each word capitalized and the rest in lowercase.</p>
+<h3 id="fn-repeat"><a name="fn-repeat"></a>REPEAT</h3>
+<p><code>REPEAT(string, n)</code></p>
+<p>Gives the text repeated n times.</p>
+<h3 id="fn-replace"><a name="fn-replace"></a>REPLACE</h3>
+<p><code>REPLACE(original, start, n, new)</code></p>
+<p>Replaces n characters of the original text from position start, counting from 0, with the new text.</p>
+<h3 id="fn-right"><a name="fn-right"></a>RIGHT</h3>
+<p><code>RIGHT(string, n)</code></p>
+<p>Gives the last n characters of the text.</p>
+<h3 id="fn-s"><a name="fn-s"></a>S</h3>
+<p><code>S(range)</code></p>
+<p>Gives the text in the first cell of a range, or empty text when it holds a number or is blank.</p>
+<h3 id="fn-string"><a name="fn-string"></a>STRING</h3>
+<p><code>STRING(x, n)</code></p>
+<p>Gives the number x as text with n digits after the decimal point (0 to 15).</p>
+<h3 id="fn-trim"><a name="fn-trim"></a>TRIM</h3>
+<p><code>TRIM(string)</code></p>
+<p>Gives the text without spaces at the start and end and with single spaces between words.</p>
+<h3 id="fn-upper"><a name="fn-upper"></a>UPPER</h3>
+<p><code>UPPER(string)</code></p>
+<p>Gives the text in capital letters.</p>
+<h3 id="fn-value"><a name="fn-value"></a>VALUE</h3>
+<p><code>VALUE(string)</code></p>
+<p>Gives the number written in the text, like "$32.85", "85%" or "45 7/8".</p>
+<p>Empty text gives 0.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="04-formulas.html"><span>Previous</span> Formulas</a>
+<a class="next" rel="next" href="06-views.html"><span>Next</span> Views</a>
+</nav>
+</main>
+</body>
+</html>

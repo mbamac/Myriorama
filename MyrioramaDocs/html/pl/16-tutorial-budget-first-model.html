@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budżet 1: Twój pierwszy model – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/16-tutorial-budget-first-model.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li class="current"><a href="16-tutorial-budget-first-model.html" aria-current="page">Budżet 1: Twój pierwszy model</a>
+<ol class="onpage">
+<li><a href="#budget-create-model">Utwórz model</a></li>
+<li><a href="#budget-name-categories">Nazwij kategorie</a></li>
+<li><a href="#budget-name-expenses">Nazwij wydatki</a></li>
+<li><a href="#budget-name-months">Nazwij miesiące</a></li>
+<li><a href="#budget-save">Zapisz model</a></li>
+</ol>
+</li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-budget-first-model"><a name="tutorial-budget-first-model"></a>Budżet 1: Twój pierwszy model</h1>
+<p>W tym pierwszym samouczku budujesz budżet domowy: ile wydajesz na czynsz, jedzenie, transport i rozrywkę w każdym miesiącu od stycznia do czerwca. Ta lekcja tworzy model i nadaje nazwy jego wierszom i kolumnom. Następne lekcje wpisują liczby i dodają trzecią kategorię.</p>
+<h2 id="budget-create-model"><a name="budget-create-model"></a>Utwórz model</h2>
+<p>Zacznij od nowego, pustego modelu.</p>
+<ol>
+<li>Wybierz polecenie File &gt; New.</li>
+</ol>
+<p>Otwiera się nowy dokument. Pasek boczny po lewej pokazuje Worksheet1 · View1. Tabela ma jeden wiersz o nazwie Item A1 i jedną kolumnę o nazwie Item B1. Dwa kafelki pokazują kategorie: Category A zawiera wiersze, a Category B – kolumny. Każdy kafelek oznacza kategorię, a każda nazwa wiersza lub kolumny to element tej kategorii.</p>
+<h2 id="budget-name-categories"><a name="budget-name-categories"></a>Nazwij kategorie</h2>
+<p>Nadaj obu kategoriom nazwy, które mówią, co zawierają.</p>
+<ol>
+<li>Kliknij kafelek Category A.</li>
+<li>Wpisz <code>Wydatek</code> i naciśnij Return.</li>
+<li>Kliknij kafelek Category B.</li>
+<li>Wpisz <code>Miesiąc</code> i naciśnij Return.</li>
+</ol>
+<p>Kafelki mają teraz nazwy Wydatek i Miesiąc.</p>
+<p><strong>Wskazówka:</strong> Wpisywanie zastępuje nazwę zaznaczonego kafelka lub elementu. Żeby zmienić tylko część nazwy, kliknij ją dwukrotnie; punkt wstawiania trafia na koniec nazwy.</p>
+<h2 id="budget-name-expenses"><a name="budget-name-expenses"></a>Nazwij wydatki</h2>
+<p>Wpisz cztery rodzaje wydatków jako elementy kategorii Wydatek.</p>
+<ol>
+<li>Kliknij nazwę wiersza Item A1.</li>
+<li>Wpisz <code>Czynsz</code> i naciśnij Return.</li>
+<li>Naciśnij Return jeszcze raz. Pod wierszem Czynsz pojawia się nowy wiersz z zaznaczoną nazwą.</li>
+<li>Wpisz <code>Jedzenie</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Transport</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Rozrywka</code> i naciśnij Return.</li>
+</ol>
+<p>Tabela ma teraz cztery wiersze: Czynsz, Jedzenie, Transport i Rozrywka.</p>
+<p><strong>Wskazówka:</strong> Return dodaje element za zaznaczonym, a Shift-Return – przed nim. Możesz też wybrać polecenie Edit &gt; Add Item albo kliknąć Add Item na pasku narzędzi.</p>
+<h2 id="budget-name-months"><a name="budget-name-months"></a>Nazwij miesiące</h2>
+<p>Nazwij pierwszy miesiąc, a pozostałe niech doda Myriorama.</p>
+<ol>
+<li>Kliknij nazwę kolumny Item B1.</li>
+<li>Wpisz <code>Jan</code> i naciśnij Return.</li>
+<li>Wybierz polecenie Create &gt; Items….</li>
+<li>Zastąp liczbę w polu Number of items to create liczbą <code>5</code>.</li>
+<li>Kliknij Create.</li>
+</ol>
+<p>Kolumny mają teraz nazwy Jan, Feb, Mar, Apr, May i Jun. Nowe elementy kontynuują serię nazwy obok nich: miesiące, dni tygodnia, kwartały takie jak <code>Quarter 1</code> lub <code>Q1 2026</code>, liczby i nazwy kończące się liczbą, takie jak <code>K1</code>.</p>
+<h2 id="budget-save"><a name="budget-save"></a>Zapisz model</h2>
+<p>Zapisz model, żeby móc do niego wrócić.</p>
+<ol>
+<li>Wybierz polecenie File &gt; Save.</li>
+<li>Wpisz <code>Budżet</code> w polu Save As, wybierz folder i kliknij Save.</li>
+</ol>
+<p>Tytuł okna to teraz Budżet. Od tej chwili macOS zapisuje zmiany na bieżąco, podczas pracy.</p>
+<p>Masz tabelę czterech wydatków w sześciu miesiącach, na razie pustą. W następnej lekcji, <a href="17-tutorial-budget-data.html">Wpisywanie liczb</a>, ją wypełnisz.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="15-troubleshooting.html"><span>Poprzedni</span> Rozwiązywanie problemów</a>
+<a class="next" rel="next" href="17-tutorial-budget-data.html"><span>Następny</span> Budżet 2: Wpisywanie liczb</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

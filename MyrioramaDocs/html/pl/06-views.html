@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widoki – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/06-views.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li class="current"><a href="06-views.html" aria-current="page">Widoki</a>
+<ol class="onpage">
+<li><a href="#worksheets-and-views">Arkusze i widoki</a></li>
+<li><a href="#rows-columns-and-pages">Wiersze, kolumny i strony</a></li>
+<li><a href="#pages">Strony</a></li>
+<li><a href="#view-settings">Ustawienia widoku</a></li>
+<li><a href="#notes">Notatki</a></li>
+<li><a href="#open-in-new-window">Otwieranie widoku w innym oknie</a></li>
+</ol>
+</li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="views"><a name="views"></a>Widoki</h1>
+<p>Widok porządkuje dane arkusza. Każdy arkusz ma jeden widok lub więcej; wszystkie widoki arkusza pokazują te same dane i formuły, ułożone na różne sposoby.</p>
+<h2 id="worksheets-and-views"><a name="worksheets-and-views"></a>Arkusze i widoki</h2>
+<p>Pasek boczny wymienia arkusze i ich widoki. Arkusz z jednym widokiem zajmuje jeden wiersz, np. <code>Worksheet1 · View1</code>; arkusz z większą liczbą widoków ma wiersz, który można rozwinąć. Kliknij widok, żeby pokazać go w oknie.</p>
+<ul>
+<li>Żeby dodać arkusz, wybierz polecenie Create &gt; Worksheet, kliknij + u dołu paska bocznego albo kliknij z klawiszem Control pustą część paska bocznego i wybierz New Worksheet. Nowy arkusz pojawia się w oknie.</li>
+<li>Żeby dodać widok, wybierz polecenie Create &gt; View albo kliknij New View na pasku narzędzi. Nowy widok jest kopią pokazanego widoku, bez jego notatki, i pojawia się w oknie. Możesz też kliknąć z klawiszem Control widok lub arkusz na pasku bocznym i wybrać New View. Arkusz może mieć do 16 widoków.</li>
+<li>Żeby zmienić nazwę arkusza lub widoku, zaznacz go na pasku bocznym i naciśnij Return, kliknij go dwukrotnie albo kliknij go z klawiszem Control i wybierz Rename. Wpisz nazwę i naciśnij Return; naciśnij Esc, żeby anulować. W pojedynczym wierszu arkusza z jednym widokiem Return i dwukrotne kliknięcie zmieniają nazwę arkusza; kliknij wiersz z klawiszem Control i wybierz Rename Worksheet albo Rename View. Nazwy arkuszy i prezentacji muszą być niepowtarzalne w modelu, bez względu na wielkość liter; nazwy widoków muszą być niepowtarzalne tylko w obrębie swojego arkusza. Gdy nazwa jest zajęta, pasek stanu o tym informuje, a nazwa pozostaje otwarta do edycji.</li>
+<li>Żeby powielić arkusz z jego danymi, formułami, widokami i stylami, kliknij go z klawiszem Control i wybierz Duplicate Worksheet. Kopia dostaje nazwę od oryginału, np. <code>Sprzedaż Copy</code>.</li>
+<li>Żeby usunąć widok, zaznacz go na pasku bocznym i naciśnij Delete albo kliknij go z klawiszem Control i wybierz Delete. Usunięcie jedynego widoku arkusza usuwa arkusz. Żeby usunąć arkusz ze wszystkimi jego widokami, kliknij jego wiersz z klawiszem Control i wybierz Delete. Model zawsze zachowuje co najmniej jeden arkusz.</li>
+</ul>
+<p>Żeby skopiować widok do nowego arkusza, zaznacz widok na pasku bocznym, wybierz polecenie Edit &gt; Copy, a potem Edit &gt; Paste. Nowy arkusz zawiera dane i formuły oryginału wraz ze skopiowanym widokiem; dostaje następną wolną nazwę, np. <code>Worksheet2</code>, a jego widok ma nazwę <code>View1</code>. Widok możesz wkleić także do innego modelu; formuły odwołujące się do arkuszy, których tamten model nie ma, pokazują błędy.</p>
+<p>Gdy usuniesz widok lub arkusz, hotviewy i wykresy, które go pokazują, stają się obrazami. Zobacz <a href="08-presentations.html#hotviews">Hotviewy</a>.</p>
+<h2 id="rows-columns-and-pages"><a name="rows-columns-and-pages"></a>Wiersze, kolumny i strony</h2>
+<p>Widok umieszcza każdą kategorię arkusza w jednym z trzech obszarów: wierszy, kolumn lub stron. Każda kategoria jest pokazana jako kafelek: kafelki stron i kolumn nad tabelą, kafelki wierszy pod nią. Obszar mieści do czterech kategorii; gdy obszar ma więcej niż jedną, kategoria zewnętrzna jest pierwsza, a kategorie wewnętrzne powtarzają się pod każdym jej elementem.</p>
+<p>Żeby zmienić układ widoku:</p>
+<ul>
+<li>Przeciągnij kafelek kategorii do innego obszaru albo w inne miejsce jego obszaru.</li>
+<li>Kliknij kafelek z klawiszem Control i wybierz Move to Rows, Move to Columns albo Move to Pages – kafelek trafia na koniec tego obszaru.</li>
+<li>Kliknij kafelek z klawiszem Control i wybierz Move Earlier albo Move Later, żeby przesunąć go na zewnątrz albo do wewnątrz w jego obszarze.</li>
+</ul>
+<p>Przeniesienie kafelka do pełnego obszaru jest odrzucane. Zmiana układu dotyczy tylko bieżącego widoku. Dane, formuły i pozostałe widoki się nie zmieniają.</p>
+<h2 id="pages"><a name="pages"></a>Strony</h2>
+<p>Kategoria w obszarze stron pokazuje jeden element naraz. Obok jej kafelka są:</p>
+<ul>
+<li>Menu podręczne z elementami kategorii, do wyboru pokazywanej strony. Pojawia się, gdy w ustawieniach widoku włączone jest Page item names.</li>
+<li>Przyciski poprzedniej i następnej strony, do przejścia do elementu wcześniejszego lub późniejszego. Zatrzymują się na pierwszym i ostatnim elemencie.</li>
+</ul>
+<p>Gdy panel danych ma fokus klawiatury, możesz też nacisnąć Option-Command-Strzałka w lewo albo Option-Command-Strzałka w prawo, żeby przejść do poprzedniej lub następnej strony zaznaczonego kafelka strony albo pierwszej kategorii stron.</p>
+<h2 id="view-settings"><a name="view-settings"></a>Ustawienia widoku</h2>
+<p>Kliknij View w inspektorze, żeby zmienić to, co pokazuje bieżący widok. W sekcji In this view, show możesz włączyć lub wyłączyć:</p>
+<table>
+<thead>
+<tr>
+<th>Ustawienie</th>
+<th>Pokazuje</th>
+<th>Domyślnie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row item names</td>
+<td>Nazwy elementów wierszy</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Column item names</td>
+<td>Nazwy elementów kolumn</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Page item names</td>
+<td>Menu podręczne każdej kategorii stron</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Item markers</td>
+<td>Znaczniki w miejscach ukrytych elementów i zwiniętych grup</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Item grid lines</td>
+<td>Linie między nazwami elementów</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Cell grid lines</td>
+<td>Cienkie linie między komórkami; linie ustawione stylami zostają</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Worksheet grid</td>
+<td>Siatkę poza tabelą, gdy w Settings włączone jest też Show worksheet grid (domyślnie wyłączone)</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Category tiles</td>
+<td>Kafelki kategorii i obok nich kontrolki stron</td>
+<td>Włączone</td>
+</tr>
+<tr>
+<td>Page breaks</td>
+<td>Linie w miejscach podziału drukowanych stron</td>
+<td>Wyłączone</td>
+</tr>
+</tbody>
+</table>
+<p>Dalsze ustawienia:</p>
+<ul>
+<li>Row item layout – Block pokazuje po jednej kolumnie nazw dla każdej kategorii wierszy, a nazwy zewnętrzne obejmują wewnętrzne. Outline pokazuje jedną kolumnę, w której każda nazwa zewnętrzna ma własny wiersz nad wciętymi nazwami w jej obrębie.</li>
+<li>Apply styles to all views – gdy włączone, widok pokazuje style arkusza, wspólne dla wszystkich widoków. Gdy wyłączone, widok dostaje własną kopię stylów, którą możesz zmieniać bez zmiany innych widoków. Ponowne włączenie odrzuca własne style widoku. Zobacz <a href="07-formats-and-styles.html">Formaty i style</a>.</li>
+<li>Auto-mark calculating formulas – gdy włączone, zaznaczenie komórek oznacza formuły, które je obliczają. Zobacz <a href="04-formulas.html#marking-cells">Oznaczanie komórek</a>.</li>
+</ul>
+<p>Zmiany ustawień widoku możesz cofnąć.</p>
+<h2 id="notes"><a name="notes"></a>Notatki</h2>
+<p>Każdy widok ma notatkę. Kliknij Notes w inspektorze i pisz. Notatka zostaje zachowana, gdy klikniesz poza polem albo pokażesz inną część, i jest zapisywana razem z modelem. Notatka może mieć do 30 000 znaków.</p>
+<h2 id="open-in-new-window"><a name="open-in-new-window"></a>Otwieranie widoku w innym oknie</h2>
+<p>Żeby pracować z dwiema częściami modelu obok siebie, zaznacz widok lub prezentację na pasku bocznym i wybierz polecenie Window &gt; Open in New Window, kliknij ją na pasku bocznym z klawiszem Command albo kliknij ją z klawiszem Control i wybierz Open in New Window. Część otwiera się we własnym oknie. Na pasku bocznym ikona okna oznacza części otwarte w innym oknie. Zmiany w każdym z okien trafiają do tego samego modelu, a Edit &gt; Undo w każdym z nich je cofa. Dodatkowe okno zamyka się, gdy zamkniesz model.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="05-functions.html"><span>Poprzedni</span> Funkcje</a>
+<a class="next" rel="next" href="07-formats-and-styles.html"><span>Następny</span> Formaty i style</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

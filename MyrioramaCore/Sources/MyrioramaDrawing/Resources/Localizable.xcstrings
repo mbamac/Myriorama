@@ -1,0 +1,54 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "preview.formulaValuesNotShown" : {
+      "comment" : "Under a table in the Quick Look preview when calculating the model took too long.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Values calculated by formulas aren’t shown."
+          }
+        }
+      }
+    },
+    "preview.partOfView" : {
+      "comment" : "Under a table in the Quick Look preview when the table is larger than a page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only part of this view fits on the page."
+          }
+        }
+      }
+    },
+    "preview.title" : {
+      "comment" : "Name over a table in the Quick Look preview: the worksheet, then the view.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ — %2$@"
+          }
+        }
+      }
+    },
+    "print.pageTile" : {
+      "comment" : "A printed tile of a page category: the category, then the item printed on the page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

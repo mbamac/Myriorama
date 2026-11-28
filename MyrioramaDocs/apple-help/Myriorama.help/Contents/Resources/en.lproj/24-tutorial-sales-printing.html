@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sales 6: Printing a report</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-printing"><a name="tutorial-sales-printing"></a>Sales 6: Printing a report</h1>
+<p>In this lesson you set up the printed pages of the full table, put Cocoa on a page of its own, and save the pages as a PDF file. Then you print the presentation. Start with the model Sales from <a href="23-tutorial-sales-presentation.html">A presentation with a chart</a>.</p>
+<h2 id="sales-page-setup"><a name="sales-page-setup"></a>Set up the pages</h2>
+<p>Each view and each presentation keeps its own page setup. The full table is wider than a portrait page, so print it in landscape.</p>
+<ol>
+<li>In the sidebar, click By product under Sales.</li>
+<li>Choose File &gt; Page Setup…. The page setup sheet opens. Myriorama’s fields are at the bottom of the sheet; if they’re hidden, click the disclosure triangle next to Myriorama.</li>
+<li>For Orientation, click the landscape button.</li>
+<li>In Content, deselect Formula pane, so that only the table prints.</li>
+<li>Select Center horizontally.</li>
+<li>Click Header/Footer….</li>
+<li>Click in the Footer field and press Command-A.</li>
+<li>Type <code>{L}{V}{R}Page {#} of {P}</code>.</li>
+<li>Click an empty part of the sheet to close the header and footer editor.</li>
+<li>Click OK.</li>
+</ol>
+<p>The footer of each page now shows the name of the view on the left and the page number with the number of pages on the right, such as Page 1 of 2. The header keeps its default, the name of the model in the center.</p>
+<h2 id="sales-page-break"><a name="sales-page-break"></a>Add a page break</h2>
+<p>Myriorama breaks a large table into pages by itself. You can also choose where a page ends.</p>
+<ol>
+<li>Click the row name Cocoa. The three rows of Cocoa are selected.</li>
+<li>Choose Worksheet &gt; Add Page Break.</li>
+<li>Choose View &gt; Show Inspector if the inspector isn’t shown.</li>
+<li>Click View at the top of the inspector, and select Page breaks.</li>
+</ol>
+<p>A line under the Revenue row of Cocoa shows where the first page ends.</p>
+<h2 id="sales-print-pdf"><a name="sales-print-pdf"></a>Save the pages as a PDF</h2>
+<p>A PDF file keeps the printed pages to share or print later.</p>
+<ol>
+<li>Choose File &gt; Print…. The print panel shows a preview of the first page, with the rows of Cocoa.</li>
+<li>Look at the second page in the preview: it shows Coffee and Tea.</li>
+<li>Choose Save as PDF from the PDF menu at the bottom of the panel.</li>
+<li>Enter <code>Sales by product</code> as the name, choose a folder, and click Save.</li>
+</ol>
+<p>The folder now holds the file <code>Sales by product.pdf</code> with two pages. To print on paper instead, choose a printer in the print panel and click Print.</p>
+<h2 id="sales-print-presentation"><a name="sales-print-presentation"></a>Print the presentation</h2>
+<p>The presentation has its own page setup, with the default header and footer.</p>
+<ol>
+<li>In the sidebar, click Report.</li>
+<li>Choose File &gt; Print….</li>
+</ol>
+<p>The preview shows the page of the presentation with its title, chart, and table, with the default header and footer. Click Print, or save it as a PDF as before.</p>
+<h2 id="sales-whats-next"><a name="sales-whats-next"></a>What’s next</h2>
+<p>You have built a model with formulas, groups, two views, a presentation, and a printed report. To learn more:</p>
+<ul>
+<li><a href="04-formulas.html">Formulas</a> — all the rules of formulas, including <code>In</code> clauses and positions such as <code>[PREV]</code>.</li>
+<li><a href="05-functions.html">Functions</a> — all functions you can use in formulas.</li>
+<li><a href="08-presentations.html">Presentations</a> — drawings, pictures, and all chart settings.</li>
+<li><a href="09-printing.html">Printing</a> — every field of Page Setup and all header and footer codes.</li>
+</ul>
+<p>The next tutorial, <a href="25-tutorial-trip-import.html">Importing a CSV file</a>, brings in data from a text file and works with dates.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="23-tutorial-sales-presentation.html"><span>Previous</span> Sales 5: A presentation with a chart</a>
+<a class="next" rel="next" href="25-tutorial-trip-import.html"><span>Next</span> Trip 1: Importing a CSV file</a>
+</nav>
+</main>
+</body>
+</html>

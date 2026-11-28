@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Menu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="menus"><a name="menus"></a>Menu</h1>
+<p>Ten rozdział wymienia polecenia, które Myriorama dodaje do paska menu, menu po menu. Standardowe polecenia macOS, takie jak File &gt; Open czy Window &gt; Minimize, działają jak w innych programach i nie są tu opisane. Bez okna modelu dostępne są tylko About Myriorama, Settings…, Functions Reference i Open Sample Model. Gdy okno pokazuje prezentację, polecenia dotyczące komórek, elementów i formuł są niedostępne; nadal działają Import Text…, Export Text…, Page Setup…, Print…, Create &gt; Worksheet, Create &gt; Presentation, Recalculate, Open in New Window i polecenia inspektora. Gdy okno pokazuje widok, menu Presentation i Create &gt; Draw są niedostępne. Większość poleceń jest też niedostępna podczas edycji komórki, nazwy lub formuły.</p>
+<h2 id="myriorama-menu"><a name="myriorama-menu"></a>Myriorama menu</h2>
+<h3 id="about-myriorama"><a name="about-myriorama"></a>About Myriorama</h3>
+<p>Pokazuje wersję programu Myriorama.</p>
+<h3 id="settings-command"><a name="settings-command"></a>Settings…</h3>
+<p>Otwiera ustawienia programu (Command-Przecinek). Zobacz <a href="12-settings.html">Ustawienia</a>.</p>
+<h2 id="file-menu"><a name="file-menu"></a>File menu</h2>
+<p>Oprócz standardowych poleceń New, Open, Open Recent, Close, Save, Duplicate, Rename, Move To i Revert To menu File ma:</p>
+<h3 id="import-text"><a name="import-text"></a>Import Text…</h3>
+<p>Wczytuje plik tekstowy do nowego modelu lub nowego arkusza. Zobacz <a href="13-files.html#importing-text">Import tekstu</a>.</p>
+<h3 id="export-text"><a name="export-text"></a>Export Text…</h3>
+<p>Zapisuje bieżący widok, otwarte widoki albo cały model do pliku tekstowego. Zobacz <a href="13-files.html#exporting-text">Eksport tekstu</a>.</p>
+<h3 id="page-setup-command"><a name="page-setup-command"></a>Page Setup…</h3>
+<p>Ustawia papier, marginesy, nagłówek i stopkę pokazywanego widoku lub prezentacji (Shift-Command-P). Zobacz <a href="09-printing.html#page-setup">Ustawienia strony</a>.</p>
+<h3 id="print-command"><a name="print-command"></a>Print…</h3>
+<p>Drukuje pokazywany widok lub prezentację (Command-P). Zobacz <a href="09-printing.html#printing-pages">Drukowanie</a>.</p>
+<h2 id="edit-menu"><a name="edit-menu"></a>Edit menu</h2>
+<h3 id="undo-redo"><a name="undo-redo"></a>Undo and Redo</h3>
+<p>Cofają ostatnią zmianę albo ją ponawiają (Command-Z, Shift-Command-Z). Menu podaje nazwę zmiany.</p>
+<h3 id="cut-copy-paste"><a name="cut-copy-paste"></a>Cut, Copy, and Paste</h3>
+<p>Działają na komórkach, elementach, liniach formuł, widokach na pasku bocznym i obiektach w prezentacjach (Command-X, Command-C, Command-V). Zobacz <a href="03-data.html#copy-and-paste">Wycinanie, kopiowanie i wklejanie</a>.</p>
+<h3 id="paste-special-command"><a name="paste-special-command"></a>Paste Special…</h3>
+<p>Wkleja wartości, style albo jedno i drugie, z opcjami (Option-Command-V). W prezentacji wkleja obraz lub tekst. Niedostępne, gdy nie ma czego wkleić, oraz gdy zaznaczone są nazwy elementów, całe elementy, kategoria lub formuły. Zobacz <a href="03-data.html#paste-special">Paste Special</a>.</p>
+<h3 id="clear-command"><a name="clear-command"></a>Clear…</h3>
+<p>Usuwa dane lub style z zaznaczonych komórek (Option-Command-Delete). Niedostępne, gdy nie są zaznaczone żadne komórki albo gdy zaznaczone są formuły. Zobacz <a href="03-data.html#clearing-cells">Czyszczenie komórek</a>.</p>
+<h3 id="delete-command"><a name="delete-command"></a>Delete</h3>
+<p>Usuwa zaznaczenie. Nazwa polecenia zależy od tego, co jest zaznaczone: Delete Item, Delete Items, Delete Group, Delete Category, Delete Formulas albo, w prezentacji, Delete. Delete Category jest dostępne tylko dla kategorii z jednym elementem, gdy arkusz ma inne kategorie. W panelu danych to samo robi klawisz Delete.</p>
+<h3 id="select-item-names"><a name="select-item-names"></a>Select Item Names</h3>
+<p>Zaznacza tylko nazwy zaznaczonych elementów. Niedostępne, gdy nie są zaznaczone żadne elementy.</p>
+<h3 id="select-cells-only"><a name="select-cells-only"></a>Select Cells Only</h3>
+<p>Zaznacza tylko komórki zaznaczonych elementów. Niedostępne, gdy nie są zaznaczone żadne elementy.</p>
+<h3 id="add-item-command"><a name="add-item-command"></a>Add Item</h3>
+<p>Dodaje element za zaznaczonym. Dostępne tylko wtedy, gdy zaznaczona jest nazwa elementu. W panelu danych to samo robi Return. Zobacz <a href="03-data.html#adding-items">Dodawanie elementów</a>.</p>
+<h3 id="add-item-before-command"><a name="add-item-before-command"></a>Add Item Before</h3>
+<p>Dodaje element przed zaznaczonym. Dostępne tylko wtedy, gdy zaznaczona jest nazwa elementu. W panelu danych to samo robi Shift-Return.</p>
+<h3 id="add-category-command"><a name="add-category-command"></a>Add Category</h3>
+<p>Dodaje kategorię obok zaznaczonego kafelka albo na końcu wierszy, gdy żaden kafelek nie jest zaznaczony. Niedostępne, gdy arkusz ma 12 kategorii. Zobacz <a href="03-data.html#adding-categories">Dodawanie kategorii</a>.</p>
+<h3 id="edit-selection"><a name="edit-selection"></a>Edit Selection</h3>
+<p>Rozpoczyna edycję zaznaczonej komórki lub nazwy. W panelu danych to samo robi F2.</p>
+<h2 id="view-menu"><a name="view-menu"></a>View menu</h2>
+<p>Oprócz standardowych poleceń dotyczących kart i pełnego ekranu menu View ma:</p>
+<h3 id="formula-pane-command"><a name="formula-pane-command"></a>Show Formula Pane and Hide Formula Pane</h3>
+<p>Pokazują lub ukrywają panel formuł (Option-Command-P). Niedostępne w prezentacji.</p>
+<h3 id="inspector-command"><a name="inspector-command"></a>Show Inspector and Hide Inspector</h3>
+<p>Pokazują lub ukrywają inspektor (Option-Command-I).</p>
+<h2 id="create-menu"><a name="create-menu"></a>Create menu</h2>
+<h3 id="create-worksheet"><a name="create-worksheet"></a>Worksheet</h3>
+<p>Dodaje arkusz do modelu i go pokazuje.</p>
+<h3 id="create-view"><a name="create-view"></a>View</h3>
+<p>Dodaje kopię bieżącego widoku i go pokazuje. Niedostępne, gdy arkusz ma 16 widoków, oraz w prezentacji.</p>
+<h3 id="create-formula"><a name="create-formula"></a>Formula</h3>
+<p>Rozpoczyna formułę dla zaznaczenia (Shift-Command-F). Niedostępne podczas wpisywania formuły. Zobacz <a href="04-formulas.html#writing-a-formula">Pisanie formuły</a>.</p>
+<h3 id="create-category"><a name="create-category"></a>Category</h3>
+<p>Dodaje kategorię, tak jak Edit &gt; Add Category.</p>
+<h3 id="create-item-group"><a name="create-item-group"></a>Item Group</h3>
+<p>Grupuje zaznaczone elementy (Option-Command-G). Zobacz <a href="03-data.html#groups">Grupy</a>.</p>
+<h3 id="create-items"><a name="create-items"></a>Items…</h3>
+<p>Dodaje kilka elementów naraz. Dostępne tylko wtedy, gdy zaznaczona jest nazwa elementu. Zobacz <a href="03-data.html#adding-items">Dodawanie elementów</a>.</p>
+<h3 id="create-presentation"><a name="create-presentation"></a>Presentation</h3>
+<p>Dodaje pustą prezentację i ją pokazuje.</p>
+<h3 id="create-chart"><a name="create-chart"></a>Chart</h3>
+<p>Tworzy wykres zaznaczenia w nowej prezentacji albo w wybranej przez ciebie, gdy model ma już prezentacje. Niedostępne, gdy zaznaczenie nie dałoby żadnej serii albo dałoby więcej niż 23 serie, oraz w prezentacji. Zobacz <a href="08-presentations.html#charts">Wykresy</a>.</p>
+<h3 id="create-hotview"><a name="create-hotview"></a>Hotview</h3>
+<p>Tworzy hotview zaznaczenia w nowej prezentacji albo w wybranej przez ciebie, gdy model ma już prezentacje. Niedostępne w prezentacji. Zobacz <a href="08-presentations.html#hotviews">Hotviewy</a>.</p>
+<h3 id="create-draw"><a name="create-draw"></a>Draw</h3>
+<p>Wybiera narzędzie Line, Oval, Rectangle lub Text Block. Dostępne tylko w prezentacji. Zobacz <a href="08-presentations.html#drawing">Rysowanie</a>.</p>
+<h2 id="worksheet-menu"><a name="worksheet-menu"></a>Worksheet menu</h2>
+<h3 id="add-group-summary"><a name="add-group-summary"></a>Add Group Summary…</h3>
+<p>Dodaje podsumowanie do zaznaczonej grupy. Niedostępne, gdy grupa ma już podsumowanie. Zobacz <a href="03-data.html#group-summaries">Podsumowania grup</a>.</p>
+<h3 id="collapse-expand-group"><a name="collapse-expand-group"></a>Collapse Group and Expand Group</h3>
+<p>Pokazują tylko podsumowanie zaznaczonej grupy albo z powrotem wszystkie jej składniki. Collapse Group wymaga grupy z podsumowaniem, która nie jest zwinięta; Expand Group – grupy zwiniętej.</p>
+<h3 id="ungroup-items"><a name="ungroup-items"></a>Ungroup Items</h3>
+<p>Usuwa zaznaczone grupy i zostawia ich elementy. Niedostępne, gdy nie jest zaznaczona żadna grupa.</p>
+<h3 id="hide-items"><a name="hide-items"></a>Hide Items</h3>
+<p>Ukrywa zaznaczone elementy w bieżącym widoku (Shift-Command-H). Niedostępne, gdy nie ma czego ukryć. Zobacz <a href="03-data.html#hiding-items">Ukrywanie i pokazywanie elementów</a>.</p>
+<h3 id="show-items"><a name="show-items"></a>Show Items</h3>
+<p>Pokazuje elementy ukryte między zaznaczonymi nazwami lub komórkami albo obok nich. Niedostępne, gdy takich nie ma.</p>
+<h3 id="show-all"><a name="show-all"></a>Show All</h3>
+<p>Pokazuje wszystkie ukryte elementy widoku. Niedostępne, gdy nic nie jest ukryte.</p>
+<h3 id="data-fill-command"><a name="data-fill-command"></a>Data Fill…</h3>
+<p>Wypełnia zaznaczenie ciągiem wartości. Niedostępne, gdy zaznaczone są formuły lub kategoria. Zobacz <a href="03-data.html#data-fill">Data Fill</a>.</p>
+<h3 id="sort-items-command"><a name="sort-items-command"></a>Sort Items…</h3>
+<p>Sortuje zaznaczone elementy. Dostępne, gdy zaznaczone są elementy lub ich nazwy, ale nie wtedy, gdy zaznaczone są tylko ich komórki. Zobacz <a href="03-data.html#sorting-items">Sortowanie elementów</a>.</p>
+<h3 id="check-formulas"><a name="check-formulas"></a>Check Formulas</h3>
+<p>Sprawdza niesprawdzone formuły (Command-K): zaznaczone albo wszystkie, gdy żadna nie jest zaznaczona. Dostępne tylko wtedy, gdy są wśród nich niesprawdzone formuły. Zobacz <a href="04-formulas.html#checking-formulas">Sprawdzanie formuł</a>.</p>
+<h3 id="mark-formulas-cells"><a name="mark-formulas-cells"></a>Mark Formulas and Mark Cells</h3>
+<p>Oznaczają formuły, które obliczają zaznaczone komórki, albo – gdy zaznaczona jest formuła – komórki, które ona oblicza (Shift-Command-M). Niedostępne, gdy zaznaczone są dwie formuły lub więcej. Zobacz <a href="04-formulas.html#marking-cells">Oznaczanie komórek</a>.</p>
+<h3 id="recalculate"><a name="recalculate"></a>Recalculate</h3>
+<p>Przelicza wszystkie formuły (Command-=). Zobacz <a href="04-formulas.html#recalculation">Przeliczanie</a>.</p>
+<h3 id="page-break-commands"><a name="page-break-commands"></a>Add Page Break and Clear Page Break</h3>
+<p>Wstawiają lub usuwają podziały stron za zaznaczeniem. Każde z nich jest dostępne tylko wtedy, gdy zaznaczenie na to pozwala. Zobacz <a href="09-printing.html#page-breaks">Podziały stron</a>.</p>
+<h3 id="edit-formats"><a name="edit-formats"></a>Edit Formats…</h3>
+<p>Otwiera listę kodów formatów. Niedostępne w prezentacji. Zobacz <a href="07-formats-and-styles.html#format-codes">Kody formatów</a>.</p>
+<h2 id="format-menu"><a name="format-menu"></a>Format menu</h2>
+<h3 id="emphasis"><a name="emphasis"></a>Bold, Italic, Underline, and Strikethrough</h3>
+<p>Włączają lub wyłączają wyróżnienie zaznaczenia (Command-B, Command-I, Command-U; Strikethrough nie ma skrótu). W prezentacji zmieniają zaznaczone bloki tekstu.</p>
+<h3 id="font-menu"><a name="font-menu"></a>Font</h3>
+<p>Show Fonts otwiera okno Fonts (Command-T). Family i Size ustawiają czcionkę zaznaczenia. W prezentacji w menu Format dostępne są tylko Bold, Italic, Underline i Strikethrough. Zobacz <a href="07-formats-and-styles.html#fonts">Czcionki</a>.</p>
+<h3 id="number-format-menu"><a name="number-format-menu"></a>Number Format</h3>
+<p>Ustawia format liczbowy zaznaczenia. Zobacz <a href="07-formats-and-styles.html#number-formats">Formaty liczbowe</a>.</p>
+<h3 id="alignment-menu"><a name="alignment-menu"></a>Alignment</h3>
+<p>Smart, Left, Center albo Right. Zobacz <a href="07-formats-and-styles.html#alignment">Wyrównanie</a>.</p>
+<h2 id="presentation-menu"><a name="presentation-menu"></a>Presentation menu</h2>
+<h3 id="bring-send"><a name="bring-send"></a>Bring to Front and Send to Back</h3>
+<p>Umieszczają zaznaczone obiekty nad pozostałymi albo pod nimi (Option-Command-], Option-Command-[). Dostępne tylko wtedy, gdy zaznaczone są obiekty.</p>
+<h3 id="group-objects"><a name="group-objects"></a>Group and Ungroup</h3>
+<p>Łączą zaznaczone obiekty w jeden albo rozdzielają grupę (Control-Command-G, Control-Shift-Command-G). Ungroup wymaga zaznaczonej grupy.</p>
+<h3 id="show-grid"><a name="show-grid"></a>Show Grid</h3>
+<p>Pokazuje lub ukrywa siatkę na stronach.</p>
+<h3 id="align-to-grid"><a name="align-to-grid"></a>Align to Grid</h3>
+<p>Sprawia, że obiekty przyciągają się do siatki. Zobacz <a href="08-presentations.html#grid">Siatka</a>.</p>
+<h2 id="window-menu"><a name="window-menu"></a>Window menu</h2>
+<h3 id="open-in-new-window-command"><a name="open-in-new-window-command"></a>Open in New Window</h3>
+<p>Otwiera w osobnym oknie widok lub prezentację pokazywaną w oknie, czyli tę zaznaczoną na pasku bocznym. Zobacz <a href="06-views.html#open-in-new-window">Otwieranie widoku w innym oknie</a>.</p>
+<h2 id="help-menu"><a name="help-menu"></a>Help menu</h2>
+<h3 id="functions-reference"><a name="functions-reference"></a>Functions Reference</h3>
+<p>Otwiera okno ze wszystkimi funkcjami, ich argumentami i opisem ich działania. Zobacz <a href="05-functions.html">Funkcje</a>.</p>
+<h3 id="open-sample-model"><a name="open-sample-model"></a>Open Sample Model</h3>
+<p>Otwiera model przykładowy jako nowy, niezapisany dokument. Zobacz <a href="13-files.html#sample-model">Model przykładowy</a>.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="09-printing.html"><span>Poprzedni</span> Drukowanie</a>
+<a class="next" rel="next" href="11-windows.html"><span>Następny</span> Okna</a>
+</nav>
+</main>
+</body>
+</html>

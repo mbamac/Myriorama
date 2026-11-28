@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Podróż 1: Import pliku CSV</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-import"><a name="tutorial-trip-import"></a>Podróż 1: Import pliku CSV</h1>
+<p>W tym samouczku śledzisz koszty wycieczki do miasta. Dane są najpierw w pliku tekstowym, tak jak wtedy, gdy pochodzą z innego programu. Ta lekcja przenosi je do Myriorama; następne lekcje dodają dni, sumy, budżet i eksport.</p>
+<h2 id="trip-make-file"><a name="trip-make-file"></a>Przygotuj plik tekstowy</h2>
+<p>Plik ma jeden wiersz na każdy dzień, a koszty są w nim oddzielone przecinkami.</p>
+<ol>
+<li>
+<p>Otwórz TextEdit i wybierz polecenie Plik &gt; Nowy.</p>
+</li>
+<li>
+<p>Wybierz polecenie Format &gt; Zamień na zwykły tekst.</p>
+</li>
+<li>
+<p>Wpisz te wiersze dokładnie tak, jak poniżej:</p>
+<pre><code>Dzień,Hotel,Posiłki,Transport,Muzea
+4.05.2026,140,45,20,25
+5.05.2026,140,60,15,0
+6.05.2026,120,50,35,30
+7.05.2026,120,40,10,15
+8.05.2026,0,30,60,0
+</code></pre>
+</li>
+<li>
+<p>Wybierz polecenie Plik &gt; Zachowaj, wpisz nazwę <code>podróż</code>, wybierz folder i kliknij Zachowaj. TextEdit zachowuje plik jako <code>podróż.txt</code>.</p>
+</li>
+</ol>
+<h2 id="trip-import"><a name="trip-import"></a>Zaimportuj plik</h2>
+<ol>
+<li>W Myriorama wybierz polecenie File &gt; Import Text…. Jeśli polecenie jest niedostępne, najpierw wybierz File &gt; New; Import Text działa z otwartego okna.</li>
+<li>Zaznacz <code>podróż.txt</code> i kliknij Open. Otwiera się okno dialogowe Import Text z podglądem danych.</li>
+<li>W Import as wybierz New model.</li>
+<li>W Delimiter wybierz Comma. Podgląd pokazuje teraz wartości w osobnych kolumnach.</li>
+<li>Upewnij się, że Use first row for item names jest zaznaczone, a potem zaznacz Use first column for item names.</li>
+<li>Kliknij Import.</li>
+</ol>
+<p>Otwiera się nowy model. Jego wiersze to pięć dni, od 4.05.2026 do 8.05.2026, a kolumny to Hotel, Posiłki, Transport i Muzea. Słowo Dzień z pierwszego wiersza nie jest używane, bo stoi w miejscu, gdzie spotykają się nazwy wierszy i nazwy kolumn.</p>
+<p><strong>Uwaga:</strong> Myriorama zaznacza opcje nazw elementów, gdy plik wygląda tak, jakby miał nazwy. Daty w pierwszej kolumnie wyglądają jak liczby, więc Use first column for item names zaznaczasz sam.</p>
+<h2 id="trip-name-categories"><a name="trip-name-categories"></a>Nazwij kategorie</h2>
+<p>Zaimportowane kategorie mają nazwy domyślne.</p>
+<ol>
+<li>Kliknij kafelek Category A, wpisz <code>Dzień</code> i naciśnij Return.</li>
+<li>Kliknij kafelek Category B, wpisz <code>Wydatek</code> i naciśnij Return.</li>
+</ol>
+<h2 id="trip-worksheet-name"><a name="trip-worksheet-name"></a>Nazwij arkusz</h2>
+<p>Zaimportowany arkusz nazywa się Worksheet1. Jedna z dalszych lekcji odwołuje się do niego po nazwie, więc nadaj mu krótką.</p>
+<ol>
+<li>W pasku bocznym kliknij wiersz Worksheet1 · View1 i naciśnij Return. Otwiera się pole nazwy.</li>
+<li>Naciśnij Command-A, wpisz <code>Podróż</code> i naciśnij Return.</li>
+</ol>
+<p>Wiersz brzmi teraz Podróż · View1.</p>
+<h2 id="trip-save"><a name="trip-save"></a>Zapisz model</h2>
+<ol>
+<li>Wybierz polecenie File &gt; Save.</li>
+<li>Wpisz <code>Podróż</code> w polu Save As, wybierz folder i kliknij Save.</li>
+</ol>
+<p>Model Podróż zawiera koszty pięciu dni w czterech rodzajach wydatków. W następnej lekcji, <a href="26-tutorial-trip-days.html">Dodawanie dni</a>, wydłużasz podróż o dwa dni.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="24-tutorial-sales-printing.html"><span>Poprzedni</span> Sprzedaż 6: Drukowanie raportu</a>
+<a class="next" rel="next" href="26-tutorial-trip-days.html"><span>Następny</span> Podróż 2: Dodawanie dni</a>
+</nav>
+</main>
+</body>
+</html>

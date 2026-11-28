@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Podróż 2: Dodawanie dni</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-days"><a name="tutorial-trip-days"></a>Podróż 2: Dodawanie dni</h1>
+<p>W tej lekcji podróż dostaje dwa kolejne dni, sumę dzienną i sumę narastającą dotychczasowych wydatków. Zacznij od modelu Podróż z lekcji <a href="25-tutorial-trip-import.html">Import pliku CSV</a>: pięć dni, od 4.05.2026 do 8.05.2026, w wierszach oraz Hotel, Posiłki, Transport i Muzea w kolumnach.</p>
+<p><strong>Uwaga:</strong> Ten samouczek zakłada polską kolejność daty, z dniem na początku, ustawioną w Ustawieniach systemowych &gt; Ogólne &gt; Język i region. W regionie, który zapisuje miesiąc na początku, daty, które wpisujesz, i nazwy nadawane przez Data Fill różnią się od pokazanych tutaj.</p>
+<h2 id="trip-add-days"><a name="trip-add-days"></a>Dodaj dwa dni</h2>
+<p>Nowe elementy kontynuują serię zaznaczonej nazwy, ale data nie jest serią, którą Myriorama zna: po <code>8.05.2026</code> dodaje <code>8.05.2027</code>, czyli następną liczbę na końcu. Data Fill nadaje potem nowym elementom właściwe daty.</p>
+<ol>
+<li>Kliknij nazwę wiersza 8.05.2026.</li>
+<li>Wybierz polecenie Create &gt; Items…, zamień liczbę w polu Number of items to create na <code>2</code> i kliknij Create. Pod 8.05.2026 pojawiają się dwa wiersze, 8.05.2027 i 8.05.2028, i są zaznaczone.</li>
+<li>Wybierz polecenie Edit &gt; Select Item Names, żeby Data Fill wypełniło nazwy, a nie komórki.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill….</li>
+<li>Wpisz <code>9.05.2026</code> w polu Start i <code>1</code> w polu Step, a w polu Step type wybierz By days.</li>
+<li>Kliknij przycisk Fill.</li>
+</ol>
+<p>Nowe wiersze mają teraz nazwy 9.05.2026 i 10.05.2026.</p>
+<h2 id="trip-new-costs"><a name="trip-new-costs"></a>Wpisz koszty nowych dni</h2>
+<ol>
+<li>Kliknij komórkę na przecięciu 9.05.2026 i Posiłki, a potem wpisz <code>35</code>. Naciśnij dwa razy Tab, wpisz <code>20</code> i naciśnij Return.</li>
+<li>Kliknij komórkę na przecięciu 10.05.2026 i Posiłki, a potem wpisz <code>25</code>. Naciśnij Tab, wpisz <code>40</code> i naciśnij Return.</li>
+</ol>
+<p>Wydatki 9.05.2026 to 35 na posiłki i 20 na muzea; 10.05.2026 – 25 na posiłki i 40 na transport.</p>
+<h2 id="trip-daily-total"><a name="trip-daily-total"></a>Dodaj sumę dzienną</h2>
+<p>Formuła z zakresem sumuje wydatki każdego dnia.</p>
+<ol>
+<li>Kliknij nazwę kolumny Muzea i naciśnij Return. Za Muzea pojawia się nowa kolumna z zaznaczoną nazwą.</li>
+<li>Wpisz <code>Razem</code> i naciśnij Return.</li>
+<li>Wpisz <code>=</code>. W panelu formuł otwiera się nowa linia z tekstem <code>Razem = </code>.</li>
+<li>Wpisz <code>SUM(Hotel .. Muzea)</code> i naciśnij Return.</li>
+</ol>
+<p>Dwie kropki łączą pierwszy i ostatni element zakresu. Kolumna Razem pokazuje 230, 215, 235, 185, 90, 55 i 65.</p>
+<h2 id="trip-running-total"><a name="trip-running-total"></a>Dodaj sumę narastającą</h2>
+<p>Suma narastająca dodaje sumę każdego dnia do sumy narastającej dnia poprzedniego. Pozycje w nawiasach kwadratowych, takie jak <code>[PREV]</code>, wskazują elementy według ich miejsca w kategorii.</p>
+<ol>
+<li>Kliknij nazwę kolumny Razem i naciśnij Return.</li>
+<li>Wpisz <code>Narastająco</code> i naciśnij Return.</li>
+<li>Kliknij pustą ostatnią linię panelu formuł.</li>
+<li>Wpisz <code>Narastająco:Dzień[THIS] = Narastająco:Dzień[PREV] + Razem:Dzień[THIS]</code> i naciśnij Return.</li>
+</ol>
+<p><code>Dzień[THIS]</code> to dzień obliczanej komórki, a <code>Dzień[PREV]</code> – dzień przed nim. Pierwszy dzień nie ma dnia przed sobą, więc jego suma narastająca to jego własna suma. Kolumna Narastająco pokazuje 230, 445, 680, 865, 955, 1010 i 1075: cała podróż kosztowała 1075.</p>
+<p>Model ma teraz siedem dni z ich sumami. W następnej lekcji, <a href="27-tutorial-trip-budget.html">Budżet w innym arkuszu</a>, porównasz koszty z planem.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="25-tutorial-trip-import.html"><span>Poprzedni</span> Podróż 1: Import pliku CSV</a>
+<a class="next" rel="next" href="27-tutorial-trip-budget.html"><span>Następny</span> Podróż 3: Budżet w innym arkuszu</a>
+</nav>
+</main>
+</body>
+</html>
