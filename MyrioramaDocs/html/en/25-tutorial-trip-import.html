@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip 1: Importing a CSV file – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/25-tutorial-trip-import.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li class="current"><a href="25-tutorial-trip-import.html" aria-current="page">Trip 1: Importing a CSV file</a>
+<ol class="onpage">
+<li><a href="#trip-make-file">Make the text file</a></li>
+<li><a href="#trip-import">Import the file</a></li>
+<li><a href="#trip-name-categories">Name the categories</a></li>
+<li><a href="#trip-worksheet-name">Name the worksheet</a></li>
+<li><a href="#trip-save">Save the model</a></li>
+</ol>
+</li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-import"><a name="tutorial-trip-import"></a>Trip 1: Importing a CSV file</h1>
+<p>In this tutorial you track the costs of a city trip. The data starts in a text file, as it would when it comes from another app. This lesson brings it into Myriorama; the next lessons add days, totals, a budget, and an export.</p>
+<h2 id="trip-make-file"><a name="trip-make-file"></a>Make the text file</h2>
+<p>The file has one line for each day and the costs separated by commas.</p>
+<ol>
+<li>
+<p>Open TextEdit and choose File &gt; New.</p>
+</li>
+<li>
+<p>Choose Format &gt; Make Plain Text.</p>
+</li>
+<li>
+<p>Type these lines, exactly as shown:</p>
+<pre><code>Day,Hotel,Meals,Transport,Museums
+5/4/26,140,45,20,25
+5/5/26,140,60,15,0
+5/6/26,120,50,35,30
+5/7/26,120,40,10,15
+5/8/26,0,30,60,0
+</code></pre>
+</li>
+<li>
+<p>Choose File &gt; Save, enter <code>trip</code> as the name, choose a folder, and click Save. TextEdit saves the file as <code>trip.txt</code>.</p>
+</li>
+</ol>
+<h2 id="trip-import"><a name="trip-import"></a>Import the file</h2>
+<ol>
+<li>In Myriorama, choose File &gt; Import Text…. If the command isn’t available, choose File &gt; New first; Import Text works from an open window.</li>
+<li>Select <code>trip.txt</code> and click Open. The Import Text sheet opens, with a preview of the data.</li>
+<li>Under Import as, select New model.</li>
+<li>For Delimiter, choose Comma. The preview now shows the values in separate columns.</li>
+<li>Make sure Use first row for item names is selected, then select Use first column for item names.</li>
+<li>Click Import.</li>
+</ol>
+<p>A new model opens. Its rows are the five days, from 5/4/26 to 5/8/26, and its columns are Hotel, Meals, Transport, and Museums. The word Day from the first line isn’t used, because it stands where the row names and the column names meet.</p>
+<p><strong>Note:</strong> Myriorama selects the item name options when the file looks like it has names. The dates in the first column look like numbers, so you select Use first column for item names yourself.</p>
+<h2 id="trip-name-categories"><a name="trip-name-categories"></a>Name the categories</h2>
+<p>The imported categories have default names.</p>
+<ol>
+<li>Click the tile Category A, type <code>Day</code>, and press Return.</li>
+<li>Click the tile Category B, type <code>Expense</code>, and press Return.</li>
+</ol>
+<h2 id="trip-worksheet-name"><a name="trip-worksheet-name"></a>Name the worksheet</h2>
+<p>The imported worksheet is named Worksheet1. A later lesson refers to it by name, so give it a short one.</p>
+<ol>
+<li>In the sidebar, click the line Worksheet1 · View1 and press Return. A field for the name opens.</li>
+<li>Press Command-A, type <code>Trip</code>, and press Return.</li>
+</ol>
+<p>The line now reads Trip · View1.</p>
+<h2 id="trip-save"><a name="trip-save"></a>Save the model</h2>
+<ol>
+<li>Choose File &gt; Save.</li>
+<li>Enter <code>Trip</code> in the Save As field, choose a folder, and click Save.</li>
+</ol>
+<p>The model Trip holds the costs of five days in four kinds of expenses. In the next lesson, <a href="26-tutorial-trip-days.html">Adding days</a>, you extend the trip by two days.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="24-tutorial-sales-printing.html"><span>Previous</span> Sales 6: Printing a report</a>
+<a class="next" rel="next" href="26-tutorial-trip-days.html"><span>Next</span> Trip 2: Adding days</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

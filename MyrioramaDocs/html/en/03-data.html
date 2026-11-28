@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Working with data – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/03-data.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li class="current"><a href="03-data.html" aria-current="page">Working with data</a>
+<ol class="onpage">
+<li><a href="#selecting">Selecting</a></li>
+<li><a href="#entering-data">Entering data in cells</a></li>
+<li><a href="#adding-items">Adding items</a></li>
+<li><a href="#renaming">Renaming items and categories</a></li>
+<li><a href="#deleting-items">Deleting items</a></li>
+<li><a href="#adding-categories">Adding categories</a></li>
+<li><a href="#moving-items">Moving items</a></li>
+<li><a href="#groups">Groups</a></li>
+<li><a href="#hiding-items">Hiding and showing items</a></li>
+<li><a href="#sorting-items">Sorting items</a></li>
+<li><a href="#data-fill">Data Fill</a></li>
+<li><a href="#copy-and-paste">Cutting, copying, and pasting</a></li>
+<li><a href="#clearing-cells">Clearing cells</a></li>
+</ol>
+</li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="working-with-data"><a name="working-with-data"></a>Working with data</h1>
+<p>This chapter explains how to enter data, name and organize items and categories, and change many cells at once.</p>
+<h2 id="selecting"><a name="selecting"></a>Selecting</h2>
+<ul>
+<li>Click a cell to select it. Shift-click another cell, or drag, to select a block of cells.</li>
+<li>Click an item name to select the item: its name and all its cells. Shift-click another name of the same category to select a run of items.</li>
+<li>With item names selected, Shift-click names of another category to narrow the selection to the cells where both meet.</li>
+<li>With item names selected, Command-click a name to keep only the names selected, or Command-click a cell to keep only the cells. Edit &gt; Select Item Names and Edit &gt; Select Cells Only do the same.</li>
+<li>Click a category tile to select the category.</li>
+<li>Click the box where the row and column names meet to select all cells of the page shown. Command-A does the same; with item names selected, it selects all items of their category.</li>
+</ul>
+<p>Use the arrow keys to move the selection; Shift with an arrow key extends it, and Command with an arrow key goes to the edge of the table. Tab moves one cell to the right and Shift-Tab one cell to the left. Home and End go to the first and last cell of the page.</p>
+<h2 id="entering-data"><a name="entering-data"></a>Entering data in cells</h2>
+<p>Select a cell and start typing; what you type replaces the contents of the cell. Typing <code>=</code> or <code>+</code> first starts a formula instead; see <a href="04-formulas.html">Formulas</a>. To change the contents of a cell, double-click it, press F2, or choose Edit &gt; Edit Selection. Press Return to finish and stay in the cell, or Tab to finish and move to the next cell; press Esc to cancel. When you typed over a cell, the arrow keys also finish and move.</p>
+<p>Myriorama recognizes what you enter:</p>
+<ul>
+<li>A number, with or without a currency symbol, thousands separators, a percent sign, parentheses for a negative number, or an exponent, such as <code>$1,200</code>, <code>15%</code>, <code>(40)</code>, or <code>1.5E3</code>.</li>
+<li>A date or a time, written as your region writes them, such as <code>3/14/26</code> or <code>9:30 AM</code>.</li>
+<li>Anything else is text. To enter text that looks like a number, start it with a quotation mark (<code>"</code>); the quotation mark isn’t kept.</li>
+<li><code>@NA</code> enters the value NA, and <code>@ERR</code> enters the value Error.</li>
+</ul>
+<p>When Auto-format cells is on in Settings, a cell with the General number format takes the format of what you enter: entering <code>$1,200</code> shows the cell as currency. See <a href="12-settings.html#auto-format-cells">Settings</a>.</p>
+<p>A value you enter in a cell that a formula calculates replaces the calculated value; the status bar says This value overrides a calculated value, with an Undo button.</p>
+<p>To remove values you entered, select the cells and press Delete. Values calculated by formulas stay. Delete empties the selected cells on the pages the selection covers; when you selected the cells through item names, it empties them on every page.</p>
+<h2 id="adding-items"><a name="adding-items"></a>Adding items</h2>
+<p>Select an item name first, then:</p>
+<ul>
+<li>To add an item after it, press Return, click Add Item in the toolbar, or choose Edit &gt; Add Item.</li>
+<li>To add an item before it, press Shift-Return or choose Edit &gt; Add Item Before.</li>
+</ul>
+<p>The new item continues the series of the name next to it, such as <code>Q2</code> after <code>Q1</code> or <code>February</code> after <code>January</code>, or gets a default name such as <code>Item A2</code>. Its name is selected so that you can type a new one; press Return to keep it. An item added next to a member of a group joins that group. When Replicate styles when adding items is on in Settings, the new item takes the styles and size of the item it’s added next to.</p>
+<p>To add several items at once, select an item name and choose Create &gt; Items…. Enter the number of items (1 to 10,000), and optionally the name of the first item, and select Create items before selection to add them before the selected item. Click Create.</p>
+<p>You can also drag in the worksheet grid, the area outside the table. Start a drag in the first row below the table to add rows, or in the first column to the right of it to add columns; the items are added after the last item of the innermost category, and their names appear while you drag. Drag back to remove empty items from the end; items with data, including calculated values, stay, and the status bar says so. The settings Show worksheet grid in Settings and Worksheet grid in the view settings only show the grid lines; dragging works either way.</p>
+<h2 id="renaming"><a name="renaming"></a>Renaming items and categories</h2>
+<p>Double-click an item name or a category tile, or select it and press F2, then type the new name and press Return. Formulas that use the old name, in this worksheet and in others, are updated to the new one. If the name is empty, contains a line break, or is already used, the status bar says why and the name stays open for editing.</p>
+<h2 id="deleting-items"><a name="deleting-items"></a>Deleting items</h2>
+<p>Select item names and press Delete, or choose Edit &gt; Delete Item (Delete Items when several items are selected). The items and their cells go. If any of the cells held data, the status bar says how many, with an Undo button. A category always keeps at least one item.</p>
+<h2 id="adding-categories"><a name="adding-categories"></a>Adding categories</h2>
+<p>Choose Create &gt; Category or Edit &gt; Add Category, click Add Category in the toolbar, or select a category tile and press Return. The new category goes next to the selected tile, on its outer side; with no tile selected, it goes to the end of the rows. It gets one item, and its name is selected so that you can type a new one. A worksheet can have up to 12 categories.</p>
+<p>To delete a category, delete all of its items but one, select its tile, and press Delete or choose Edit &gt; Delete Category. A worksheet always keeps at least one category.</p>
+<h2 id="moving-items"><a name="moving-items"></a>Moving items</h2>
+<p>To change the order of items, select their names and Option-drag them onto another name of the same category. The items go before or after that name, depending on which half of the name you drop on, and join its group. They keep their cells and formulas. A group summary can’t be moved. To order items by their names or by the values of their cells, see <a href="#sorting-items">Sorting items</a>.</p>
+<h2 id="groups"><a name="groups"></a>Groups</h2>
+<p>A group gives a name to neighboring items of one category.</p>
+<ol>
+<li>Select the item names to group. They must stand next to each other in one group or at the top of the category.</li>
+<li>Choose Create &gt; Item Group, or click Group in the toolbar.</li>
+<li>Type a name for the group and press Return.</li>
+</ol>
+<p>When Automatic group summary is set in Settings, the new group gets that summary at once. Groups can contain other groups, up to eight levels deep.</p>
+<p>To remove a group but keep its items, select the group name and choose Worksheet &gt; Ungroup Items. Its summary becomes an ordinary item. To delete a group with its items, select the group name and press Delete.</p>
+<h3 id="group-summaries"><a name="group-summaries"></a>Group summaries</h3>
+<p>A summary is an item at the end of a group. To add one, select the group name and choose Worksheet &gt; Add Group Summary…, or click Group Summary in the toolbar. Choose Total, Average, Minimum, Maximum, Count, Standard Deviation, or Custom, and click Add. Each choice but Custom adds a formula that calculates the summary from the members, such as <code>GROUPSUM</code>; a Custom summary is an empty item for your own formula. A group has at most one summary.</p>
+<h3 id="collapsing-groups"><a name="collapsing-groups"></a>Collapsing groups</h3>
+<p>A group with a summary can be collapsed to show only its name and the summary. Select the group name and choose Worksheet &gt; Collapse Group; choose Worksheet &gt; Expand Group to show the members again. You can also double-click the marker of a collapsed group to expand it. Collapsing applies only to the current view.</p>
+<h2 id="hiding-items"><a name="hiding-items"></a>Hiding and showing items</h2>
+<p>To hide items in the current view, select their names and choose Worksheet &gt; Hide Items or click Hide Items in the toolbar. Selecting cells and choosing Hide Items hides their rows. Hidden items aren’t deleted, and formulas still calculate them.</p>
+<p>To hide items only where they occur with particular items of another category in the same area, select the names, Shift-click the names of the other category, and choose Hide Items.</p>
+<p>When Item markers is on in the view settings, a marker on the edge of the names shows where items are hidden. To show items again:</p>
+<ul>
+<li>Double-click the marker.</li>
+<li>Select the names or cells next to the marker and choose Worksheet &gt; Show Items.</li>
+<li>Choose Worksheet &gt; Show All or click Show All in the toolbar to show all hidden items of the view.</li>
+</ul>
+<p>A view must show at least one item of each category. When hiding would leave none, Myriorama doesn’t hide the items, and the status bar says why.</p>
+<p>You can also hide items by dragging the edge of an item name of the innermost category until the row or column is narrower than 3 points; the status bar shows Hide.</p>
+<h2 id="sorting-items"><a name="sorting-items"></a>Sorting items</h2>
+<p>Sorting changes the order of items in every view.</p>
+<ol>
+<li>Select the names of the items to sort.</li>
+<li>Choose Worksheet &gt; Sort Items….</li>
+<li>For Sort by, choose Item names or Cell contents.</li>
+<li>When sorting by cell contents, choose up to three keys. A key is a combination of items of the other categories, such as <code>West:Sales</code>; its cells decide the order. Later keys decide between items the earlier keys leave equal. To pick a key in the table, click Choose in Grid and click a cell or a name of another category; press Esc to go back without picking.</li>
+<li>Choose Ascending or Descending, for each key when sorting by cell contents. Ignore case, on by default, makes capital and small letters equal.</li>
+<li>Click Sort.</li>
+</ol>
+<p>Only the selected items are sorted, within their group and in the places they took. Group summaries stay last, and empty values go last in both directions. Names that read as numbers sort as numbers. Numbers go before or after texts as set in Sort numbers in Settings; Error and NA come after texts.</p>
+<h2 id="data-fill"><a name="data-fill"></a>Data Fill</h2>
+<p>Data Fill fills the selected cells, or the selected item names, with a series of numbers, dates, or times.</p>
+<ol>
+<li>Select the cells to fill. To fill item names, select the names and choose Edit &gt; Select Item Names.</li>
+<li>Choose Worksheet &gt; Data Fill….</li>
+<li>Enter Start, Step, and optionally End.</li>
+<li>For Step type, choose Linear (add the step), Geometric (multiply by the step), or By days, By weeks, By months, or By years for dates.</li>
+<li>For Fill, choose By row or By column. This choice isn’t available for item names.</li>
+<li>Click Fill.</li>
+</ol>
+<p>An empty Start or Step means 1 (an empty Step means 2 for Geometric); for dates, an empty Start means today. The fill stops at End or at the last selected cell. When End lies the other way from Start, only Start is filled. To fill times, enter the step as a time, such as <code>0:30</code>. Item names can’t be filled with times; a name that’s already used stops the fill. When filled values cover calculated values, the status bar says so, with an Undo button.</p>
+<h2 id="copy-and-paste"><a name="copy-and-paste"></a>Cutting, copying, and pasting</h2>
+<p>Use Edit &gt; Cut, Edit &gt; Copy, and Edit &gt; Paste on cells, on items, and on formula lines.</p>
+<ul>
+<li>Copy takes the selected cells, or the selected items with their cells, or the selected item names. Calculated cells are copied as their values, with their styles. Other apps get the cells as text separated by tabs.</li>
+<li>Cut copies and then removes the selection in one step: cells lose the values you entered, and items go with their cells. Names alone can’t be cut.</li>
+<li>Paste puts cells at the top left of the selection and items after the selected item. After Edit &gt; Select Item Names, pasting replaces the selected names. Text from another app is read as if you typed it; with an item name selected, its lines become new items.</li>
+</ul>
+<p>The status bar tells you when only the cells that fit in the worksheet were pasted, when pasted values cover calculated values, and when some cells were left out because the categories have different numbers of items.</p>
+<h3 id="paste-special"><a name="paste-special"></a>Paste Special</h3>
+<p>Choose Edit &gt; Paste Special… to choose what to paste:</p>
+<ul>
+<li>Values, Styles, or both.</li>
+<li>For values: Replace existing values, Add to existing values, Subtract from existing values, or Paste into empty cells only. Adding and subtracting count values that aren’t numbers as 0.</li>
+<li>Transpose rows and columns, to turn rows of the copied block into columns.</li>
+</ul>
+<p>Paste Special isn’t available when only names, a category tile, or formulas are selected.</p>
+<h2 id="clearing-cells"><a name="clearing-cells"></a>Clearing cells</h2>
+<p>Choose Edit &gt; Clear… to choose what to remove from the selected cells:</p>
+<ul>
+<li>Data only — removes the values you entered; values calculated by formulas come back.</li>
+<li>Data &amp; calculated values — also covers calculated values with empty cells; the formulas stay.</li>
+<li>Styles only — removes the styles and keeps the data.</li>
+</ul>
+<p>Click Clear. Clear… works on the same pages as Delete.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="02-concepts.html"><span>Previous</span> Concepts</a>
+<a class="next" rel="next" href="04-formulas.html"><span>Next</span> Formulas</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

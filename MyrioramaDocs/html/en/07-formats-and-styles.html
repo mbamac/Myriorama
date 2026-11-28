@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formats and styles – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/07-formats-and-styles.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li class="current"><a href="07-formats-and-styles.html" aria-current="page">Formats and styles</a>
+<ol class="onpage">
+<li><a href="#number-formats">Number formats</a></li>
+<li><a href="#format-codes">Format codes</a></li>
+<li><a href="#fonts">Fonts</a></li>
+<li><a href="#colors">Colors</a></li>
+<li><a href="#lines">Lines</a></li>
+<li><a href="#alignment">Alignment</a></li>
+<li><a href="#sizes">Column widths and row heights</a></li>
+</ol>
+</li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="formats-and-styles"><a name="formats-and-styles"></a>Formats and styles</h1>
+<p>Formats and styles change how cells, item names, and lines look without changing the data. Select cells or item names, then use the Format menu, the toolbar, the status bar, or the Style tab of the inspector.</p>
+<p>Styles belong to the worksheet and appear in all of its views. To give a view styles of its own, turn off Apply styles to all views in the View tab of the inspector. See <a href="06-views.html#view-settings">View settings</a>.</p>
+<h2 id="number-formats"><a name="number-formats"></a>Number formats</h2>
+<p>A number format sets how numbers, dates, and times appear. Choose Format &gt; Number Format, click Number Format in the toolbar, use the number format pop-up menu in the status bar, use Number format in the Style tab, or Control-click a cell and choose Number Format:</p>
+<ul>
+<li>General — shows the value as it is.</li>
+<li>Number — a number with the settings below. Choose Decimal places (0 to 15), and turn on or off:
+<ul>
+<li>Currency — adds the currency symbol of your region.</li>
+<li>Thousands separator — groups digits by thousands. Not available with Scientific.</li>
+<li>Negative in parentheses — shows negative numbers in parentheses instead of with a minus sign.</li>
+<li>Scientific — shows the number with an exponent, such as <code>1.5E+03</code>.</li>
+<li>Percent — shows the value times 100, with a percent sign.</li>
+</ul>
+Currency, Scientific, and Percent exclude each other.</li>
+<li>Date/Time — the built-in date and time formats, your own date and time formats, and the date and time formats of your region (short, medium, and long dates; short and medium times).</li>
+<li>Custom — the built-in number formats and your own number formats.</li>
+</ul>
+<p>Decimal and thousands separators and the currency symbol of the Number format follow your region settings. When Auto-format cells is on in Settings, a cell in the General format takes the format of what you enter, such as <code>$1,200</code> or <code>25-Sep-93</code>. See <a href="03-data.html#entering-data">Entering data</a>.</p>
+<h2 id="format-codes"><a name="format-codes"></a>Format codes</h2>
+<p>To define your own formats, choose Worksheet &gt; Edit Formats…, or Edit Formats… at the end of the Date/Time and Custom submenus. The Formats sheet lists the format codes; built-in codes are gray and can’t be deleted. Type a code in New format. The preview below the field shows the value of the active cell in that format; when the active cell holds no number, it shows the current date and time for a date code, or 1234.5 for a number code. A code that can’t be used shows a message instead. Click Add, or press Return in the field, to add the code; select a code and click Delete to remove it. Click Done to keep the changes; a valid code typed but not added is added too. Your formats are saved with the model.</p>
+<p>A code is a number code when it contains an unquoted <code>0</code> or <code>9</code>, or has no date or time codes; otherwise it’s a date and time code.</p>
+<p>In both kinds of codes, characters that aren’t codes are shown as they are, such as <code>$</code> in <code>$,0.00</code>. To show a character that would otherwise be a code, put a backslash before it (<code>\0</code>), or put text in quotation marks (<code>"units"</code>).</p>
+<h3 id="number-codes"><a name="number-codes"></a>Number codes</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>A digit, shown even when it’s a leading or trailing zero.</td>
+</tr>
+<tr>
+<td><code>9</code></td>
+<td>A digit, left out when it’s a leading or trailing zero.</td>
+</tr>
+<tr>
+<td><code>.</code></td>
+<td>The decimal separator of your region, shown when at least one fraction digit is shown.</td>
+</tr>
+<tr>
+<td><code>,</code></td>
+<td>Before the decimal point anywhere in the code: group digits by thousands with the separator of your region.</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Show the value times 100, followed by <code>%</code>.</td>
+</tr>
+<tr>
+<td><code>E+0</code>, <code>E-0</code>, <code>e+0</code>, <code>e-0</code></td>
+<td>Show an exponent. With <code>+</code>, the exponent always has a sign; with <code>-</code>, only negative exponents do. The number of zeros sets the least number of exponent digits.</td>
+</tr>
+</tbody>
+</table>
+<p>A code can have up to three sections separated by semicolons: for positive numbers, for zero, and for negative numbers. With two sections, the first is for zero and positive numbers and the second for negative numbers. Negative numbers in their own section are shown without a minus sign, so you can write <code>0;(0)</code>.</p>
+<p>Built-in number codes: <code>0</code>, <code>0.00</code>, <code>0%</code>, <code>0.00%</code>, <code>0E+00</code>, <code>0.00E+00</code>, <code>0e+00</code>, <code>0.00e+00</code>, <code>$,0;($,0)</code>, and <code>$,0.00;($,0.00)</code>.</p>
+<h3 id="date-time-codes"><a name="date-time-codes"></a>Date and time codes</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>d</code>, <code>dd</code></td>
+<td>Day of the month: <code>5</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><code>Mo</code>, <code>MMo</code></td>
+<td>Month number: <code>3</code>, <code>03</code></td>
+</tr>
+<tr>
+<td><code>Mon</code></td>
+<td>Month abbreviation: <code>Mar</code></td>
+</tr>
+<tr>
+<td><code>Month</code></td>
+<td>Month name: <code>March</code></td>
+</tr>
+<tr>
+<td><code>Wday</code></td>
+<td>Weekday abbreviation: <code>Mon</code></td>
+</tr>
+<tr>
+<td><code>Weekday</code></td>
+<td>Weekday name: <code>Monday</code></td>
+</tr>
+<tr>
+<td><code>yy</code></td>
+<td>Year: two digits for 1900 to 1999, otherwise four digits</td>
+</tr>
+<tr>
+<td><code>yyyy</code></td>
+<td>Year: four digits</td>
+</tr>
+<tr>
+<td><code>h</code>, <code>hh</code></td>
+<td>Hour: <code>9</code>, <code>09</code></td>
+</tr>
+<tr>
+<td><code>Mi</code>, <code>MMi</code></td>
+<td>Minutes: <code>5</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><code>s</code>, <code>ss</code></td>
+<td>Seconds: <code>5</code>, <code>05</code></td>
+</tr>
+<tr>
+<td><code>AMPM</code></td>
+<td>AM or PM; with it, hours run from 1 to 12</td>
+</tr>
+</tbody>
+</table>
+<p>Codes aren’t case-sensitive, except that the capitalization of a name code sets the capitalization of the name: <code>mon</code> shows <code>mar</code>, <code>Mon</code> shows <code>Mar</code>, and <code>MON</code> shows <code>MAR</code>. Month and weekday names are always in English. <code>m</code> and <code>mm</code> mean minutes when the code before them, with only separators between, is an hour code, and the month otherwise.</p>
+<p>Built-in date and time codes: <code>Mo/d/yy</code>, <code>Mo/d</code>, <code>d-Mon-yy</code>, <code>d-Mon</code>, <code>Mon-yy</code>, <code>Month d, yyyy</code>, <code>Weekday, Month d, yyyy</code>, <code>h:MMi AMPM</code>, <code>h:MMi:SS AMPM</code>, <code>HH:MMi</code>, <code>HH:MMi:SS</code>, and <code>Mo/d/yy h:MMi AMPM</code>.</p>
+<h2 id="fonts"><a name="fonts"></a>Fonts</h2>
+<ul>
+<li>Choose Format &gt; Bold, Italic, or Underline, or click them in the toolbar, to turn the emphasis on or off. Format &gt; Strikethrough has no toolbar button.</li>
+<li>Choose Format &gt; Font &gt; Family to choose a font family, or System for the system font.</li>
+<li>Choose Format &gt; Font &gt; Size to choose a size, or set any size from 6 to 72 points in the Style tab.</li>
+<li>Choose Format &gt; Font &gt; Show Fonts to open the Fonts window.</li>
+</ul>
+<p>The font pop-up menu in the status bar shows and changes the font of the selection. New models, new worksheets, and worksheets imported from text use the default font set in Settings.</p>
+<h2 id="colors"><a name="colors"></a>Colors</h2>
+<p>In the Style tab, under Colors:</p>
+<ul>
+<li>Text color — Automatic follows the light or dark appearance; or choose a color from the palette or the color picker.</li>
+<li>Fill color — None, or a color from the palette or the color picker.</li>
+</ul>
+<p>The palette shows the eight custom colors set in Settings. See <a href="12-settings.html#custom-colors">Settings</a>.</p>
+<h2 id="lines"><a name="lines"></a>Lines</h2>
+<p>In the Style tab, under Lines, choose which lines to change in Apply to, then their Line style and Line color.</p>
+<ul>
+<li>With cells selected, Apply to offers Selected item.</li>
+<li>With item names selected, Apply to offers Selected item, All grid lines at this level, and Divider line at this level.</li>
+<li>With the whole table selected, Apply to offers All grid lines, All divider lines, Top &amp; bottom border, and Left &amp; right border.</li>
+</ul>
+<p>Line styles: None, Thin, Medium, Thick, Double, Dashed, Dotted, and Dash-dot. Line color Automatic uses the system gray of grid lines.</p>
+<h2 id="alignment"><a name="alignment"></a>Alignment</h2>
+<p>Choose Format &gt; Alignment, or use Alignment in the Style tab:</p>
+<ul>
+<li>Smart — numbers on the right, text on the left.</li>
+<li>Left, Center, Right — align all values that way.</li>
+</ul>
+<h2 id="sizes"><a name="sizes"></a>Column widths and row heights</h2>
+<p>Drag the edge of an item name to change the width of a column or the height of a row; the status bar shows the size while you drag. With several items selected, all of them change. Double-click the edge to fit the size to the contents. Dragging until the size is less than 3 points hides the item; the status bar shows Hide. Sizes are shown in the units set in Settings.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="06-views.html"><span>Previous</span> Views</a>
+<a class="next" rel="next" href="08-presentations.html"><span>Next</span> Presentations</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

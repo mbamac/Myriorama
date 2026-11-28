@@ -1,0 +1,13 @@
+<!-- Myriorama · Copyright © 2026 Maciej Bartosiak · SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+	<!-- Layer: cards 1/2/4. Flat fill; the system adds glass, shadow and highlight. -->
+	<g fill="#F2F4F8">
+		<rect x="212" y="300" width="180" height="440" rx="36"/>
+		<rect x="422" y="244" width="180" height="170" rx="30"/>
+		<rect x="422" y="434" width="180" height="250" rx="30"/>
+		<rect x="632" y="300" width="180" height="88" rx="22"/>
+		<rect x="632" y="404" width="180" height="88" rx="22"/>
+		<rect x="632" y="508" width="180" height="100" rx="22"/>
+		<rect x="632" y="624" width="180" height="116" rx="22"/>
+	</g>
+</svg>

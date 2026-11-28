@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printing – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/09-printing.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li class="current"><a href="09-printing.html" aria-current="page">Printing</a>
+<ol class="onpage">
+<li><a href="#page-setup">Page Setup</a></li>
+<li><a href="#headers-and-footers">Headers and footers</a></li>
+<li><a href="#page-breaks">Page breaks</a></li>
+<li><a href="#printing-pages">Printing</a></li>
+</ol>
+</li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="printing"><a name="printing"></a>Printing</h1>
+<p>You can print the view or the presentation shown in the window. Each view and each presentation keeps its own page setup, saved with the model.</p>
+<h2 id="page-setup"><a name="page-setup"></a>Page Setup</h2>
+<p>Choose File &gt; Page Setup… (Shift-Command-P). The system’s page setup sheet opens with Myriorama’s own fields added. Paper size, orientation, and scale (10% to 1000%) are set in the system’s fields. For a view, Myriorama adds:</p>
+<ul>
+<li>Content — select Data pane, Formula pane, or both to choose what prints. With both selected, Both panes on same page puts the formulas under the table on its last page when they fit; otherwise they print on pages of their own.</li>
+<li>Print item names on — All pages, or Top &amp; left pages, which prints item names only on the first row and the first column of pages.</li>
+<li>Page order — Left to right prints the pages across each strip of rows before going down; Top to bottom goes down each strip of columns before moving right.</li>
+<li>Margins — Top, Bottom, Left, and Right, in the units set in Settings. Each margin can be up to half of the paper’s height (top and bottom) or width (left and right). By default, the top and bottom margins are 1 inch and the side margins half an inch.</li>
+<li>Center horizontally and Center vertically — place the table in the middle of the page.</li>
+<li>Fit to page — shrinks the table so it fits one page, down to 10%; it never enlarges the table. While it’s on, the system’s scale isn’t used for the table.</li>
+<li>First page number — the number of the first page, from 1 to 9999.</li>
+<li>Header/Footer… — opens the header and footer editor.</li>
+</ul>
+<p>For a presentation, only the margins (half an inch on every side by default) and Header/Footer… are added. The size of its pages is the paper without the margins, and it prints as many pages as set in the Page tab of the inspector; the system’s scale scales what prints on each page.</p>
+<p>Click OK to keep the changes. They are one step you can undo with Edit &gt; Undo Change Page Setup.</p>
+<h2 id="headers-and-footers"><a name="headers-and-footers"></a>Headers and footers</h2>
+<p>Click Header/Footer… in Page Setup to edit the header and the footer. Headers and footers print in the top and bottom margins; keep them small enough to fit. Type text and insert codes with the Insert buttons:</p>
+<table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Code</th>
+<th>Prints</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Page</td>
+<td><code>{#}</code></td>
+<td>The page number, counted from First page number</td>
+</tr>
+<tr>
+<td>Pages</td>
+<td><code>{P}</code></td>
+<td>The number of pages</td>
+</tr>
+<tr>
+<td>Date</td>
+<td><code>{D}</code></td>
+<td>The date of printing</td>
+</tr>
+<tr>
+<td>Time</td>
+<td><code>{T}</code></td>
+<td>The time of printing</td>
+</tr>
+<tr>
+<td>View</td>
+<td><code>{V}</code></td>
+<td>The name of the view; empty for a presentation</td>
+</tr>
+<tr>
+<td>Part</td>
+<td><code>{W}</code></td>
+<td>The name of the worksheet or presentation</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><code>{M}</code></td>
+<td>The name of the model</td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>{N}</code></td>
+<td>The full path of the model file; empty for a model that hasn’t been saved</td>
+</tr>
+<tr>
+<td>Left</td>
+<td><code>{L}</code></td>
+<td>Text after it goes on the left</td>
+</tr>
+<tr>
+<td>Center</td>
+<td><code>{C}</code></td>
+<td>Text after it goes in the center</td>
+</tr>
+<tr>
+<td>Right</td>
+<td><code>{R}</code></td>
+<td>Text after it goes on the right</td>
+</tr>
+</tbody>
+</table>
+<p>Without a code, text goes on the left. An alignment code also applies to the following lines of a header or footer with several lines.</p>
+<p>Use Font and Size to insert a font code; choose Default in the Font menu to insert <code>{F}</code>, which returns to the default font. <code>{F "Helvetica"}</code> sets a family, <code>{F 12}</code> a size, and <code>{F B I U}</code> bold, italic, and underline. The Size menu offers 8 to 24 points; you can type sizes from 4 to 96. Write <code>{{</code> to print a <code>{</code>. The default header is <code>{C}{M}</code>, the model name in the center; the default footer is <code>{C}Page {#}</code>.</p>
+<h2 id="page-breaks"><a name="page-breaks"></a>Page breaks</h2>
+<p>Myriorama breaks a large table into pages by itself. To break it at a place of your choice, select cells or item names and choose Worksheet &gt; Add Page Break: a break goes under the last selected row and after the last selected column, but not after the last row or column of the table. To remove breaks, select cells or names and choose Worksheet &gt; Clear Page Break, which removes the breaks after every row and column the selection covers.</p>
+<p>To see where pages break, turn on Page breaks in the View tab of the inspector. For a presentation with more than one page, Show page breaks in the Page tab shows dashed lines between the pages.</p>
+<h2 id="printing-pages"><a name="printing-pages"></a>Printing</h2>
+<p>Choose File &gt; Print… (Command-P). The system’s print panel shows a preview of the pages. When cells or items are selected in a view, the panel offers Print: All or Selection. Click Print. To save the pages as a PDF, use the PDF menu at the bottom of the panel.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="08-presentations.html"><span>Previous</span> Presentations</a>
+<a class="next" rel="next" href="10-menus.html"><span>Next</span> Menus</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

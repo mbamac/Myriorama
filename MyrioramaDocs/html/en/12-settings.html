@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/12-settings.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li class="current"><a href="12-settings.html" aria-current="page">Settings</a>
+<ol class="onpage">
+<li><a href="#app-settings">App settings</a></li>
+<li><a href="#model-settings">Model settings</a></li>
+<li><a href="#view-settings-list">View settings</a></li>
+<li><a href="#presentation-settings">Presentation settings</a></li>
+<li><a href="#text-input">Text input</a></li>
+</ol>
+</li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="settings"><a name="settings"></a>Settings</h1>
+<p>Myriorama has three levels of settings: app settings, which apply to every model; model settings, saved with each model; and view settings, saved with each view.</p>
+<h2 id="app-settings"><a name="app-settings"></a>App settings</h2>
+<p>Choose Myriorama &gt; Settings… (Command-Comma). All settings are in the General pane. Click Restore Defaults to set them all back to their defaults.</p>
+<p><img src="images/12-settings.png" alt="The General pane of Myriorama Settings"></p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appearance</td>
+<td>System, Light, Dark</td>
+<td>System</td>
+<td>The appearance of Myriorama’s windows</td>
+</tr>
+<tr>
+<td>Show worksheet grid</td>
+<td>On, off</td>
+<td>Off</td>
+<td>Shows the grid outside the table in views whose Worksheet grid setting is on</td>
+</tr>
+<tr>
+<td>Auto-format cells</td>
+<td>On, off</td>
+<td>On</td>
+<td>A cell in the General format takes the format of what you enter or paste</td>
+</tr>
+<tr>
+<td>Replicate styles when adding items</td>
+<td>On, off</td>
+<td>On</td>
+<td>New items take the styles and size of the item they’re added next to</td>
+</tr>
+<tr>
+<td>Default font</td>
+<td>System or a font family; size 6 to 72</td>
+<td>System, 13</td>
+<td>The font of new models, new worksheets, imported worksheets, and new objects in presentations; existing worksheets keep their font</td>
+</tr>
+<tr>
+<td>Monospace font</td>
+<td>System Monospaced or a fixed-width family; size 6 to 72</td>
+<td>System Monospaced, 13</td>
+<td>The font of the formula pane</td>
+</tr>
+<tr>
+<td>Automatic group summary</td>
+<td>None, Total, Average, Minimum, Maximum, Count, Standard Deviation, Custom</td>
+<td>None</td>
+<td>The summary each new group gets</td>
+</tr>
+<tr>
+<td>Overlap info for new models</td>
+<td>Off, On, Audit</td>
+<td>On</td>
+<td>The Overlap info setting of new models</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>Inches, Centimeters, Points, Picas</td>
+<td>Centimeters in regions that use the metric system, Inches elsewhere</td>
+<td>The units of margins and of sizes shown while you drag</td>
+</tr>
+<tr>
+<td>Sort numbers</td>
+<td>First, Last</td>
+<td>First</td>
+<td>Whether numbers sort before or after texts in Worksheet &gt; Sort Items…</td>
+</tr>
+<tr>
+<td>Custom colors</td>
+<td>Eight colors</td>
+<td>White, light gray, gray, light yellow, light green, light blue, light pink, light orange</td>
+<td>The palette of the color menus</td>
+</tr>
+<tr>
+<td>Marking color</td>
+<td>Green, or a color you choose</td>
+<td>Green</td>
+<td>The color of marked cells and formulas</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auto-format-cells"><a name="auto-format-cells"></a>Auto-format cells</h3>
+<p>When Auto-format cells is on, entering <code>$1,200</code> in a cell with the General format shows it as currency, and entering <code>25-Sep-93</code> shows it as a date in that format. Cells that already have a number format keep it. Text you paste from another app is read the same way. See <a href="03-data.html#entering-data">Entering data</a>.</p>
+<h3 id="custom-colors"><a name="custom-colors"></a>Custom colors</h3>
+<p>The eight custom colors appear in the color menus of the Style tab (Text color, Fill color, and Line color), in the Style and Chart tabs of presentations, and in Marking color. Click a color well in Settings to change one.</p>
+<h3 id="marking-color"><a name="marking-color"></a>Marking color</h3>
+<p>The marking color shows which cells a formula calculates and which formulas calculate a cell. Choose one of the custom colors or use the color picker; click Green to go back to the default color. See <a href="04-formulas.html#marking-cells">Marking cells</a>.</p>
+<h2 id="model-settings"><a name="model-settings"></a>Model settings</h2>
+<p>Model settings are saved with the model, and you can undo changes to them.</p>
+<p>In the Recalc tab of the inspector:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recalculate</td>
+<td>Automatically, Manually</td>
+<td>Automatically</td>
+<td>Whether formulas are recalculated when data changes, or only when you click Calc in the status bar or choose Worksheet &gt; Recalculate; switching back to Automatically brings the results up to date</td>
+</tr>
+<tr>
+<td>Iterations</td>
+<td>1 to 32,767</td>
+<td>1</td>
+<td>How many times cells that depend on each other are calculated</td>
+</tr>
+</tbody>
+</table>
+<p>In the Formulas tab of the inspector, shown in place of Style and View while a formula is selected or typed:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto-check formulas</td>
+<td>On, off</td>
+<td>On</td>
+<td>When off, a formula you type or paste is stored unchecked and isn’t calculated until you choose Worksheet &gt; Check Formulas or click its state icon</td>
+</tr>
+<tr>
+<td>Inline formula errors</td>
+<td>On, off</td>
+<td>On</td>
+<td>Whether messages appear below formula lines</td>
+</tr>
+<tr>
+<td>Overlap info</td>
+<td>Off, On, Audit</td>
+<td>On</td>
+<td>What the formula lines say about overlapping formulas</td>
+</tr>
+<tr>
+<td>Auto-mark calculated cells</td>
+<td>On, off</td>
+<td>On</td>
+<td>Whether selecting a formula marks its cells</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="04-formulas.html">Formulas</a>.</p>
+<h2 id="view-settings-list"><a name="view-settings-list"></a>View settings</h2>
+<p>View settings are in the View tab of the inspector and are saved with each view. See <a href="06-views.html#view-settings">View settings</a>.</p>
+<h2 id="presentation-settings"><a name="presentation-settings"></a>Presentation settings</h2>
+<p>Presentation settings are in the Page tab of the inspector and are saved with each presentation. See <a href="08-presentations.html#pages">Pages</a>.</p>
+<h2 id="text-input"><a name="text-input"></a>Text input</h2>
+<p>By default, Myriorama turns off smart quotes, smart dashes, text replacement, automatic spelling correction, automatic period substitution, automatic capitalization, text completion, link and data detection, spell checking, and grammar checking, because they would change formulas and names.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="11-windows.html"><span>Previous</span> Windows</a>
+<a class="next" rel="next" href="13-files.html"><span>Next</span> Files</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

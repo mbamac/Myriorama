@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formuły – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/04-formulas.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li class="current"><a href="04-formulas.html" aria-current="page">Formuły</a>
+<ol class="onpage">
+<li><a href="#writing-a-formula">Pisanie formuły</a></li>
+<li><a href="#formula-syntax">Składnia formuły</a></li>
+<li><a href="#checking-formulas">Sprawdzanie formuł</a></li>
+<li><a href="#priority-and-overlap">Priorytet i nakładanie się</a></li>
+<li><a href="#marking-cells">Oznaczanie komórek</a></li>
+<li><a href="#recalculation">Przeliczanie</a></li>
+</ol>
+</li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="formulas"><a name="formulas"></a>Formuły</h1>
+<p>Formuła oblicza komórki arkusza z innych komórek, posługując się nazwami elementów, grup i kategorii. Formuły należą do arkusza i są wymienione w panelu formuł; nie są przechowywane w komórkach.</p>
+<h2 id="writing-a-formula"><a name="writing-a-formula"></a>Pisanie formuły</h2>
+<ol>
+<li>Zaznacz komórki, nazwy elementów albo kategorię do obliczenia.</li>
+<li>Naciśnij <code>=</code> lub <code>+</code>, kliknij New Formula na pasku narzędzi albo wybierz polecenie Create &gt; Formula (Shift-Command-F).</li>
+<li>W panelu formuł otwiera się nowa linia z nazwą zaznaczenia i znakiem <code>= </code>, na przykład <code>Zysk = </code>. Wpisz resztę formuły.</li>
+<li>Naciśnij Return.</li>
+</ol>
+<p>Myriorama sprawdza formułę po naciśnięciu Return i oblicza jej komórki. Żeby napisać formułę bez zaznaczenia, kliknij pustą ostatnią linię panelu formuł. Żeby zmienić formułę, kliknij dwukrotnie jej linię albo zaznacz ją i naciśnij F2. Naciśnij Esc, żeby opuścić linię bez zmian, a Option-Return, żeby zacząć nowy wiersz w długiej formule.</p>
+<h3 id="pointing"><a name="pointing"></a>Wskazywanie</h3>
+<p>W trakcie wpisywania formuły kliknij komórkę, nazwę elementu albo kafelek kategorii w panelu danych, żeby wstawić jej nazwę w miejscu kursora. Przeciągnij po komórkach, żeby wstawić zakres; kliknij komórkę z klawiszem Shift, żeby rozszerzyć wskazaną komórkę do bloku; kliknij z klawiszem Shift inną nazwę tej samej kategorii, żeby wskazać zakres elementów; kliknij z klawiszem Shift nazwę innej kategorii zaraz po wskazanej nazwie, żeby połączyć obie. Operatory <code>= + - * / ^ &amp; &lt; &gt;</code> wpisane zaraz po wskazanej nazwie dostają spację z każdej strony.</p>
+<h3 id="formula-bar"><a name="formula-bar"></a>Pasek formuły</h3>
+<p>W trakcie wpisywania pasek formuły u góry panelu formuł ma przyciski symboli <code>=</code>, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>^</code>, <code>:</code>, <code>.</code>, <code>,</code> i <code>( )</code> oraz przyciski:</p>
+<ul>
+<li>Functions… – otwiera listę funkcji do wyszukania i wstawienia. Zobacz <a href="05-functions.html#using-functions">Funkcje</a>.</li>
+<li>In – zaczyna klauzulę <code>In</code> na początku linii. Zobacz <a href="#in-clause">Ograniczanie formuły</a>.</li>
+<li>This, Next, Prev – wstawiają <code>[THIS]</code>, <code>[NEXT]</code> i <code>[PREV]</code>. Zobacz <a href="#positions">Pozycje</a>.</li>
+</ul>
+<h2 id="formula-syntax"><a name="formula-syntax"></a>Składnia formuły</h2>
+<p><img src="images/04-formula-pane.png" alt="Panel formuł modelu przykładowego z dwiema formułami; komórki zaznaczonej formuły są oznaczone w panelu danych"></p>
+<p>Formuła ma lewą stronę, znak równości i prawą stronę:</p>
+<pre><code>Zysk = Sprzedaż - Koszty
+</code></pre>
+<p>Lewa strona wskazuje komórki, które formuła oblicza; prawa mówi, jak. Lewa strona musi wskazywać elementy, grupy, kategorie albo komórki; nie może być funkcją ani wartością. Formuła bez znaku równości nie jest przyjmowana.</p>
+<h3 id="names"><a name="names"></a>Nazwy</h3>
+<ul>
+<li>Pisz nazwę tak, jak jest, łącznie ze spacjami: <code>Ten rok * 1.2</code>. Wielkość liter nie ma znaczenia.</li>
+<li>Nazwę zawierającą jeden ze znaków <code>= + * / ^ . [ ] : , ; ( ) &amp; &lt; &gt; " '</code> albo znaki <code>//</code>, nazwę zaczynającą się cyfrą, spacją albo łącznikiem oraz nazwę ze spacjami na końcach ujmij w apostrofy: <code>'Sprzedaż/Wschód'</code>. Łącznik wewnątrz nazwy nie wymaga apostrofów: <code>Azja-Pacyfik</code>. Apostrof wewnątrz takiej nazwy napisz dwa razy.</li>
+<li>Nazwa grupy oznacza wszystkich jej członków; nazwa kategorii oznacza wszystkie jej elementy.</li>
+<li>Gdy członkowie różnych grup mają tę samą nazwę, napisz nazwę razem z jej grupą, oddzielając je kropką: <code>Europa.Total</code>. Grupę można też napisać razem z grupami zewnętrznymi: <code>Zewnętrzna.Wewnętrzna.Element</code>.</li>
+<li>Połącz dwukropkiem nazwy z różnych kategorii, żeby wskazać komórki na ich przecięciu: <code>Sprzedaż:Styczeń</code>. Każda kategoria może wystąpić tylko raz.</li>
+</ul>
+<h3 id="ranges"><a name="ranges"></a>Zakresy</h3>
+<p>Dwie nazwy połączone znakami <code>..</code> oznaczają wszystkie elementy od pierwszego do drugiego: <code>Styczeń .. Marzec</code>. Grupa na którymkolwiek końcu oznacza swojego pierwszego albo ostatniego członka.</p>
+<h3 id="positions"><a name="positions"></a>Pozycje</h3>
+<p>Słowo albo liczba w nawiasach kwadratowych po nazwie kategorii albo grupy oznacza element według jego pozycji. Pozycja nie może następować po nazwie elementu.</p>
+<ul>
+<li><code>[THIS]</code> – element obliczanej komórki.</li>
+<li><code>[PREV]</code> i <code>[NEXT]</code> – element przed nim i po nim.</li>
+<li><code>[FIRST]</code> i <code>[LAST]</code> – pierwszy i ostatni element.</li>
+<li><code>[n]</code> – element na pozycji n, licząc od 1.</li>
+<li>Słowo może mieć przesunięcie: <code>[PREV-1]</code> to dwa elementy wstecz, <code>[NEXT+2]</code> – trzy elementy naprzód.</li>
+</ul>
+<p>Na przykład w arkuszu z kategoriami <code>Konto</code> (elementy <code>Saldo</code>, <code>Wpływy</code>, <code>Wydatki</code>) i <code>Miesiąc</code> formuła <code>Saldo:Miesiąc[THIS] = Saldo:Miesiąc[PREV] + Wpływy:Miesiąc[THIS] - Wydatki:Miesiąc[THIS]</code> wylicza saldo narastająco. Po lewej stronie można użyć tylko <code>[THIS]</code> i numerów pozycji. Formuła nie może użyć zarówno <code>PREV</code>, jak i <code>NEXT</code> w tej samej kategorii, a wszystkie słowa pozycji w formule muszą dotyczyć tej samej kategorii albo grupy. Słów pozycji nie można użyć w klauzuli <code>In</code>, na końcach zakresu ani z innym arkuszem; numerów pozycji można użyć na końcach zakresu.</p>
+<h3 id="in-clause"><a name="in-clause"></a>Ograniczanie formuły klauzulą In</h3>
+<p>Klauzula <code>In</code> na początku formuły, po której następuje przecinek albo średnik, ogranicza komórki, które formuła oblicza:</p>
+<pre><code>In Europa, Total = SUM(Samoloty .. Samochody)
+</code></pre>
+<p>Ta formuła oblicza <code>Total</code> tylko w komórkach <code>Europa</code>.</p>
+<h3 id="values-and-operators"><a name="values-and-operators"></a>Wartości i operatory</h3>
+<ul>
+<li>Liczby, na przykład <code>1.5</code>; teksty w cudzysłowach, na przykład <code>"Wschód"</code>; oraz wartości <code>TRUE</code> (1), <code>FALSE</code> (0), <code>NA</code>, <code>ERR</code>, <code>PI</code>, <code>RAND</code>, <code>NOW</code> i <code>TODAY</code>.</li>
+<li>Operatory, od najniższego do najwyższego priorytetu: <code>&amp;</code> (łączy teksty); <code>#AND#</code> i <code>#OR#</code>; <code>#NOT#</code>; <code>&lt;=</code> i <code>&gt;=</code>; <code>&lt;</code>, <code>&gt;</code>, <code>=</code> i <code>&lt;&gt;</code>; <code>+</code> i <code>-</code>; <code>*</code> i <code>/</code>; znak minus przed wartością; <code>^</code> (potęga). Kolejność zmienisz nawiasami.</li>
+<li>Funkcje, na przykład <code>SUM(Styczeń .. Marzec)</code>. Zobacz <a href="05-functions.html">Funkcje</a>.</li>
+<li><code>//</code> zaczyna komentarz, który trwa do końca formuły.</li>
+</ul>
+<h3 id="other-worksheets"><a name="other-worksheets"></a>Odwołania do innych arkuszy</h3>
+<p>Napisz nazwę innego arkusza modelu, a po niej <code>::</code>, żeby użyć jego komórek: <code>Detal::Sprzedaż</code>. Wewnątrz funkcji umieść nazwę arkusza w argumencie: <code>SUM(Detal::Sprzedaż)</code>. Kategorie obu arkuszy są dopasowywane według nazw. Nazwa arkusza przed <code>::</code> może zawierać łącznik, na przykład <code>Sprzedaż-Wschód::Total</code>, gdy model ma arkusz o tej nazwie; w przeciwnym razie łącznik jest znakiem minus.</p>
+<h2 id="checking-formulas"><a name="checking-formulas"></a>Sprawdzanie formuł</h2>
+<p>Każda linia formuły pokazuje swój stan ikoną: Checked, Error, Mismatch, Circular albo Unchecked. Ich znaczenie opisuje punkt <a href="02-concepts.html#formula">Formuła</a>. Gdy ustawienie Inline formula errors jest włączone, komunikat pod linią z problemem mówi, co jest nie tak; w przeciwnym razie kliknij ikonę linii, żeby zobaczyć komunikat na pasku stanu. Zobacz <a href="15-troubleshooting.html#formula-messages">Komunikaty o formułach</a>.</p>
+<p>Gdy ustawienie Auto-check formulas jest wyłączone, zmienione formuły pozostają w stanie Unchecked i nie są obliczane. Żeby je sprawdzić, wybierz polecenie Worksheet &gt; Check Formulas (Command-K) – sprawdza ono zaznaczone formuły, a gdy żadna nie jest zaznaczona, wszystkie. Kliknięcie ikony niesprawdzonej formuły sprawdza ją.</p>
+<h2 id="priority-and-overlap"><a name="priority-and-overlap"></a>Priorytet i nakładanie się</h2>
+<p>Gdy dwie formuły obliczają tę samą komórkę, wygrywa formuła o wyższym numerze linii. Żeby zmienić priorytet formuły, przeciągnij jej linię w inne miejsce panelu formuł. Pusta ostatnia linia zawsze zostaje ostatnia.</p>
+<p>Gdy Overlap info ma wartość On, linie mówią, na które formuły nachodzą: Overlaps formula 2, Overlapped by formulas 3, 4. Gdy ma wartość Audit, linie wymieniają też komórki, w których wpisane wartości zasłaniają wyniki formuły. Gdy zaznaczona formuła nachodzi na inne, kliknij Formula Overlap na pasku stanu albo kliknij linię z klawiszem Control i wybierz Formula Overlap…. Okno wyskakujące wymienia formuły, które mają z nią wspólne komórki. Przeciągnij uchwyt zaznaczonej formuły w dół, żeby podnieść jej priorytet, albo w górę, żeby go obniżyć.</p>
+<h2 id="marking-cells"><a name="marking-cells"></a>Oznaczanie komórek</h2>
+<p>Oznaczanie pokazuje, które komórki oblicza formuła. Przy zaznaczonej linii formuły wybierz polecenie Worksheet &gt; Mark Cells (Shift-Command-M): komórki obliczane przez formułę zostają oznaczone w panelu danych kolorem oznaczania – ciemnym tam, gdzie formuła je oblicza, i jasnym tam, gdzie zasłania je inna formuła albo wpisana wartość. Gdy zaznaczone są komórki, a żadna formuła nie jest zaznaczona, wybierz polecenie Worksheet &gt; Mark Formulas, żeby oznaczyć linie formuł, które obliczają te komórki.</p>
+<p>Gdy na karcie Formulas inspektora jest włączone ustawienie Auto-mark calculated cells, zaznaczenie formuły oznacza jej komórki bez polecenia. Karta Formulas, z ustawieniami Auto-check formulas, Inline formula errors i Overlap info, pojawia się, gdy formuła jest zaznaczona albo wpisywana. Gdy na karcie View, widocznej, gdy żadna formuła nie jest zaznaczona, jest włączone ustawienie Auto-mark calculating formulas, zaznaczenie komórek oznacza ich formuły. Jak zmienić kolor oznaczania – zobacz <a href="12-settings.html#marking-color">Ustawienia</a>.</p>
+<h2 id="recalculation"><a name="recalculation"></a>Przeliczanie</h2>
+<p>Myriorama przelicza formuły, gdy zmieniają się ich dane. Żeby przeliczać tylko na żądanie, otwórz kartę Recalc inspektora i ustaw Recalculate na Manually; gdy wyniki są nieaktualne, przycisk Calc na pasku stanu jest wyróżniony. Żeby przeliczyć, kliknij Calc albo wybierz polecenie Worksheet &gt; Recalculate (Command-=).</p>
+<h3 id="circular-references"><a name="circular-references"></a>Odwołania cykliczne</h3>
+<p>Gdy komórki zależą od siebie nawzajem, ich formuły pokazują stan Circular, a na pasku stanu pojawia się przycisk z okrągłymi strzałkami; kliknij go, żeby przejść do pierwszej takiej formuły. Myriorama powtarza obliczanie tych komórek tyle razy, ile ustawiono w polu Iterations na karcie Recalc (od 1 do 32 767).</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="03-data.html"><span>Poprzedni</span> Praca z danymi</a>
+<a class="next" rel="next" href="05-functions.html"><span>Następny</span> Funkcje</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

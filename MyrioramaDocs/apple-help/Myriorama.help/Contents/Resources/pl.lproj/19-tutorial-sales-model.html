@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sprzedaż 1: Budowa modelu sprzedaży</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-model"><a name="tutorial-sales-model"></a>Sprzedaż 1: Budowa modelu sprzedaży</h1>
+<p>W tym samouczku budujesz raport sprzedaży małego sklepu, który sprzedaje kawę, herbatę i kakao. Zapisujesz, ile sztuk każdego produktu sklep sprzedał w każdym kwartale i po jakiej cenie, formuła oblicza przychód, a wyniki pokazujesz na wykresie. Ta lekcja buduje pusty model z trzema kategoriami: Produkt, Kwartał i Miara.</p>
+<h2 id="sales-create-model"><a name="sales-create-model"></a>Utwórz model</h2>
+<p>Zacznij od nowego, pustego modelu.</p>
+<ol>
+<li>Wybierz polecenie File &gt; New.</li>
+</ol>
+<p>Otwiera się nowy dokument z jednym wierszem, Item A1, w kategorii Category A i jedną kolumną, Item B1, w kategorii Category B.</p>
+<h2 id="sales-products"><a name="sales-products"></a>Nazwij produkty</h2>
+<p>Pierwsza kategoria zawiera produkty, które sprzedaje sklep.</p>
+<ol>
+<li>Kliknij kafelek Category A, wpisz <code>Produkt</code> i naciśnij Return.</li>
+<li>Kliknij nazwę wiersza Item A1, wpisz <code>Kawa</code> i naciśnij Return.</li>
+<li>Naciśnij Return. Pod wierszem Kawa pojawia się nowy wiersz z zaznaczoną nazwą.</li>
+<li>Wpisz <code>Herbata</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Kakao</code> i naciśnij Return.</li>
+</ol>
+<p>Wiersze mają teraz nazwy Kawa, Herbata i Kakao.</p>
+<h2 id="sales-quarters"><a name="sales-quarters"></a>Nazwij kwartały</h2>
+<p>Druga kategoria zawiera cztery kwartały roku.</p>
+<ol>
+<li>Kliknij kafelek Category B, wpisz <code>Kwartał</code> i naciśnij Return.</li>
+<li>Kliknij nazwę kolumny Item B1, wpisz <code>K1</code> i naciśnij Return.</li>
+<li>Wybierz polecenie Create &gt; Items…, zastąp liczbę w polu Number of items to create liczbą <code>3</code> i kliknij Create.</li>
+</ol>
+<p>Kolumny mają teraz nazwy K1, K2, K3 i K4: nowe elementy kontynuują serię zaznaczonej nazwy.</p>
+<h2 id="sales-measures"><a name="sales-measures"></a>Dodaj miary</h2>
+<p>Trzecia kategoria, Miara, zawiera to, co zapisujesz o każdym produkcie: sprzedane sztuki, cenę i przychód.</p>
+<ol>
+<li>Kliknij dowolną komórkę tabeli, żeby żaden kafelek kategorii nie był zaznaczony.</li>
+<li>Wybierz polecenie Create &gt; Category. Na końcu wierszy pojawia się nowa kategoria z zaznaczoną nazwą.</li>
+<li>Wpisz <code>Miara</code> i naciśnij Return.</li>
+<li>Kliknij dowolną nazwę wiersza Item C1, wpisz <code>Sztuki</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Cena</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Przychód</code> i naciśnij Return.</li>
+</ol>
+<p>Każdy produkt ma teraz trzy wiersze: Sztuki, Cena i Przychód. Tabela ma dziewięć wierszy i cztery kolumny, razem 36 komórek.</p>
+<h2 id="sales-worksheet-name"><a name="sales-worksheet-name"></a>Nazwij arkusz</h2>
+<p>Pasek boczny wymienia arkusze i widoki modelu. Arkusz z jednym widokiem zajmuje jeden wiersz, który pokazuje obie nazwy.</p>
+<ol>
+<li>W pasku bocznym zaznacz wiersz Worksheet1 · View1.</li>
+<li>Naciśnij Return. Otwiera się pole nazwy.</li>
+<li>Naciśnij Command-A, wpisz <code>Sprzedaż</code> i naciśnij Return.</li>
+</ol>
+<p>Wiersz pokazuje teraz Sprzedaż · View1.</p>
+<h2 id="sales-save"><a name="sales-save"></a>Zapisz model</h2>
+<p>Zapisz model pod własną nazwą.</p>
+<ol>
+<li>Wybierz polecenie File &gt; Save.</li>
+<li>Wpisz <code>Sprzedaż</code> w polu Save As, wybierz folder i kliknij Save.</li>
+</ol>
+<p>Tytuł okna to teraz Sprzedaż. Pusty model jest gotowy. W następnej lekcji, <a href="20-tutorial-sales-formulas.html">Formuły na elementach</a>, wpiszesz sprzedaż, a formuła obliczy przychód.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="18-tutorial-budget-third-category.html"><span>Poprzedni</span> Budżet 3: Dodawanie wymiaru</a>
+<a class="next" rel="next" href="20-tutorial-sales-formulas.html"><span>Następny</span> Sprzedaż 2: Formuły na elementach</a>
+</nav>
+</main>
+</body>
+</html>

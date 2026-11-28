@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Podróż 4: Eksport i udostępnianie</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-export"><a name="tutorial-trip-export"></a>Podróż 4: Eksport i udostępnianie</h1>
+<p>W tej ostatniej lekcji oglądasz dwa arkusze obok siebie, eksportujesz budżet do pliku CSV, który odczytają inne programy, i oglądasz podgląd modelu w Finderze. Zacznij od modelu Podróż z lekcji <a href="27-tutorial-trip-budget.html">Budżet w innym arkuszu</a>, z widocznym arkuszem Budżet.</p>
+<h2 id="trip-second-window"><a name="trip-second-window"></a>Otwórz arkusz w drugim oknie</h2>
+<p>Drugie okno pokazuje inną część tego samego modelu, więc możesz obserwować jeden arkusz, zmieniając drugi.</p>
+<ol>
+<li>Na pasku bocznym kliknij z klawiszem Command wiersz zaczynający się od Podróż. Arkusz Podróż otwiera się we własnym oknie, a na pasku bocznym pierwszego okna ikona okna oznacza, że Podróż jest otwarty w innym oknie. Jeśli nowe okno otworzy się jako karta, wybierz Window &gt; Move Tab to New Window.</li>
+<li>Jeśli pierwsze okno też pokazuje teraz Podróż, kliknij na jego pasku bocznym wiersz zaczynający się od Budżet.</li>
+<li>W nowym oknie kliknij komórkę na przecięciu 10.05.2026 i Transport, wpisz <code>20</code> i naciśnij Return.</li>
+<li>Spójrz na pierwsze okno, które pokazuje Budżet. Komórka Wydane elementu Transport pokazuje teraz 160, a jego komórka Pozostało – -10.</li>
+<li>Zamknij drugie okno poleceniem File &gt; Close.</li>
+</ol>
+<p>Oba okna pokazywały ten sam model. Edit &gt; Undo w którymkolwiek z nich cofa zmiany wprowadzone w obu oknach.</p>
+<h2 id="trip-export"><a name="trip-export"></a>Wyeksportuj budżet</h2>
+<p>Export Text zapisuje do pliku tekstowego widok pokazany w oknie.</p>
+<ol>
+<li>Upewnij się, że okno pokazuje arkusz Budżet.</li>
+<li>Wybierz File &gt; Export Text….</li>
+<li>Upewnij się, że pole Item names jest zaznaczone, a pole Formatted values – odznaczone.</li>
+<li>W polu Scope zaznacz Current view.</li>
+<li>W polu Delimiter wybierz Comma.</li>
+<li>Kliknij Export. Otwiera się okno zapisu z nazwą <code>Podróż.csv</code>.</li>
+<li>Wybierz folder i kliknij Save.</li>
+</ol>
+<p>Plik ma po jednym wierszu na każdy wiersz widoku, a na początku nazwy kolumn:</p>
+<pre><code>Wydatek,Planowane,Wydane,Pozostało
+Hotel,700,520,180
+Posiłki,300,285,15
+Transport,150,160,-10
+Muzea,100,90,10
+</code></pre>
+<p>Otworzą go inne programy kalkulacyjne.</p>
+<h2 id="trip-quick-look"><a name="trip-quick-look"></a>Obejrzyj model w Finderze</h2>
+<p>Szybki przegląd pokazuje model bez otwierania programu Myriorama.</p>
+<ol>
+<li>W programie Myriorama wybierz File &gt; Save, żeby plik zawierał wszystkie twoje zmiany.</li>
+<li>W Finderze zaznacz plik <code>Podróż.myriorama</code>.</li>
+<li>Naciśnij Spację.</li>
+</ol>
+<p>Podgląd pokazuje każdy widok modelu jako stronę, zaczynając od widoku pokazanego ostatnio w oknie. Naciśnij Spację ponownie, żeby go zamknąć.</p>
+<h2 id="trip-whats-next"><a name="trip-whats-next"></a>Co dalej</h2>
+<p>Dane są zaimportowane i rozszerzone o daty i formuły, dwa arkusze są połączone, a wynik udostępniony. Więcej znajdziesz tu:</p>
+<ul>
+<li><a href="13-files.html">Pliki</a> – wszystkie opcje Import Text i Export Text oraz Szybki przegląd.</li>
+<li><a href="04-formulas.html#other-worksheets">Formuły</a> – odwołania do innych arkuszy.</li>
+<li><a href="06-views.html#open-in-new-window">Widoki</a> – części modelu we własnych oknach.</li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a> – szybsza praca z klawiaturą.</li>
+</ul>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="27-tutorial-trip-budget.html"><span>Poprzedni</span> Podróż 3: Budżet w innym arkuszu</a>
+</nav>
+</main>
+</body>
+</html>

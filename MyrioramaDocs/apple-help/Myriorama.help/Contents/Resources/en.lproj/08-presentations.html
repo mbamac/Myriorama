@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Presentations</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="presentations"><a name="presentations"></a>Presentations</h1>
+<p>A presentation is a set of pages on which you arrange drawings, text, pictures, and live tables and charts of your views. Presentations are listed in the sidebar under Presentations; click one to show it in the window. The pages are always light, in both light and dark appearance.</p>
+<p><img src="images/08-presentation.png" alt="A presentation page with a title text block, a hotview of Europe totals, a note text block with an arrow pointing at the hotview, and a grouped oval and rectangle"></p>
+<h2 id="creating-a-presentation"><a name="creating-a-presentation"></a>Creating a presentation</h2>
+<p>Choose Create &gt; Presentation, or Control-click an empty part of the sidebar and choose New Presentation. The new, empty presentation appears in the window. Creating a hotview or a chart in a model without presentations also creates one.</p>
+<p>To rename a presentation, select it in the sidebar and press Return, double-click it, or Control-click it and choose Rename. To delete it, select it and press Delete, or Control-click it and choose Delete.</p>
+<h2 id="drawing"><a name="drawing"></a>Drawing</h2>
+<p>The toolbar of a presentation has the tools Select, Line, Oval, Rectangle, and Text Block. The same shapes are in Create &gt; Draw.</p>
+<ol>
+<li>Click a tool.</li>
+<li>Drag on the page to draw the object. A click without dragging draws an object of the default size.</li>
+</ol>
+<p>After drawing, the Select tool comes back. To draw several objects with one tool, Option-click the tool. With a tool chosen, press Return to put an object of the default size near the top-left corner of the page. Press Esc to go back to the Select tool.</p>
+<h3 id="text-blocks"><a name="text-blocks"></a>Text blocks</h3>
+<p>Draw a text block and type. To change the text later, double-click the block, or select it and press Return or F2. Click outside the block to finish; press Esc to go back to the text before editing. A text block left empty is deleted. Bold, Italic, and Underline in the toolbar, and Strikethrough in the Format menu, change the selected text blocks. A text block keeps the size you drew; it doesn’t grow with its text.</p>
+<h2 id="arranging-objects"><a name="arranging-objects"></a>Selecting and arranging objects</h2>
+<ul>
+<li>Click an object to select it; Shift-click to add an object to the selection or remove it. Drag on an empty part of the page to select the objects inside the rectangle. Press Command-A to select all objects, and Tab or Shift-Tab to select the next or previous object.</li>
+<li>Drag selected objects to move them, or press the arrow keys to move them by 1 point; with Shift, by 10 points. To resize an object, select only that object and drag one of its handles.</li>
+<li>Press Delete to delete the selected objects.</li>
+<li>Choose Presentation &gt; Bring to Front or Presentation &gt; Send to Back, or click them in the toolbar, to change which objects lie on top.</li>
+<li>Choose Presentation &gt; Group to join the selected objects into one; choose Presentation &gt; Ungroup to split a group.</li>
+</ul>
+<p>Cut, Copy, and Paste work on objects. Objects pasted where they came from move down and to the right. To paste a picture or text from another app, choose Edit &gt; Paste; to choose between Picture and Text, choose Edit &gt; Paste Special….</p>
+<h3 id="grid"><a name="grid"></a>Grid</h3>
+<p>Choose Presentation &gt; Show Grid to show a grid on the pages, and Presentation &gt; Align to Grid to make objects snap to it while you draw, drag, and resize them. Moving objects with the arrow keys ignores the grid. Set the grid spacing in the Page tab of the inspector.</p>
+<h2 id="object-style"><a name="object-style"></a>Object style</h2>
+<p>Select objects and open the Style tab of the inspector:</p>
+<ul>
+<li>Position and Size — X, Y, Width, and Height.</li>
+<li>Lines — Line style and Line color; for lines, Arrows: None, At End, or At Both Ends.</li>
+<li>Colors — Fill color, for all objects but lines.</li>
+<li>Shadow — None, Small, or Large.</li>
+<li>Text — for text blocks: Family, Size, emphasis, Text color, and Alignment Left, Center, or Right.</li>
+</ul>
+<h2 id="pages"><a name="pages"></a>Pages</h2>
+<p>Open the Page tab of the inspector to set:</p>
+<ul>
+<li>Grid — Grid width and Grid height, from 1 to 72 points; Show grid; and Align objects to grid.</li>
+<li>Pages — Horizontal pages and Vertical pages, from 1 to 10 each, and Show page breaks.</li>
+</ul>
+<p>The size of a page follows Page Setup. See <a href="09-printing.html#page-setup">Page Setup</a>.</p>
+<h2 id="notes"><a name="notes"></a>Notes</h2>
+<p>Each presentation has a note. Click Notes in the inspector and type.</p>
+<h2 id="hotviews"><a name="hotviews"></a>Hotviews</h2>
+<p>A hotview shows a view, or part of it, in a presentation, and changes when the data changes.</p>
+<ol>
+<li>In a view, select what to show: the whole table, a block of cells, or item names. With nothing particular selected, the hotview shows the whole view.</li>
+<li>Choose Create &gt; Hotview, or click Hotview in the toolbar.</li>
+<li>If the model already has presentations, choose the presentation in Add to, or New presentation, and click Add.</li>
+</ol>
+<p>The hotview appears in the presentation, selected. Double-click a hotview to go to its view with its region selected. When you delete the view or its worksheet, the hotview becomes a picture of its last look; the status bar says Hotviews and charts of the deleted view became pictures.</p>
+<h2 id="charts"><a name="charts"></a>Charts</h2>
+<p>A chart draws the data of a view in a presentation and follows the data.</p>
+<p><img src="images/08-charts.png" alt="A presentation with three charts: a selected bar chart of travel hours, a pie chart of this year by travel, and an HLCO chart of prices; the Chart tab of the inspector shows the settings of the bar chart"></p>
+<ol>
+<li>In a view, select the cells or item names to chart. Each row or column becomes a series.</li>
+<li>Choose Create &gt; Chart, or Control-click a cell and choose Chart. Both are unavailable when the selection would give no series or more than 23 series.</li>
+<li>If the model already has presentations, choose the presentation in Add to, or New presentation, and click Add.</li>
+</ol>
+<p>The chart appears in the presentation, selected. Create &gt; Chart isn’t available when the selection would give no series or more than 23 series. When you delete the view or its worksheet, the chart becomes a picture of its last look.</p>
+<h3 id="chart-settings"><a name="chart-settings"></a>Chart settings</h3>
+<p>Select one chart and open the Chart tab of the inspector:</p>
+<ul>
+<li>Type — Bar, Stacked Bar, Horizontal Bar, Horizontal Stacked Bar, Line, Area, Mixed, Pie, Scatter, or HLCO. Scale to 100% is available for stacked types. A scatter chart needs two series.</li>
+<li>Assign series — By row or By column.</li>
+<li>Titles — Title, X-axis title, and Y-axis title.</li>
+<li>Legend — Show legend and Legend position. For pie charts, Pie labels shows Percent or Value.</li>
+<li>Y axis — Automatic, or your own Minimum, Maximum, and Step; and the Number format of the values. For pie charts, only Number format is available; it sets how Value labels are shown.</li>
+<li>Series (Slices for pie charts) — choose a series or a slice, then set its Label, Color, and Visible; for mixed charts, Mixed type Bar, Line, or Area; for Bar, Stacked Bar, Line, Area, and Mixed charts, Plot against 2nd Y-axis; for pie charts, Exploded.</li>
+</ul>
+<p>To change the title of a chart, double-click it on the page, or select the chart and press Return; Return also adds a title to a chart without one. Double-click a label in the legend to change it. Double-click elsewhere in the chart to go to its view.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="07-formats-and-styles.html"><span>Previous</span> Formats and styles</a>
+<a class="next" rel="next" href="09-printing.html"><span>Next</span> Printing</a>
+</nav>
+</main>
+</body>
+</html>

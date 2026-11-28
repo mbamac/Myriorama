@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budżet 2: Wpisywanie liczb – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/17-tutorial-budget-data.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li class="current"><a href="17-tutorial-budget-data.html" aria-current="page">Budżet 2: Wpisywanie liczb</a>
+<ol class="onpage">
+<li><a href="#budget-fill-rent">Wypełnij wiersz jedną wartością</a></li>
+<li><a href="#budget-fill-food">Wypełnij wiersz ciągiem wartości</a></li>
+<li><a href="#budget-type-fun">Wpisz wartości</a></li>
+<li><a href="#budget-total">Dodaj sumę</a></li>
+<li><a href="#budget-currency">Pokaż kwoty jako pieniądze</a></li>
+<li><a href="#budget-undo">Cofnij zmianę</a></li>
+</ol>
+</li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-budget-data"><a name="tutorial-budget-data"></a>Budżet 2: Wpisywanie liczb</h1>
+<p>W tej lekcji wypełniasz budżet, dodajesz sumę miesięczną i pokazujesz kwoty jako pieniądze. Zacznij od modelu Budżet z lekcji <a href="16-tutorial-budget-first-model.html">Twój pierwszy model</a>: cztery wiersze (Czynsz, Jedzenie, Transport, Rozrywka) i sześć kolumn (od Jan do Jun).</p>
+<h2 id="budget-fill-rent"><a name="budget-fill-rent"></a>Wypełnij wiersz jedną wartością</h2>
+<p>Czynsz jest taki sam co miesiąc. Data Fill wpisuje go od razu do wszystkich sześciu komórek.</p>
+<ol>
+<li>Kliknij komórkę, w której spotykają się Czynsz i Jan.</li>
+<li>Kliknij z klawiszem Shift komórkę, w której spotykają się Czynsz i Jun. Zaznaczonych jest sześć komórek wiersza Czynsz.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill….</li>
+<li>Wpisz <code>1200</code> w polu Start i <code>0</code> w polu Step. Pole End zostaw puste.</li>
+<li>Sprawdź, czy w polu Step type jest Linear, i kliknij przycisk Fill.</li>
+</ol>
+<p>Każda komórka wiersza Czynsz pokazuje teraz 1200.</p>
+<p>Tak samo wypełnij wiersz Transport:</p>
+<ol>
+<li>Zaznacz sześć komórek wiersza Transport, od Jan do Jun.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill…, wpisz <code>120</code> w polu Start i <code>0</code> w polu Step, i kliknij przycisk Fill.</li>
+</ol>
+<p>Każda komórka wiersza Transport pokazuje teraz 120.</p>
+<h2 id="budget-fill-food"><a name="budget-fill-food"></a>Wypełnij wiersz ciągiem wartości</h2>
+<p>Jedzenie kosztuje co miesiąc trochę więcej. Krok 10 dodaje 10 z miesiąca na miesiąc.</p>
+<ol>
+<li>Zaznacz sześć komórek wiersza Jedzenie, od Jan do Jun.</li>
+<li>Wybierz polecenie Worksheet &gt; Data Fill….</li>
+<li>Wpisz <code>450</code> w polu Start i <code>10</code> w polu Step, i kliknij przycisk Fill.</li>
+</ol>
+<p>Wiersz Jedzenie pokazuje teraz 450, 460, 470, 480, 490 i 500.</p>
+<h2 id="budget-type-fun"><a name="budget-type-fun"></a>Wpisz wartości</h2>
+<p>Rozrywka zmienia się z miesiąca na miesiąc, więc wpisz wartości ręcznie.</p>
+<ol>
+<li>Kliknij komórkę, w której spotykają się Rozrywka i Jan.</li>
+<li>Wpisz <code>200</code> i naciśnij Tab. Zaznaczona zostaje następna komórka: Rozrywka i Feb.</li>
+<li>Wpisz <code>150</code> i naciśnij Tab.</li>
+<li>W ten sam sposób wpisz <code>250</code>, <code>180</code> i <code>220</code>, naciskając Tab po każdej wartości.</li>
+<li>Wpisz <code>300</code> i naciśnij Return.</li>
+</ol>
+<p>Wiersz Rozrywka pokazuje teraz 200, 150, 250, 180, 220 i 300.</p>
+<h2 id="budget-total"><a name="budget-total"></a>Dodaj sumę</h2>
+<p>Zgrupuj cztery wydatki i daj grupie sumę.</p>
+<p><strong>Uwaga:</strong> Jeśli w Myriorama &gt; Settings… ustawienie Automatic group summary ma inną wartość niż None, nowa grupa dostaje to podsumowanie od razu po utworzeniu. W takim razie przed rozpoczęciem ustaw je na None albo – jeśli jest ustawione na Total – pomiń kroki 4 i 5.</p>
+<ol>
+<li>Kliknij nazwę wiersza Czynsz, a potem kliknij z klawiszem Shift nazwę wiersza Rozrywka. Zaznaczone są cztery wiersze.</li>
+<li>Wybierz polecenie Create &gt; Item Group. Obok czterech wierszy pojawia się nazwa nowej grupy, zaznaczona do wpisywania.</li>
+<li>Wpisz <code>Wydatki</code> i naciśnij Return.</li>
+<li>Wybierz polecenie Worksheet &gt; Add Group Summary….</li>
+<li>Sprawdź, czy w polu Summary jest Total, i kliknij Add.</li>
+</ol>
+<p>Pod wierszem Rozrywka pojawia się nowy wiersz, Total. Panel formuł pod tabelą pokazuje formułę <code>Wydatki.Total = GROUPSUM(Wydatki)</code>.</p>
+<p>Wiersz Total pokazuje 1970, 1930, 2040, 1980, 2030 i 2120. Zmień dowolną liczbę w tabeli, a suma się dostosuje.</p>
+<h2 id="budget-currency"><a name="budget-currency"></a>Pokaż kwoty jako pieniądze</h2>
+<p>Format liczbowy zmienia wygląd wartości, a nie same wartości.</p>
+<ol>
+<li>Kliknij puste pole w lewym górnym rogu tabeli, w miejscu, gdzie spotykają się nazwy wierszy i nazwy kolumn. Zaznaczone są wszystkie komórki.</li>
+<li>Wybierz polecenie Format &gt; Number Format &gt; Currency.</li>
+<li>Wybierz polecenie Format &gt; Number Format &gt; Thousands separator.</li>
+</ol>
+<p>Komórki pokazują teraz kwoty w walucie twojego regionu, z dwoma miejscami po przecinku i separatorami tysięcy, np. 1.200,00 PLN.</p>
+<h2 id="budget-undo"><a name="budget-undo"></a>Cofnij zmianę</h2>
+<p>Zmiany w modelu można cofnąć.</p>
+<ol>
+<li>Wybierz polecenie Edit &gt; Undo Change Format albo naciśnij Command-Z. Separatory tysięcy znikają, a komórki pokazują kwoty takie jak 1200,00 PLN.</li>
+<li>Wybierz polecenie Edit &gt; Redo Change Format albo naciśnij Shift-Command-Z. Separatory wracają.</li>
+</ol>
+<p>Masz teraz kompletny budżet jednego gospodarstwa domowego. W następnej lekcji, <a href="18-tutorial-budget-third-category.html">Dodawanie wymiaru</a>, dzielisz go między dwie osoby.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="16-tutorial-budget-first-model.html"><span>Poprzedni</span> Budżet 1: Twój pierwszy model</a>
+<a class="next" rel="next" href="18-tutorial-budget-third-category.html"><span>Następny</span> Budżet 3: Dodawanie wymiaru</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

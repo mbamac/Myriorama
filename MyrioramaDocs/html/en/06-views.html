@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Views – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/06-views.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li class="current"><a href="06-views.html" aria-current="page">Views</a>
+<ol class="onpage">
+<li><a href="#worksheets-and-views">Worksheets and views</a></li>
+<li><a href="#rows-columns-and-pages">Rows, columns, and pages</a></li>
+<li><a href="#pages">Pages</a></li>
+<li><a href="#view-settings">View settings</a></li>
+<li><a href="#notes">Notes</a></li>
+<li><a href="#open-in-new-window">Opening a view in another window</a></li>
+</ol>
+</li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="views"><a name="views"></a>Views</h1>
+<p>A view arranges the data of a worksheet. Each worksheet has one or more views; all views of a worksheet show the same data and formulas, arranged in different ways.</p>
+<h2 id="worksheets-and-views"><a name="worksheets-and-views"></a>Worksheets and views</h2>
+<p>The sidebar lists the worksheets and their views. A worksheet with one view appears as a single line, such as <code>Worksheet1 · View1</code>; a worksheet with more views appears as a line you can expand. Click a view to show it in the window.</p>
+<ul>
+<li>To add a worksheet, choose Create &gt; Worksheet, click + at the bottom of the sidebar, or Control-click an empty part of the sidebar and choose New Worksheet. The new worksheet appears in the window.</li>
+<li>To add a view, choose Create &gt; View or click New View in the toolbar. The new view is a copy of the view shown, without its note, and appears in the window. You can also Control-click a view or a worksheet in the sidebar and choose New View. A worksheet can have up to 16 views.</li>
+<li>To rename a worksheet or a view, select it in the sidebar and press Return, or double-click it, or Control-click it and choose Rename. Type the name and press Return; press Esc to cancel. On the single line of a worksheet with one view, Return and double-click rename the worksheet; Control-click the line and choose Rename Worksheet or Rename View. Worksheet and presentation names must be unique in the model, ignoring case; view names must be unique only within their worksheet. When a name is taken, the status bar says so and the name stays open for editing.</li>
+<li>To duplicate a worksheet with its data, formulas, views, and styles, Control-click it and choose Duplicate Worksheet. The copy is named after the original, such as <code>Sales Copy</code>.</li>
+<li>To delete a view, select it in the sidebar and press Delete, or Control-click it and choose Delete. Deleting the only view of a worksheet deletes the worksheet. To delete a worksheet with all its views, Control-click its line and choose Delete. A model always keeps at least one worksheet.</li>
+</ul>
+<p>To copy a view to a new worksheet, select the view in the sidebar, choose Edit &gt; Copy, and then choose Edit &gt; Paste. The new worksheet holds the data and formulas of the original with the copied view; it gets the next free name, such as <code>Worksheet2</code>, and its view is named <code>View1</code>. You can paste the view into another model too; formulas that refer to worksheets the other model doesn’t have show errors.</p>
+<p>When you delete a view or a worksheet, hotviews and charts that show it become pictures. See <a href="08-presentations.html#hotviews">Hotviews</a>.</p>
+<h2 id="rows-columns-and-pages"><a name="rows-columns-and-pages"></a>Rows, columns, and pages</h2>
+<p>A view places each category of the worksheet in one of three areas: rows, columns, or pages. Each category is shown as a tile: tiles of the pages and columns above the table, tiles of the rows below it. An area holds up to four categories; when an area holds more than one, the outer category comes first and the inner categories repeat under each of its items.</p>
+<p>To rearrange the view:</p>
+<ul>
+<li>Drag a category tile to another area, or to another place in its area.</li>
+<li>Control-click a tile and choose Move to Rows, Move to Columns, or Move to Pages, which moves it to the end of that area.</li>
+<li>Control-click a tile and choose Move Earlier or Move Later to move it outward or inward within its area.</li>
+</ul>
+<p>Moving a tile into a full area is refused. Rearranging changes only the current view. Data, formulas, and the other views stay the same.</p>
+<h2 id="pages"><a name="pages"></a>Pages</h2>
+<p>A category in the pages area shows one item at a time. Next to its tile are:</p>
+<ul>
+<li>A pop-up menu with the items of the category, to choose the page to show. It appears when Page item names is on in the view settings.</li>
+<li>The previous and next buttons, to go to the item before or after. They stop at the first and last item.</li>
+</ul>
+<p>While the data pane has the keyboard, you can also press Option-Command-Left Arrow or Option-Command-Right Arrow to go to the previous or next page of the selected page tile, or of the first page category.</p>
+<h2 id="view-settings"><a name="view-settings"></a>View settings</h2>
+<p>Click View in the inspector to change what the current view shows. Under In this view, show, you can turn on or off:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Shows</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Row item names</td>
+<td>The names of the row items</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Column item names</td>
+<td>The names of the column items</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Page item names</td>
+<td>The pop-up menu of each page category</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Item markers</td>
+<td>Markers where items are hidden and groups are collapsed</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Item grid lines</td>
+<td>Lines between item names</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Cell grid lines</td>
+<td>Thin lines between cells; lines set by styles stay</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Worksheet grid</td>
+<td>The grid outside the table, when Show worksheet grid is also on in Settings (off by default)</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Category tiles</td>
+<td>The category tiles and the page controls next to them</td>
+<td>On</td>
+</tr>
+<tr>
+<td>Page breaks</td>
+<td>Lines where printed pages break</td>
+<td>Off</td>
+</tr>
+</tbody>
+</table>
+<p>Further settings:</p>
+<ul>
+<li>Row item layout — Block shows one column of names for each row category, with outer names spanning the inner ones. Outline shows one column, with each outer name on a line of its own above the indented names inside it.</li>
+<li>Apply styles to all views — when on, the view shows the styles of the worksheet, shared by all views. When off, the view gets its own copy of the styles, which you can change without changing other views. Turning it on again drops the view’s own styles. See <a href="07-formats-and-styles.html">Formats and styles</a>.</li>
+<li>Auto-mark calculating formulas — when on, selecting cells marks the formulas that calculate them. See <a href="04-formulas.html#marking-cells">Marking cells</a>.</li>
+</ul>
+<p>You can undo changes to view settings.</p>
+<h2 id="notes"><a name="notes"></a>Notes</h2>
+<p>Each view has a note. Click Notes in the inspector and type. The note is kept when you click outside the field or show another part, and is saved with the model. A note can have up to 30,000 characters.</p>
+<h2 id="open-in-new-window"><a name="open-in-new-window"></a>Opening a view in another window</h2>
+<p>To work with two parts of a model side by side, select a view or a presentation in the sidebar and choose Window &gt; Open in New Window, or Command-click it in the sidebar, or Control-click it and choose Open in New Window. The part opens in a window of its own. In the sidebar, a window icon marks parts open in another window. Changes in either window go to the same model, and Edit &gt; Undo in either window undoes them. The extra window closes when you close the model.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="05-functions.html"><span>Previous</span> Functions</a>
+<a class="next" rel="next" href="07-formats-and-styles.html"><span>Next</span> Formats and styles</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

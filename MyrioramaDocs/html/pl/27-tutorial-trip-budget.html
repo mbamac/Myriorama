@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podróż 3: Budżet w innym arkuszu – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/27-tutorial-trip-budget.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li><a href="25-tutorial-trip-import.html">Podróż 1: Import pliku CSV</a></li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li class="current"><a href="27-tutorial-trip-budget.html" aria-current="page">Podróż 3: Budżet w innym arkuszu</a>
+<ol class="onpage">
+<li><a href="#trip-add-worksheet">Dodaj arkusz</a></li>
+<li><a href="#trip-budget-rows">Nazwij wiersze</a></li>
+<li><a href="#trip-budget-columns">Nazwij kolumny</a></li>
+<li><a href="#trip-planned">Wpisz plan</a></li>
+<li><a href="#trip-spent">Użyj drugiego arkusza</a></li>
+<li><a href="#trip-left">Oblicz, ile zostało</a></li>
+</ol>
+</li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-budget"><a name="tutorial-trip-budget"></a>Podróż 3: Budżet w innym arkuszu</h1>
+<p>Model może mieć kilka arkuszy, a formuły mogą używać komórek innego arkusza. W tej lekcji dodajesz arkusz z planowanym budżetem i porównujesz go z kosztami podróży. Zacznij od modelu Podróż z lekcji <a href="26-tutorial-trip-days.html">Dodawanie dni</a>.</p>
+<h2 id="trip-add-worksheet"><a name="trip-add-worksheet"></a>Dodaj arkusz</h2>
+<ol>
+<li>Wybierz polecenie Create &gt; Worksheet. W oknie pojawia się nowy arkusz z wierszem o nazwie Item A1 i kolumną o nazwie Item B1, a pasek boczny pokazuje go jako wiersz zaczynający się od Worksheet2.</li>
+<li>Na pasku bocznym kliknij wiersz zaczynający się od Worksheet2 i naciśnij Return. Otwiera się pole nazwy.</li>
+<li>Naciśnij Command-A, wpisz <code>Budżet</code> i naciśnij Return.</li>
+</ol>
+<p>Pasek boczny pokazuje teraz arkusze Podróż i Budżet.</p>
+<h2 id="trip-budget-rows"><a name="trip-budget-rows"></a>Nazwij wiersze</h2>
+<p>Formuły dopasowują kategorie dwóch arkuszy według nazwy, a ich elementy według pozycji. Dlatego wiersze budżetu mają kategorię o nazwie Wydatek i te same elementy, w tej samej kolejności, co arkusz Podróż.</p>
+<ol>
+<li>Kliknij kafelek Category A, wpisz <code>Wydatek</code> i naciśnij Return.</li>
+<li>Kliknij nazwę wiersza Item A1, wpisz <code>Hotel</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Posiłki</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Transport</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Muzea</code> i naciśnij Return.</li>
+</ol>
+<h2 id="trip-budget-columns"><a name="trip-budget-columns"></a>Nazwij kolumny</h2>
+<ol>
+<li>Kliknij kafelek Category B, wpisz <code>Plan</code> i naciśnij Return.</li>
+<li>Kliknij nazwę kolumny Item B1, wpisz <code>Planowane</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Wydane</code> i naciśnij Return.</li>
+<li>Naciśnij Return, wpisz <code>Pozostało</code> i naciśnij Return.</li>
+</ol>
+<p>Budżet ma cztery wiersze, od Hotel do Muzea, i trzy kolumny: Planowane, Wydane i Pozostało.</p>
+<h2 id="trip-planned"><a name="trip-planned"></a>Wpisz plan</h2>
+<ol>
+<li>Kliknij komórkę na przecięciu Hotel i Planowane.</li>
+<li>Wpisz <code>700</code> i naciśnij Strzałkę w dół. Zaznaczona jest komórka poniżej.</li>
+<li>Wpisz <code>300</code>, naciśnij Strzałkę w dół, wpisz <code>150</code>, naciśnij Strzałkę w dół, wpisz <code>100</code> i naciśnij Return.</li>
+</ol>
+<h2 id="trip-spent"><a name="trip-spent"></a>Użyj drugiego arkusza</h2>
+<p>Żeby użyć komórek innego arkusza, napisz jego nazwę, a po niej dwa dwukropki. Wewnątrz funkcji nazwa arkusza trafia do nawiasów.</p>
+<ol>
+<li>Kliknij nazwę kolumny Wydane.</li>
+<li>Wpisz <code>=</code>. Panel formuł pokazuje <code>Wydane = </code>.</li>
+<li>Wpisz <code>SUM(Podróż::Dzień)</code> i naciśnij Return.</li>
+</ol>
+<p>Dla każdego wydatku formuła sumuje wszystkie dni tego wydatku w arkuszu Podróż: kategoria Wydatek jest w obu arkuszach, więc każdy wiersz bierze wydatek z tego samego miejsca w arkuszu Podróż, a <code>Dzień</code> oznacza wszystkie jego dni. Kolumna Wydane pokazuje 520, 285, 180 i 90.</p>
+<h2 id="trip-left"><a name="trip-left"></a>Oblicz, ile zostało</h2>
+<ol>
+<li>Kliknij nazwę kolumny Pozostało.</li>
+<li>Wpisz <code>=</code>. Panel formuł pokazuje <code>Pozostało = </code>.</li>
+<li>Wpisz <code>Planowane - Wydane</code> i naciśnij Return.</li>
+</ol>
+<p>Kolumna Pozostało pokazuje 180, 15, -30 i 10. Transport kosztował o 30 więcej, niż planowano.</p>
+<p>Panel formuł pokazuje formuły arkusza widocznego w oknie: arkusz Budżet ma własne formuły, a Podróż zachowuje swoje dwie. W następnej lekcji, <a href="28-tutorial-trip-export.html">Eksport i udostępnianie</a>, pracujesz z oboma arkuszami obok siebie i eksportujesz budżet.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="26-tutorial-trip-days.html"><span>Poprzedni</span> Podróż 2: Dodawanie dni</a>
+<a class="next" rel="next" href="28-tutorial-trip-export.html"><span>Następny</span> Podróż 4: Eksport i udostępnianie</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

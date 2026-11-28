@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Funkcje</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="functions"><a name="functions"></a>Funkcje</h1>
+<p>Funkcje obliczają wartości, których nie da się zapisać samymi operatorami, np. sumę, datę albo ratę pożyczki. Ten rozdział wymienia wszystkie funkcje pogrupowane według kategorii, w tej samej kolejności co Help &gt; Functions Reference.</p>
+<h2 id="using-functions"><a name="using-functions"></a>Używanie funkcji</h2>
+<p>Funkcję zapisujesz w formule jej nazwą, a po niej argumentami w nawiasach, oddzielonymi przecinkami albo średnikami, np. <code>Razem = SUM(Styczeń .. Marzec)</code>. Nazwy funkcji można pisać wielkimi albo małymi literami. Nazwa może też zaczynać się od <code>@</code>, np. <code>@SUM(Sprzedaż)</code>.</p>
+<p>Żeby wstawić funkcję podczas pisania formuły, kliknij Functions… na pasku formuły, wybierz funkcję i kliknij Insert. Funkcja trafia do formuły z symbolami zastępczymi argumentów, które musisz podać. Żeby poczytać o funkcjach bez pisania formuły, wybierz Help &gt; Functions Reference.</p>
+<h2 id="reading-a-signature"><a name="reading-a-signature"></a>Jak czytać sygnaturę</h2>
+<p>Opis każdej funkcji niżej zaczyna się od jej sygnatury, np. <code>ROUNDUP(x, n, [type])</code>:</p>
+<ul>
+<li>Słowa w nawiasach to symbole zastępcze argumentów.</li>
+<li>Argument w nawiasach kwadratowych jest opcjonalny. Argumenty opcjonalne można pomijać tylko od końca.</li>
+<li><code>list</code> oznacza jedną lub więcej wartości albo odwołań. Odwołanie na liście oznacza wszystkie komórki, które wskazuje; puste komórki zakresu są pomijane. W <code>CHOOSE</code> lista to wartości do wyboru, po jednej na argument.</li>
+<li><code>range</code>, <code>group</code> oraz argumenty <code>values</code> i <code>search</code> funkcji <code>LOOKUP</code> i funkcji SELECT oznaczają jedno odwołanie do grupy, kategorii albo zakresu elementów, które oznacza wszystkie ich komórki.</li>
+<li>Argument, po którym stoi <code>, …</code>, można powtarzać: podaj tyle, ile potrzebujesz, np. kluczy funkcji SELECT.</li>
+<li>Funkcję bez nawiasów, np. <code>PI</code> albo <code>TODAY</code>, zapisuje się samą nazwą.</li>
+</ul>
+<h2 id="error-and-na"><a name="error-and-na"></a>Error i NA</h2>
+<p>W większości funkcji, gdy argument ma wartość <code>Error</code>, wynikiem jest <code>Error</code>; gdy argument ma wartość <code>NA</code>, wynikiem jest <code>NA</code>; a gdy są obie, wynikiem jest <code>Error</code>. Te funkcje mają własne reguły:</p>
+<ul>
+<li><code>IF</code> i <code>CHOOSE</code> patrzą tylko na warunek albo pozycję i na wartość, którą wybierają.</li>
+<li><code>ISERR</code>, <code>ISNA</code>, <code>ISEMPTY</code>, <code>ISNUMBER</code> i <code>ISSTRING</code> sprawdzają wartości i same nigdy nie dają <code>Error</code> ani <code>NA</code>.</li>
+<li><code>COUNT</code>, <code>PURECOUNT</code>, <code>GROUPCOUNT</code> i <code>SELECTCOUNT</code> liczą komórki zawierające <code>Error</code> albo <code>NA</code>.</li>
+<li><code>LOOKUP</code> i funkcje SELECT patrzą tylko na klucze i na wartości, które wybierają.</li>
+<li><code>N</code> i <code>S</code> patrzą tylko na pierwszą komórkę swojego zakresu.</li>
+</ul>
+<p>Tam, gdzie funkcja oczekuje liczby, tekst liczy się jako 0. Funkcja daje <code>Error</code>, gdy jej wynik nie jest liczbą skończoną.</p>
+<h2 id="calendar-functions"><a name="calendar-functions"></a>Funkcje Calendar</h2>
+<h3 id="fn-d360"><a name="fn-d360"></a>D360</h3>
+<p><code>D360(start, end)</code></p>
+<p>Daje liczbę dni między dwiema datami w roku złożonym z dwunastu miesięcy po 30 dni.</p>
+<h3 id="fn-date"><a name="fn-date"></a>DATE</h3>
+<p><code>DATE(year, month, day)</code></p>
+<p>Daje liczbę daty danego dnia.</p>
+<p>Rok to 1900–2099 albo 0–199 liczone od 1900.</p>
+<h3 id="fn-datedif"><a name="fn-datedif"></a>DATEDIF</h3>
+<p><code>DATEDIF(start, end, format)</code></p>
+<p>Daje czas między dwiema datami.</p>
+<p>Format "y" daje pełne lata, "m" – pełne miesiące, "d" – dni, "md" – dni bez miesięcy i lat, "ym" – miesiące bez lat, "yd" – dni bez lat. Data start nie może być późniejsza niż end.</p>
+<h3 id="fn-dateinfo"><a name="fn-dateinfo"></a>DATEINFO</h3>
+<p><code>DATEINFO(date, attribute)</code></p>
+<p>Daje informację o dacie.</p>
+<p>Przy attribute 1 daje krótką nazwę dnia, 2 – nazwę dnia, 3 – dzień tygodnia (0 = poniedziałek), 4 – tydzień roku, 5 – krótką nazwę miesiąca, 6 – nazwę miesiąca, 7 – liczbę dni w miesiącu, 8 – liczbę dni do końca miesiąca, 9 – liczbę daty ostatniego dnia miesiąca, 10 – kwartał, 11 – czy rok jest przestępny, 12 – dzień roku, 13 – liczbę dni do końca roku.</p>
+<h3 id="fn-datevalue"><a name="fn-datevalue"></a>DATEVALUE</h3>
+<p><code>DATEVALUE(string)</code></p>
+<p>Daje liczbę daty dla daty zapisanej jako tekst, np. "23-May-87".</p>
+<h3 id="fn-day"><a name="fn-day"></a>DAY</h3>
+<p><code>DAY(date)</code></p>
+<p>Daje dzień miesiąca z daty, od 1 do 31.</p>
+<h3 id="fn-hour"><a name="fn-hour"></a>HOUR</h3>
+<p><code>HOUR(time)</code></p>
+<p>Daje godzinę z czasu, od 0 do 23.</p>
+<h3 id="fn-minute"><a name="fn-minute"></a>MINUTE</h3>
+<p><code>MINUTE(time)</code></p>
+<p>Daje minutę z czasu, od 0 do 59.</p>
+<h3 id="fn-month"><a name="fn-month"></a>MONTH</h3>
+<p><code>MONTH(date)</code></p>
+<p>Daje miesiąc z daty, od 1 do 12.</p>
+<h3 id="fn-now"><a name="fn-now"></a>NOW</h3>
+<p><code>NOW</code></p>
+<p>Daje bieżącą datę i godzinę jako liczbę daty, w której czas jest częścią ułamkową.</p>
+<h3 id="fn-second"><a name="fn-second"></a>SECOND</h3>
+<p><code>SECOND(time)</code></p>
+<p>Daje sekundę z czasu, od 0 do 59.</p>
+<h3 id="fn-time"><a name="fn-time"></a>TIME</h3>
+<p><code>TIME(hour, minute, second)</code></p>
+<p>Daje liczbę czasu dla godziny, minuty i sekundy: ułamek doby.</p>
+<h3 id="fn-timevalue"><a name="fn-timevalue"></a>TIMEVALUE</h3>
+<p><code>TIMEVALUE(string)</code></p>
+<p>Daje liczbę czasu dla czasu zapisanego jako tekst, np. "08:19:27 AM".</p>
+<h3 id="fn-today"><a name="fn-today"></a>TODAY</h3>
+<p><code>TODAY</code></p>
+<p>Daje liczbę daty dzisiejszego dnia.</p>
+<h3 id="fn-weekday"><a name="fn-weekday"></a>WEEKDAY</h3>
+<p><code>WEEKDAY(date)</code></p>
+<p>Daje dzień tygodnia z daty: od 0 dla poniedziałku do 6 dla niedzieli.</p>
+<h3 id="fn-workday"><a name="fn-workday"></a>WORKDAY</h3>
+<p><code>WORKDAY(start, days, [holidays], [weekends])</code></p>
+<p>Daje datę przypadającą podaną liczbę dni roboczych po start albo przed nią, gdy days jest ujemne.</p>
+<p>Argument holidays to daty do pominięcia; weekends to tekst z dniami wolnymi, od 0 dla poniedziałku do 6 dla niedzieli – "56", gdy argument jest pominięty, i "7", gdy dni wolnych nie ma.</p>
+<h3 id="fn-year"><a name="fn-year"></a>YEAR</h3>
+<p><code>YEAR(date)</code></p>
+<p>Daje rok z daty liczony od 1900: od 0 do 199.</p>
+<h2 id="financial-functions"><a name="financial-functions"></a>Funkcje Financial</h2>
+<h3 id="fn-accrued"><a name="fn-accrued"></a>ACCRUED</h3>
+<p><code>ACCRUED(settlement, maturity, coupon, [par], [frequency], [basis])</code></p>
+<p>Daje odsetki naliczone od obligacji od jej ostatniego kuponu.</p>
+<p>Pominięty par wynosi 100; frequency to liczba kuponów w roku (1, 2, 4 albo 12, zwykle 2); basis to sposób liczenia dni: 0 = 30/360 (zwykły), 1 = rzeczywista/rzeczywista, 2 = rzeczywista/360, 3 = rzeczywista/365.</p>
+<h3 id="fn-cterm"><a name="fn-cterm"></a>CTERM</h3>
+<p><code>CTERM(int, fv, pv)</code></p>
+<p>Daje liczbę okresów, w których inwestycja pv rośnie do fv przy stopie procentowej int.</p>
+<h3 id="fn-db"><a name="fn-db"></a>DB</h3>
+<p><code>DB(cost, salvage, life, period)</code></p>
+<p>Daje amortyzację środka trwałego w jednym okresie metodą degresywną.</p>
+<h3 id="fn-ddb"><a name="fn-ddb"></a>DDB</h3>
+<p><code>DDB(cost, salvage, life, period)</code></p>
+<p>Daje amortyzację środka trwałego w jednym okresie metodą podwójnie degresywną, nigdy poniżej jego wartości końcowej.</p>
+<h3 id="fn-fv"><a name="fn-fv"></a>FV</h3>
+<p><code>FV(pmt, int, n)</code></p>
+<p>Daje wartość przyszłą równych płatności dokonywanych na końcu każdego z n okresów przy stopie procentowej int.</p>
+<h3 id="fn-fval"><a name="fn-fval"></a>FVAL</h3>
+<p><code>FVAL(pmt, int, n, [type], [pv])</code></p>
+<p>Daje wartość przyszłą równych płatności i bieżącej kwoty pv.</p>
+<p>Przy type 0 (zwykłym) płatność przypada na koniec każdego okresu, przy type 1 – na początek.</p>
+<h3 id="fn-ipaymt"><a name="fn-ipaymt"></a>IPAYMT</h3>
+<p><code>IPAYMT(prin, int, n, start, [end], [type], [fv])</code></p>
+<p>Daje część odsetkową rat pożyczki w okresach od start do end.</p>
+<p>Raty są takie, jakie daje PAYMT z tymi samymi type i fv. Gdy end jest pominięty, liczy się tylko okres start.</p>
+<h3 id="fn-irate"><a name="fn-irate"></a>IRATE</h3>
+<p><code>IRATE(n, pmt, pv, [type], [fv], [guess])</code></p>
+<p>Daje stopę procentową na okres, przy której n płatności spłaca pv.</p>
+<p>Argument guess to punkt, od którego zaczyna się szukanie; pominięty wynosi 0,1.</p>
+<h3 id="fn-irr"><a name="fn-irr"></a>IRR</h3>
+<p><code>IRR(guess, range)</code></p>
+<p>Daje wewnętrzną stopę zwrotu przepływów pieniężnych z zakresu; pierwszy z nich przypada teraz.</p>
+<p>Argument guess to punkt, od którego zaczyna się szukanie.</p>
+<h3 id="fn-mirr"><a name="fn-mirr"></a>MIRR</h3>
+<p><code>MIRR(range, finance, reinvest)</code></p>
+<p>Daje zmodyfikowaną wewnętrzną stopę zwrotu przepływów pieniężnych z zakresu.</p>
+<p>Przepływy ujemne są dyskontowane stopą finance, dodatnie rosną według stopy reinvest.</p>
+<h3 id="fn-nper"><a name="fn-nper"></a>NPER</h3>
+<p><code>NPER(pmt, int, fv, [type], [pv])</code></p>
+<p>Daje liczbę okresów, w których płatności osiągają wartość przyszłą fv, zaczynając od pv.</p>
+<p>Przy type 0 (zwykłym) płatność przypada na koniec każdego okresu, przy type 1 – na początek.</p>
+<h3 id="fn-npv"><a name="fn-npv"></a>NPV</h3>
+<p><code>NPV(int, range)</code></p>
+<p>Daje wartość bieżącą przepływów pieniężnych z zakresu przy stopie procentowej int; pierwszy z nich przypada na koniec pierwszego okresu.</p>
+<h3 id="fn-paymt"><a name="fn-paymt"></a>PAYMT</h3>
+<p><code>PAYMT(prin, int, n, [type], [fv])</code></p>
+<p>Daje ratę na okres pożyczki prin spłacanej przez n okresów.</p>
+<p>Przy type 0 (zwykłym) płatność przypada na koniec każdego okresu, przy type 1 – na początek; fv to kwota pozostała na końcu.</p>
+<h3 id="fn-pmt"><a name="fn-pmt"></a>PMT</h3>
+<p><code>PMT(prin, int, n)</code></p>
+<p>Daje ratę na okres pożyczki prin spłacanej przez n okresów przy stopie procentowej int.</p>
+<h3 id="fn-ppaymt"><a name="fn-ppaymt"></a>PPAYMT</h3>
+<p><code>PPAYMT(prin, int, n, start, [end], [type], [fv])</code></p>
+<p>Daje część kapitałową rat pożyczki w okresach od start do end.</p>
+<p>Raty są takie, jakie daje PAYMT z tymi samymi type i fv. Gdy end jest pominięty, liczy się tylko okres start.</p>
+<h3 id="fn-price"><a name="fn-price"></a>PRICE</h3>
+<p><code>PRICE(settlement, maturity, coupon, yield, [redemption], [frequency], [basis])</code></p>
+<p>Daje cenę obligacji na 100 jej wartości nominalnej przy danej rentowności.</p>
+<p>Pominięty redemption wynosi 100; frequency i basis – jak w ACCRUED.</p>
+<h3 id="fn-pv"><a name="fn-pv"></a>PV</h3>
+<p><code>PV(pmt, int, n)</code></p>
+<p>Daje wartość bieżącą równych płatności dokonywanych na końcu każdego z n okresów przy stopie procentowej int.</p>
+<h3 id="fn-pval"><a name="fn-pval"></a>PVAL</h3>
+<p><code>PVAL(pmt, int, n, [type], [fv])</code></p>
+<p>Daje wartość bieżącą równych płatności i przyszłej kwoty fv.</p>
+<p>Przy type 0 (zwykłym) płatność przypada na koniec każdego okresu, przy type 1 – na początek.</p>
+<h3 id="fn-rate"><a name="fn-rate"></a>RATE</h3>
+<p><code>RATE(fv, pv, n)</code></p>
+<p>Daje stopę procentową na okres, przy której pv rośnie do fv w n okresach.</p>
+<h3 id="fn-sln"><a name="fn-sln"></a>SLN</h3>
+<p><code>SLN(cost, salvage, life)</code></p>
+<p>Daje amortyzację środka trwałego na okres metodą liniową.</p>
+<h3 id="fn-syd"><a name="fn-syd"></a>SYD</h3>
+<p><code>SYD(cost, salvage, life, period)</code></p>
+<p>Daje amortyzację środka trwałego w jednym okresie metodą sumy cyfr lat.</p>
+<h3 id="fn-term"><a name="fn-term"></a>TERM</h3>
+<p><code>TERM(pmt, int, fv)</code></p>
+<p>Daje liczbę równych płatności dokonywanych na końcu każdego okresu, które osiągają wartość przyszłą fv.</p>
+<h3 id="fn-vdb"><a name="fn-vdb"></a>VDB</h3>
+<p><code>VDB(cost, salvage, life, start, end, [factor], [switch])</code></p>
+<p>Daje amortyzację degresywną środka trwałego od okresu start do end.</p>
+<p>Pominięty factor wynosi 2 (200%); przy switch 0 (zwykłym) funkcja przechodzi na amortyzację liniową, gdy ta daje więcej, przy 1 – nigdy.</p>
+<h3 id="fn-yield"><a name="fn-yield"></a>YIELD</h3>
+<p><code>YIELD(settlement, maturity, coupon, price, [redemption], [frequency], [basis])</code></p>
+<p>Daje rentowność obligacji kupionej po danej cenie na 100 jej wartości nominalnej.</p>
+<p>Pominięty redemption wynosi 100; frequency i basis – jak w ACCRUED.</p>
+<h2 id="group-functions"><a name="group-functions"></a>Funkcje Group</h2>
+<h3 id="fn-groupavg"><a name="fn-groupavg"></a>GROUPAVG</h3>
+<p><code>GROUPAVG(group)</code></p>
+<p>Daje średnią komórek grupy albo zakresu, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupcount"><a name="fn-groupcount"></a>GROUPCOUNT</h3>
+<p><code>GROUPCOUNT(group)</code></p>
+<p>Daje liczbę niepustych komórek grupy albo zakresu, pomijając podsumowania grup, które obejmuje.</p>
+<h3 id="fn-groupmax"><a name="fn-groupmax"></a>GROUPMAX</h3>
+<p><code>GROUPMAX(group)</code></p>
+<p>Daje największą wartość grupy albo zakresu, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupmin"><a name="fn-groupmin"></a>GROUPMIN</h3>
+<p><code>GROUPMIN(group)</code></p>
+<p>Daje najmniejszą wartość grupy albo zakresu, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupstd"><a name="fn-groupstd"></a>GROUPSTD</h3>
+<p><code>GROUPSTD(group)</code></p>
+<p>Daje odchylenie standardowe populacji w grupie albo zakresie, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupstds"><a name="fn-groupstds"></a>GROUPSTDS</h3>
+<p><code>GROUPSTDS(group)</code></p>
+<p>Daje odchylenie standardowe próby w grupie albo zakresie, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupsum"><a name="fn-groupsum"></a>GROUPSUM</h3>
+<p><code>GROUPSUM(group)</code></p>
+<p>Sumuje komórki grupy albo zakresu, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupvar"><a name="fn-groupvar"></a>GROUPVAR</h3>
+<p><code>GROUPVAR(group)</code></p>
+<p>Daje wariancję populacji w grupie albo zakresie, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-groupvars"><a name="fn-groupvars"></a>GROUPVARS</h3>
+<p><code>GROUPVARS(group)</code></p>
+<p>Daje wariancję próby w grupie albo zakresie, pomijając podsumowania grup, które obejmuje.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h2 id="logical-functions"><a name="logical-functions"></a>Funkcje Logical</h2>
+<h3 id="fn-false"><a name="fn-false"></a>FALSE</h3>
+<p><code>FALSE</code></p>
+<p>Daje 0, wartość logiczną fałsz.</p>
+<h3 id="fn-if"><a name="fn-if"></a>IF</h3>
+<p><code>IF(condition, x, y)</code></p>
+<p>Daje x, gdy warunek jest prawdziwy, i y, gdy jest fałszywy.</p>
+<p>Obliczana jest tylko zwracana wartość.</p>
+<h3 id="fn-isempty"><a name="fn-isempty"></a>ISEMPTY</h3>
+<p><code>ISEMPTY(cell)</code></p>
+<p>Daje 1, gdy komórka jest pusta, a 0 w przeciwnym razie.</p>
+<p>Komórka ze spacjami albo z pustym tekstem nie jest pusta.</p>
+<h3 id="fn-iserr"><a name="fn-iserr"></a>ISERR</h3>
+<p><code>ISERR(x)</code></p>
+<p>Daje 1, gdy x ma wartość Error, a 0 w przeciwnym razie.</p>
+<h3 id="fn-isna"><a name="fn-isna"></a>ISNA</h3>
+<p><code>ISNA(x)</code></p>
+<p>Daje 1, gdy x ma wartość NA, a 0 w przeciwnym razie.</p>
+<h3 id="fn-isnumber"><a name="fn-isnumber"></a>ISNUMBER</h3>
+<p><code>ISNUMBER(x)</code></p>
+<p>Daje 1, gdy x nie jest tekstem: jest liczbą, NA, Error albo pustą komórką.</p>
+<h3 id="fn-isstring"><a name="fn-isstring"></a>ISSTRING</h3>
+<p><code>ISSTRING(x)</code></p>
+<p>Daje 1, gdy x jest tekstem, a 0 w przeciwnym razie.</p>
+<h3 id="fn-true"><a name="fn-true"></a>TRUE</h3>
+<p><code>TRUE</code></p>
+<p>Daje 1, wartość logiczną prawda.</p>
+<h2 id="mathematical-functions"><a name="mathematical-functions"></a>Funkcje Mathematical</h2>
+<h3 id="fn-abs"><a name="fn-abs"></a>ABS</h3>
+<p><code>ABS(x)</code></p>
+<p>Daje wartość bezwzględną x: liczbę bez znaku.</p>
+<h3 id="fn-acos"><a name="fn-acos"></a>ACOS</h3>
+<p><code>ACOS(x)</code></p>
+<p>Daje kąt w radianach, którego cosinus wynosi x.</p>
+<p>x musi leżeć między −1 a 1; kąt leży między 0 a π.</p>
+<h3 id="fn-acosh"><a name="fn-acosh"></a>ACOSH</h3>
+<p><code>ACOSH(x)</code></p>
+<p>Daje odwrotny cosinus hiperboliczny x, dla x równego co najmniej 1.</p>
+<h3 id="fn-acoth"><a name="fn-acoth"></a>ACOTH</h3>
+<p><code>ACOTH(x)</code></p>
+<p>Daje odwrotny cotangens hiperboliczny x, dla x mniejszego od −1 albo większego od 1.</p>
+<h3 id="fn-acsch"><a name="fn-acsch"></a>ACSCH</h3>
+<p><code>ACSCH(x)</code></p>
+<p>Daje odwrotny cosecans hiperboliczny x, dla x różnego od 0.</p>
+<h3 id="fn-asech"><a name="fn-asech"></a>ASECH</h3>
+<p><code>ASECH(x)</code></p>
+<p>Daje odwrotny secans hiperboliczny x, dla x większego od 0 i nie większego od 1.</p>
+<h3 id="fn-asin"><a name="fn-asin"></a>ASIN</h3>
+<p><code>ASIN(x)</code></p>
+<p>Daje kąt w radianach, którego sinus wynosi x.</p>
+<p>x musi leżeć między −1 a 1; kąt leży między −π/2 a π/2.</p>
+<h3 id="fn-asinh"><a name="fn-asinh"></a>ASINH</h3>
+<p><code>ASINH(x)</code></p>
+<p>Daje odwrotny sinus hiperboliczny x.</p>
+<h3 id="fn-atan"><a name="fn-atan"></a>ATAN</h3>
+<p><code>ATAN(x)</code></p>
+<p>Daje kąt w radianach, którego tangens wynosi x, między −π/2 a π/2.</p>
+<h3 id="fn-atan2"><a name="fn-atan2"></a>ATAN2</h3>
+<p><code>ATAN2(x, y)</code></p>
+<p>Daje kąt w radianach punktu (x, y) mierzony od osi x.</p>
+<p>Kąt leży między −π a π; x i y nie mogą być jednocześnie równe 0.</p>
+<h3 id="fn-atanh"><a name="fn-atanh"></a>ATANH</h3>
+<p><code>ATANH(x)</code></p>
+<p>Daje odwrotny tangens hiperboliczny x, dla x między −1 a 1.</p>
+<h3 id="fn-beta"><a name="fn-beta"></a>BETA</h3>
+<p><code>BETA(z, w)</code></p>
+<p>Daje funkcję beta dla z i w.</p>
+<h3 id="fn-cos"><a name="fn-cos"></a>COS</h3>
+<p><code>COS(x)</code></p>
+<p>Daje cosinus kąta x w radianach.</p>
+<p>x leży między −1,35E10 a 1,35E10.</p>
+<h3 id="fn-cosh"><a name="fn-cosh"></a>COSH</h3>
+<p><code>COSH(x)</code></p>
+<p>Daje cosinus hiperboliczny x.</p>
+<h3 id="fn-coth"><a name="fn-coth"></a>COTH</h3>
+<p><code>COTH(x)</code></p>
+<p>Daje cotangens hiperboliczny x, dla x różnego od 0.</p>
+<h3 id="fn-csch"><a name="fn-csch"></a>CSCH</h3>
+<p><code>CSCH(x)</code></p>
+<p>Daje cosecans hiperboliczny x, dla x różnego od 0.</p>
+<h3 id="fn-decimal"><a name="fn-decimal"></a>DECIMAL</h3>
+<p><code>DECIMAL(hex)</code></p>
+<p>Daje liczbę zapisaną w tekście cyframi szesnastkowymi.</p>
+<p>Najwyżej 8 cyfr; wartości od "80000000" w górę są ujemne.</p>
+<h3 id="fn-erf"><a name="fn-erf"></a>ERF</h3>
+<p><code>ERF(lower, [upper])</code></p>
+<p>Daje funkcję błędu od 0 do lower albo od lower do upper.</p>
+<h3 id="fn-exp"><a name="fn-exp"></a>EXP</h3>
+<p><code>EXP(x)</code></p>
+<p>Daje e do potęgi x.</p>
+<p>x może wynosić najwyżej 709.</p>
+<h3 id="fn-fact"><a name="fn-fact"></a>FACT</h3>
+<p><code>FACT(n)</code></p>
+<p>Daje silnię n: 1 × 2 × … × n.</p>
+<p>n może wynosić najwyżej 170.</p>
+<h3 id="fn-gamma"><a name="fn-gamma"></a>GAMMA</h3>
+<p><code>GAMMA(x)</code></p>
+<p>Daje funkcję gamma dla x.</p>
+<h3 id="fn-hex"><a name="fn-hex"></a>HEX</h3>
+<p><code>HEX(x)</code></p>
+<p>Daje liczbę całkowitą x zapisaną cyframi szesnastkowymi.</p>
+<p>Liczby ujemne dają 8 cyfr. x leży między −2147483648 a 2147483647.</p>
+<h3 id="fn-int"><a name="fn-int"></a>INT</h3>
+<p><code>INT(x)</code></p>
+<p>Daje część całkowitą x, odrzucając część ułamkową.</p>
+<h3 id="fn-ln"><a name="fn-ln"></a>LN</h3>
+<p><code>LN(x)</code></p>
+<p>Daje logarytm naturalny x, dla x większego od 0.</p>
+<h3 id="fn-log"><a name="fn-log"></a>LOG</h3>
+<p><code>LOG(x)</code></p>
+<p>Daje logarytm dziesiętny x, dla x większego od 0.</p>
+<h3 id="fn-mod"><a name="fn-mod"></a>MOD</h3>
+<p><code>MOD(x, y)</code></p>
+<p>Daje resztę z dzielenia x przez y, ze znakiem x.</p>
+<h3 id="fn-pi"><a name="fn-pi"></a>PI</h3>
+<p><code>PI</code></p>
+<p>Daje π, 3,14159…</p>
+<h3 id="fn-rand"><a name="fn-rand"></a>RAND</h3>
+<p><code>RAND</code></p>
+<p>Daje liczbę losową od 0 do 1, nową przy każdym przeliczeniu modelu.</p>
+<h3 id="fn-round"><a name="fn-round"></a>ROUND</h3>
+<p><code>ROUND(x, n)</code></p>
+<p>Zaokrągla x do n cyfr po przecinku albo przed nim, gdy n jest ujemne.</p>
+<p>Połówki są zaokrąglane od zera. n leży między −100 a 100.</p>
+<h3 id="fn-rounddown"><a name="fn-rounddown"></a>ROUNDDOWN</h3>
+<p><code>ROUNDDOWN(x, n, [type])</code></p>
+<p>Zaokrągla x w dół do n cyfr po przecinku albo przed nim, gdy n jest ujemne.</p>
+<p>Liczby ujemne są zaokrąglane od zera, a przy type 1 – do zera. n leży między −100 a 100.</p>
+<h3 id="fn-roundup"><a name="fn-roundup"></a>ROUNDUP</h3>
+<p><code>ROUNDUP(x, n, [type])</code></p>
+<p>Zaokrągla x w górę do n cyfr po przecinku albo przed nim, gdy n jest ujemne.</p>
+<p>Liczby ujemne są zaokrąglane do zera, a przy type 1 – od zera. n leży między −100 a 100.</p>
+<h3 id="fn-sech"><a name="fn-sech"></a>SECH</h3>
+<p><code>SECH(x)</code></p>
+<p>Daje secans hiperboliczny x.</p>
+<h3 id="fn-sin"><a name="fn-sin"></a>SIN</h3>
+<p><code>SIN(x)</code></p>
+<p>Daje sinus kąta x w radianach.</p>
+<p>x leży między −1,35E10 a 1,35E10.</p>
+<h3 id="fn-sinh"><a name="fn-sinh"></a>SINH</h3>
+<p><code>SINH(x)</code></p>
+<p>Daje sinus hiperboliczny x.</p>
+<h3 id="fn-sqrt"><a name="fn-sqrt"></a>SQRT</h3>
+<p><code>SQRT(x)</code></p>
+<p>Daje pierwiastek kwadratowy x, dla x równego co najmniej 0.</p>
+<h3 id="fn-tan"><a name="fn-tan"></a>TAN</h3>
+<p><code>TAN(x)</code></p>
+<p>Daje tangens kąta x w radianach.</p>
+<h3 id="fn-tanh"><a name="fn-tanh"></a>TANH</h3>
+<p><code>TANH(x)</code></p>
+<p>Daje tangens hiperboliczny x.</p>
+<h2 id="select-functions"><a name="select-functions"></a>Funkcje Select</h2>
+<h3 id="fn-select"><a name="fn-select"></a>SELECT</h3>
+<p><code>SELECT(values, search, key, …)</code></p>
+<p>Szuka klucza w zakresie search i daje wartość z tej samej pozycji zakresu values.</p>
+<p>Klucz musi pasować do dokładnie jednej komórki.</p>
+<h3 id="fn-selectavg"><a name="fn-selectavg"></a>SELECTAVG</h3>
+<p><code>SELECTAVG(values, search, key, …)</code></p>
+<p>Daje średnią wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectcount"><a name="fn-selectcount"></a>SELECTCOUNT</h3>
+<p><code>SELECTCOUNT(values, search, key, …)</code></p>
+<p>Daje liczbę niepustych komórek na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<h3 id="fn-selectmax"><a name="fn-selectmax"></a>SELECTMAX</h3>
+<p><code>SELECTMAX(values, search, key, …)</code></p>
+<p>Daje największą z wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectmin"><a name="fn-selectmin"></a>SELECTMIN</h3>
+<p><code>SELECTMIN(values, search, key, …)</code></p>
+<p>Daje najmniejszą z wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectstd"><a name="fn-selectstd"></a>SELECTSTD</h3>
+<p><code>SELECTSTD(values, search, key, …)</code></p>
+<p>Daje odchylenie standardowe populacji wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectstds"><a name="fn-selectstds"></a>SELECTSTDS</h3>
+<p><code>SELECTSTDS(values, search, key, …)</code></p>
+<p>Daje odchylenie standardowe próby wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectsum"><a name="fn-selectsum"></a>SELECTSUM</h3>
+<p><code>SELECTSUM(values, search, key, …)</code></p>
+<p>Sumuje wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectvar"><a name="fn-selectvar"></a>SELECTVAR</h3>
+<p><code>SELECTVAR(values, search, key, …)</code></p>
+<p>Daje wariancję populacji wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h3 id="fn-selectvars"><a name="fn-selectvars"></a>SELECTVARS</h3>
+<p><code>SELECTVARS(values, search, key, …)</code></p>
+<p>Daje wariancję próby wartości na pozycjach, na których zakres search zawiera jeden z kluczy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki są pomijane.</p>
+<h2 id="special-functions"><a name="special-functions"></a>Funkcje Special</h2>
+<h3 id="fn-cellname"><a name="fn-cellname"></a>CELLNAME</h3>
+<p><code>CELLNAME(category, …)</code></p>
+<p>Daje jako tekst nazwy elementów obliczanej komórki w podanych kategoriach, połączone dwukropkami.</p>
+<p>Nazwy kategorii zapisuje się jako tekst, np. "Region".</p>
+<h3 id="fn-choose"><a name="fn-choose"></a>CHOOSE</h3>
+<p><code>CHOOSE(x, list)</code></p>
+<p>Daje wartość na pozycji x listy, licząc od 0: x = 0 daje pierwszą wartość listy.</p>
+<h3 id="fn-err"><a name="fn-err"></a>ERR</h3>
+<p><code>ERR</code></p>
+<p>Daje wartość Error.</p>
+<h3 id="fn-getcell"><a name="fn-getcell"></a>GETCELL</h3>
+<p><code>GETCELL(worksheet, cellname)</code></p>
+<p>Daje zawartość komórki, której nazwa jest w tekście, np. "Sprzedaż:Czerwiec".</p>
+<p>Pusta nazwa arkusza ("") oznacza bieżący arkusz.</p>
+<h3 id="fn-info"><a name="fn-info"></a>INFO</h3>
+<p><code>INFO(attribute)</code></p>
+<p>Daje informację o programie.</p>
+<p>"release" daje jego wersję, "osversion" – wersję macOS, "recalc" – Automatic albo Manual, "numfile" – liczbę arkuszy modelu, "directory" – folder dokumentu.</p>
+<h3 id="fn-itemcount"><a name="fn-itemcount"></a>ITEMCOUNT</h3>
+<p><code>ITEMCOUNT(name)</code></p>
+<p>Daje liczbę składników kategorii albo grupy, której nazwa jest w tekście.</p>
+<p>Liczy się tylko najwyższy poziom; element liczy się jako 1.</p>
+<h3 id="fn-itemname"><a name="fn-itemname"></a>ITEMNAME</h3>
+<p><code>ITEMNAME(name, position)</code></p>
+<p>Daje nazwę składnika na danej pozycji, licząc od 1, w kategorii albo grupie, której nazwa jest w tekście.</p>
+<h3 id="fn-lookup"><a name="fn-lookup"></a>LOOKUP</h3>
+<p><code>LOOKUP(key, search, values)</code></p>
+<p>Szuka klucza w zakresie posortowanym rosnąco i daje wartość z tej samej pozycji innego zakresu.</p>
+<p>Używana jest ostatnia pozycja nie większa od klucza.</p>
+<h3 id="fn-na"><a name="fn-na"></a>NA</h3>
+<p><code>NA</code></p>
+<p>Daje wartość NA, oznaczającą wartość niedostępną.</p>
+<h2 id="statistical-functions"><a name="statistical-functions"></a>Funkcje Statistical</h2>
+<h3 id="fn-avg"><a name="fn-avg"></a>AVG</h3>
+<p><code>AVG(list)</code></p>
+<p>Daje średnią wartości z listy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-binomial"><a name="fn-binomial"></a>BINOMIAL</h3>
+<p><code>BINOMIAL(trials, successes, p, [type])</code></p>
+<p>Daje prawdopodobieństwo określonej liczby sukcesów w określonej liczbie prób, z których każda kończy się sukcesem z prawdopodobieństwem p.</p>
+<p>Przy type 0 (zwykłym) daje prawdopodobieństwo dokładnie tylu sukcesów, przy 1 – najwyżej tylu, przy 2 – co najmniej tylu.</p>
+<h3 id="fn-chidist"><a name="fn-chidist"></a>CHIDIST</h3>
+<p><code>CHIDIST(x, df, [type])</code></p>
+<p>Daje rozkład chi-kwadrat o df stopniach swobody.</p>
+<p>Przy type 0 (zwykłym) daje prawdopodobieństwo wartości większej od x; przy type 1 traktuje x jako prawdopodobieństwo i daje wartość.</p>
+<h3 id="fn-combin"><a name="fn-combin"></a>COMBIN</h3>
+<p><code>COMBIN(n, r)</code></p>
+<p>Daje liczbę sposobów wybrania r rzeczy z n, bez względu na kolejność.</p>
+<h3 id="fn-count"><a name="fn-count"></a>COUNT</h3>
+<p><code>COUNT(list)</code></p>
+<p>Daje liczbę niepustych komórek na liście.</p>
+<h3 id="fn-fdist"><a name="fn-fdist"></a>FDIST</h3>
+<p><code>FDIST(x, df1, df2, [type])</code></p>
+<p>Daje rozkład F o df1 i df2 stopniach swobody.</p>
+<p>Przy type 0 (zwykłym) daje prawdopodobieństwo wartości większej od x; przy type 1 traktuje x jako prawdopodobieństwo i daje wartość.</p>
+<h3 id="fn-max"><a name="fn-max"></a>MAX</h3>
+<p><code>MAX(list)</code></p>
+<p>Daje największą wartość z listy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-median"><a name="fn-median"></a>MEDIAN</h3>
+<p><code>MEDIAN(list)</code></p>
+<p>Daje środkową wartość listy; przy parzystej liczbie wartości – średnią dwóch środkowych.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-min"><a name="fn-min"></a>MIN</h3>
+<p><code>MIN(list)</code></p>
+<p>Daje najmniejszą wartość z listy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-normal"><a name="fn-normal"></a>NORMAL</h3>
+<p><code>NORMAL(x, [mean], [std], [type])</code></p>
+<p>Daje rozkład normalny o podanej średniej i odchyleniu standardowym (0 i 1, gdy są pominięte).</p>
+<p>Przy type 0 (zwykłym) daje prawdopodobieństwo wartości nie większej od x; przy type 1 traktuje x jako prawdopodobieństwo i daje wartość.</p>
+<h3 id="fn-permut"><a name="fn-permut"></a>PERMUT</h3>
+<p><code>PERMUT(n, r)</code></p>
+<p>Daje liczbę sposobów ułożenia r rzeczy z n, z uwzględnieniem kolejności.</p>
+<h3 id="fn-pureavg"><a name="fn-pureavg"></a>PUREAVG</h3>
+<p><code>PUREAVG(list)</code></p>
+<p>Daje średnią wartości z listy, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-purecount"><a name="fn-purecount"></a>PURECOUNT</h3>
+<p><code>PURECOUNT(list)</code></p>
+<p>Daje liczbę komórek na liście zawierających liczbę, Error albo NA.</p>
+<h3 id="fn-puremax"><a name="fn-puremax"></a>PUREMAX</h3>
+<p><code>PUREMAX(list)</code></p>
+<p>Daje największą wartość z listy, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-puremin"><a name="fn-puremin"></a>PUREMIN</h3>
+<p><code>PUREMIN(list)</code></p>
+<p>Daje najmniejszą wartość z listy, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-purestd"><a name="fn-purestd"></a>PURESTD</h3>
+<p><code>PURESTD(list)</code></p>
+<p>Daje odchylenie standardowe populacji na liście, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-purestds"><a name="fn-purestds"></a>PURESTDS</h3>
+<p><code>PURESTDS(list)</code></p>
+<p>Daje odchylenie standardowe próby na liście, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-purevar"><a name="fn-purevar"></a>PUREVAR</h3>
+<p><code>PUREVAR(list)</code></p>
+<p>Daje wariancję populacji na liście, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-purevars"><a name="fn-purevars"></a>PUREVARS</h3>
+<p><code>PUREVARS(list)</code></p>
+<p>Daje wariancję próby na liście, pomijając komórki z tekstem i puste komórki.</p>
+<h3 id="fn-rank"><a name="fn-rank"></a>RANK</h3>
+<p><code>RANK(x, range, [order])</code></p>
+<p>Daje pozycję x wśród wartości zakresu.</p>
+<p>Przy order 0 (zwykłym) liczy od największej, przy 1 – od najmniejszej; równe wartości dzielą jedną pozycję. x musi być jedną z wartości, a każda komórka zakresu musi zawierać liczbę.</p>
+<h3 id="fn-skewness"><a name="fn-skewness"></a>SKEWNESS</h3>
+<p><code>SKEWNESS(range, [type])</code></p>
+<p>Daje miarę asymetrii wartości zakresu względem ich średniej.</p>
+<p>Przy type 0 (zwykłym) dla populacji, przy type 1 – dla próby; mniej niż trzy wartości dają NA.</p>
+<h3 id="fn-std"><a name="fn-std"></a>STD</h3>
+<p><code>STD(list)</code></p>
+<p>Daje odchylenie standardowe populacji na liście.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-stds"><a name="fn-stds"></a>STDS</h3>
+<p><code>STDS(list)</code></p>
+<p>Daje odchylenie standardowe próby na liście.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-sum"><a name="fn-sum"></a>SUM</h3>
+<p><code>SUM(list)</code></p>
+<p>Sumuje wartości z listy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-sumproduct"><a name="fn-sumproduct"></a>SUMPRODUCT</h3>
+<p><code>SUMPRODUCT(list)</code></p>
+<p>Mnoży komórki zakresów o tym samym kształcie pozycja po pozycji i sumuje iloczyny.</p>
+<p>Komórki z tekstem i puste komórki liczą się jako 0.</p>
+<h3 id="fn-sumsq"><a name="fn-sumsq"></a>SUMSQ</h3>
+<p><code>SUMSQ(list)</code></p>
+<p>Sumuje kwadraty wartości z listy.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-tdist"><a name="fn-tdist"></a>TDIST</h3>
+<p><code>TDIST(x, df, [type], [tails])</code></p>
+<p>Daje rozkład t Studenta o df stopniach swobody.</p>
+<p>Przy type 0 (zwykłym) daje prawdopodobieństwo wartości leżącej dalej niż x; przy type 1 traktuje x jako prawdopodobieństwo i daje wartość. Argument tails wynosi 1 albo 2 (zwykle).</p>
+<h3 id="fn-var"><a name="fn-var"></a>VAR</h3>
+<p><code>VAR(list)</code></p>
+<p>Daje wariancję populacji na liście.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h3 id="fn-vars"><a name="fn-vars"></a>VARS</h3>
+<p><code>VARS(list)</code></p>
+<p>Daje wariancję próby na liście.</p>
+<p>Komórki z tekstem liczą się jako 0; puste komórki zakresu są pomijane.</p>
+<h2 id="string-functions"><a name="string-functions"></a>Funkcje String</h2>
+<h3 id="fn-char"><a name="fn-char"></a>CHAR</h3>
+<p><code>CHAR(x)</code></p>
+<p>Daje znak o kodzie x.</p>
+<h3 id="fn-code"><a name="fn-code"></a>CODE</h3>
+<p><code>CODE(string)</code></p>
+<p>Daje kod pierwszego znaku tekstu.</p>
+<h3 id="fn-exact"><a name="fn-exact"></a>EXACT</h3>
+<p><code>EXACT(string1, string2)</code></p>
+<p>Daje 1, gdy dwa teksty są dokładnie takie same, łącznie z wielkością liter, znakami diakrytycznymi i spacjami, a 0 w przeciwnym razie.</p>
+<h3 id="fn-find"><a name="fn-find"></a>FIND</h3>
+<p><code>FIND(search, lookup, start)</code></p>
+<p>Daje pozycję pierwszego wystąpienia tekstu search w tekście lookup, szukając od pozycji start.</p>
+<p>Pozycje liczy się od 0; wielkość liter ma znaczenie.</p>
+<h3 id="fn-left"><a name="fn-left"></a>LEFT</h3>
+<p><code>LEFT(string, n)</code></p>
+<p>Daje pierwsze n znaków tekstu.</p>
+<h3 id="fn-length"><a name="fn-length"></a>LENGTH</h3>
+<p><code>LENGTH(string)</code></p>
+<p>Daje liczbę znaków tekstu.</p>
+<h3 id="fn-lower"><a name="fn-lower"></a>LOWER</h3>
+<p><code>LOWER(string)</code></p>
+<p>Daje tekst zapisany małymi literami.</p>
+<h3 id="fn-mid"><a name="fn-mid"></a>MID</h3>
+<p><code>MID(string, start, n)</code></p>
+<p>Daje n znaków tekstu od pozycji start, licząc od 0.</p>
+<h3 id="fn-n"><a name="fn-n"></a>N</h3>
+<p><code>N(range)</code></p>
+<p>Daje liczbę z pierwszej komórki zakresu albo 0, gdy komórka zawiera tekst lub jest pusta.</p>
+<h3 id="fn-proper"><a name="fn-proper"></a>PROPER</h3>
+<p><code>PROPER(string)</code></p>
+<p>Daje tekst, w którym każde słowo zaczyna się wielką literą, a pozostałe litery są małe.</p>
+<h3 id="fn-repeat"><a name="fn-repeat"></a>REPEAT</h3>
+<p><code>REPEAT(string, n)</code></p>
+<p>Daje tekst powtórzony n razy.</p>
+<h3 id="fn-replace"><a name="fn-replace"></a>REPLACE</h3>
+<p><code>REPLACE(original, start, n, new)</code></p>
+<p>Zastępuje n znaków tekstu original od pozycji start, licząc od 0, tekstem new.</p>
+<h3 id="fn-right"><a name="fn-right"></a>RIGHT</h3>
+<p><code>RIGHT(string, n)</code></p>
+<p>Daje ostatnie n znaków tekstu.</p>
+<h3 id="fn-s"><a name="fn-s"></a>S</h3>
+<p><code>S(range)</code></p>
+<p>Daje tekst z pierwszej komórki zakresu albo pusty tekst, gdy komórka zawiera liczbę lub jest pusta.</p>
+<h3 id="fn-string"><a name="fn-string"></a>STRING</h3>
+<p><code>STRING(x, n)</code></p>
+<p>Daje liczbę x jako tekst z n cyframi po przecinku (od 0 do 15).</p>
+<h3 id="fn-trim"><a name="fn-trim"></a>TRIM</h3>
+<p><code>TRIM(string)</code></p>
+<p>Daje tekst bez spacji na początku i na końcu, z pojedynczymi spacjami między słowami.</p>
+<h3 id="fn-upper"><a name="fn-upper"></a>UPPER</h3>
+<p><code>UPPER(string)</code></p>
+<p>Daje tekst zapisany wielkimi literami.</p>
+<h3 id="fn-value"><a name="fn-value"></a>VALUE</h3>
+<p><code>VALUE(string)</code></p>
+<p>Daje liczbę zapisaną w tekście, np. "$32.85", "85%" albo "45 7/8".</p>
+<p>Pusty tekst daje 0.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="04-formulas.html"><span>Poprzedni</span> Formuły</a>
+<a class="next" rel="next" href="06-views.html"><span>Następny</span> Widoki</a>
+</nav>
+</main>
+</body>
+</html>

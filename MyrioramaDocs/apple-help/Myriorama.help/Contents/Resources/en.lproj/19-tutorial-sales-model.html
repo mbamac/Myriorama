@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sales 1: Building the sales model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-model"><a name="tutorial-sales-model"></a>Sales 1: Building the sales model</h1>
+<p>In this tutorial you build a sales report for a small shop that sells coffee, tea, and cocoa. You record how many units of each product it sold in each quarter and at what price, let a formula calculate the revenue, and present the results in a chart. This lesson builds the empty model with three categories: Product, Quarter, and Measure.</p>
+<h2 id="sales-create-model"><a name="sales-create-model"></a>Create the model</h2>
+<p>Start with a new, empty model.</p>
+<ol>
+<li>Choose File &gt; New.</li>
+</ol>
+<p>A new document opens with one row, Item A1, in the category Category A, and one column, Item B1, in the category Category B.</p>
+<h2 id="sales-products"><a name="sales-products"></a>Name the products</h2>
+<p>The first category holds the products the shop sells.</p>
+<ol>
+<li>Click the tile Category A, type <code>Product</code>, and press Return.</li>
+<li>Click the row name Item A1, type <code>Coffee</code>, and press Return.</li>
+<li>Press Return. A new row appears below Coffee, with its name selected.</li>
+<li>Type <code>Tea</code> and press Return.</li>
+<li>Press Return, type <code>Cocoa</code>, and press Return.</li>
+</ol>
+<p>The rows now read Coffee, Tea, and Cocoa.</p>
+<h2 id="sales-quarters"><a name="sales-quarters"></a>Name the quarters</h2>
+<p>The second category holds the four quarters of the year.</p>
+<ol>
+<li>Click the tile Category B, type <code>Quarter</code>, and press Return.</li>
+<li>Click the column name Item B1, type <code>Q1</code>, and press Return.</li>
+<li>Choose Create &gt; Items…, replace the number in Number of items to create with <code>3</code>, and click Create.</li>
+</ol>
+<p>The columns now read Q1, Q2, Q3, and Q4: new items continue the series of the selected name.</p>
+<h2 id="sales-measures"><a name="sales-measures"></a>Add the measures</h2>
+<p>A third category, Measure, holds what you record about each product: units sold, price, and revenue.</p>
+<ol>
+<li>Click any cell of the table, so that no category tile is selected.</li>
+<li>Choose Create &gt; Category. A new category appears at the end of the rows, with its name selected.</li>
+<li>Type <code>Measure</code> and press Return.</li>
+<li>Click any row name Item C1, type <code>Units</code>, and press Return.</li>
+<li>Press Return, type <code>Price</code>, and press Return.</li>
+<li>Press Return, type <code>Revenue</code>, and press Return.</li>
+</ol>
+<p>Each product now has three rows: Units, Price, and Revenue. The table has nine rows and four columns, 36 cells in all.</p>
+<h2 id="sales-worksheet-name"><a name="sales-worksheet-name"></a>Name the worksheet</h2>
+<p>The sidebar lists the worksheets and views of the model. A worksheet with one view takes one line, which shows both names.</p>
+<ol>
+<li>In the sidebar, select the line Worksheet1 · View1.</li>
+<li>Press Return. A field for the name opens.</li>
+<li>Press Command-A, type <code>Sales</code>, and press Return.</li>
+</ol>
+<p>The line now reads Sales · View1.</p>
+<h2 id="sales-save"><a name="sales-save"></a>Save the model</h2>
+<p>Save the model under a name of your own.</p>
+<ol>
+<li>Choose File &gt; Save.</li>
+<li>Enter <code>Sales</code> in the Save As field, choose a folder, and click Save.</li>
+</ol>
+<p>The window title now reads Sales. The empty model is ready. In the next lesson, <a href="20-tutorial-sales-formulas.html">Formulas on items</a>, you enter the sales and let a formula calculate the revenue.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="18-tutorial-budget-third-category.html"><span>Previous</span> Budget 3: Adding a dimension</a>
+<a class="next" rel="next" href="20-tutorial-sales-formulas.html"><span>Next</span> Sales 2: Formulas on items</a>
+</nav>
+</main>
+</body>
+</html>

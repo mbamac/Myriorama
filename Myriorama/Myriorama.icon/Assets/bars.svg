@@ -1,0 +1,9 @@
+<!-- Myriorama · Copyright © 2026 Maciej Bartosiak · SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+	<!-- Layer: grey bars (2 left, 1 middle). Opacity is set in icon.json. -->
+	<g fill="#372C6E">
+		<rect x="244" y="360" width="116" height="18" rx="9"/>
+		<rect x="244" y="414" width="92" height="18" rx="9"/>
+		<rect x="454" y="304" width="116" height="18" rx="9"/>
+	</g>
+</svg>

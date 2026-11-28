@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales 4: Views and pivoting – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/22-tutorial-sales-views.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li class="current"><a href="22-tutorial-sales-views.html" aria-current="page">Sales 4: Views and pivoting</a>
+<ol class="onpage">
+<li><a href="#sales-second-view">Make a second view</a></li>
+<li><a href="#sales-measure-pages">Show one measure at a time</a></li>
+<li><a href="#sales-hide-item">Hide a product</a></li>
+<li><a href="#sales-sort">Sort the products</a></li>
+<li><a href="#sales-note">Write a note</a></li>
+<li><a href="#sales-switch-views">Switch between views</a></li>
+</ol>
+</li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-views"><a name="tutorial-sales-views"></a>Sales 4: Views and pivoting</h1>
+<p>A view is one arrangement of the data of a worksheet. In this lesson you keep the full table in one view and make a second view that shows only the revenue. Start with the model Sales from <a href="21-tutorial-sales-groups.html">Groups and summaries</a>.</p>
+<h2 id="sales-second-view"><a name="sales-second-view"></a>Make a second view</h2>
+<p>A new view starts as a copy of the view shown.</p>
+<ol>
+<li>Choose Create &gt; View. A copy of the view, View2, appears in the window. In the sidebar, the line of Sales now has the views View1 and View2 below it.</li>
+<li>In the sidebar, select View1 and press Return. A field for the name opens.</li>
+<li>Press Command-A, type <code>By product</code>, and press Return.</li>
+<li>Select View2 and press Return.</li>
+<li>Press Command-A, type <code>Revenue</code>, and press Return.</li>
+</ol>
+<p>The sidebar now lists the views By product and Revenue under Sales, and the window shows Revenue.</p>
+<h2 id="sales-measure-pages"><a name="sales-measure-pages"></a>Show one measure at a time</h2>
+<ol>
+<li>Control-click the tile Measure and choose Move to Pages. The table now has one row for each product, and the pop-up menu next to the tile Measure reads Units.</li>
+<li>Choose Revenue from the pop-up menu next to the tile Measure.</li>
+</ol>
+<p>The table shows the revenue of each product in each quarter and the yearly total.</p>
+<h2 id="sales-hide-item"><a name="sales-hide-item"></a>Hide a product</h2>
+<p>Hiding removes items from a view, not from the model.</p>
+<ol>
+<li>Click the row name Cocoa.</li>
+<li>Choose Worksheet &gt; Hide Items. The Cocoa row disappears from this view, and a marker shows where it was. Formulas still calculate it, and the view By product still shows it.</li>
+<li>Choose Worksheet &gt; Show All.</li>
+</ol>
+<p>The Cocoa row comes back.</p>
+<h2 id="sales-sort"><a name="sales-sort"></a>Sort the products</h2>
+<p>Sorting changes the order of items in all views.</p>
+<ol>
+<li>Click the row name Coffee, then Shift-click the row name Cocoa. The three products are selected.</li>
+<li>Choose Worksheet &gt; Sort Items….</li>
+<li>In Sort by, select Item names. Order is already Ascending.</li>
+<li>Click Sort.</li>
+</ol>
+<p>The rows now read Cocoa, Coffee, and Tea.</p>
+<h2 id="sales-note"><a name="sales-note"></a>Write a note</h2>
+<p>Each view has a note for your comments.</p>
+<ol>
+<li>Choose View &gt; Show Inspector.</li>
+<li>Click Notes at the top of the inspector.</li>
+<li>Click the note field and type <code>Revenue by product, before tax.</code></li>
+<li>Click a cell of the table.</li>
+</ol>
+<p>The note is kept with the view Revenue.</p>
+<h2 id="sales-switch-views"><a name="sales-switch-views"></a>Switch between views</h2>
+<ol>
+<li>In the sidebar, click By product. The window shows the full table again, with all three measures in the rows. The products are in the new order, Cocoa, Coffee, and Tea, because sorting changes every view. The note of the view Revenue isn’t shown here; each view has its own.</li>
+<li>Click Revenue in the sidebar.</li>
+</ol>
+<p>The window shows the revenue view again.</p>
+<p>The model now has two views of the same data. In the next lesson, <a href="23-tutorial-sales-presentation.html">A presentation with a chart</a>, you put the revenue on a page.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="21-tutorial-sales-groups.html"><span>Previous</span> Sales 3: Groups and summaries</a>
+<a class="next" rel="next" href="23-tutorial-sales-presentation.html"><span>Next</span> Sales 5: A presentation with a chart</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

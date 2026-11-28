@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sprzedaż 5: Prezentacja z wykresem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-presentation"><a name="tutorial-sales-presentation"></a>Sprzedaż 5: Prezentacja z wykresem</h1>
+<p>Prezentacja układa na stronach do wydrukowania aktualizowane na bieżąco wykresy, tabele i tekst. W tej lekcji tworzysz jednostronicowy raport z wykresem przychodu, tabelą i tytułem. Zacznij od modelu Sprzedaż z lekcji <a href="22-tutorial-sales-views.html">Widoki i przestawianie</a>, z pokazanym widokiem Przychód.</p>
+<h2 id="sales-create-chart"><a name="sales-create-chart"></a>Utwórz wykres</h2>
+<p>Wykres rysuje zaznaczone komórki widoku: każdy wiersz staje się serią.</p>
+<ol>
+<li>Sprawdź, czy menu podręczne obok kafelka Miara pokazuje Przychód.</li>
+<li>Kliknij komórkę na przecięciu Herbata i K1, a potem kliknij z klawiszem Shift komórkę na przecięciu Kawa i K4. Zaznaczonych jest 12 komórek: trzy produkty na cztery kwartały.</li>
+<li>Wybierz polecenie Create &gt; Chart.</li>
+</ol>
+<p>Model nie miał jeszcze prezentacji, więc Myriorama tworzy prezentację Presentation1 i pokazuje ją w oknie. Wykres jest wykresem słupkowym z tytułem Przychód, od nazwy jego widoku, z jedną serią dla każdego produktu i kwartałami wzdłuż dolnej krawędzi. Jest zaznaczony, w lewym górnym rogu strony, a sekcja Presentations paska bocznego wymienia Presentation1.</p>
+<h2 id="sales-move-chart"><a name="sales-move-chart"></a>Zrób miejsce u góry</h2>
+<p>Przesuń wykres w dół, żeby zostawić nad nim miejsce na tytuł.</p>
+<ol>
+<li>Przy zaznaczonym wykresie naciśnij sześć razy Shift-Strzałka w dół. Każde naciśnięcie przesuwa wykres o 10 punktów w dół.</li>
+</ol>
+<h2 id="sales-name-presentation"><a name="sales-name-presentation"></a>Nazwij prezentację</h2>
+<ol>
+<li>Na pasku bocznym zaznacz Presentation1 i naciśnij Return. Otwiera się pole nazwy.</li>
+<li>Naciśnij Command-A, wpisz <code>Raport</code> i naciśnij Return.</li>
+</ol>
+<p>Sekcja Presentations paska bocznego wymienia teraz Raport.</p>
+<h2 id="sales-chart-title"><a name="sales-chart-title"></a>Zmień tytuł wykresu</h2>
+<ol>
+<li>Kliknij wykres, żeby go zaznaczyć, a potem naciśnij Return. Na wykresie otwiera się pole z tytułem Przychód.</li>
+<li>Naciśnij Command-A, wpisz <code>Przychód według kwartałów</code> i naciśnij Return.</li>
+</ol>
+<p>Wykres pokazuje teraz tytuł Przychód według kwartałów.</p>
+<h2 id="sales-chart-type"><a name="sales-chart-type"></a>Zmień typ wykresu</h2>
+<ol>
+<li>Przy zaznaczonym wykresie wybierz polecenie View &gt; Show Inspector, jeśli inspektor nie jest pokazany.</li>
+<li>Kliknij Chart u góry inspektora.</li>
+<li>W polu Type kliknij Line. Wykres rysuje teraz jedną linię dla każdego produktu.</li>
+<li>W polu Type kliknij Bar.</li>
+</ol>
+<p>Wykres znowu pokazuje słupki.</p>
+<h2 id="sales-hotview"><a name="sales-hotview"></a>Dodaj tabelę</h2>
+<p>Hotview pokazuje widok albo jego część w prezentacji i zmienia się, gdy zmieniają się dane.</p>
+<ol>
+<li>Na pasku bocznym kliknij Przychód pod arkuszem Sprzedaż.</li>
+<li>Kliknij puste pole w lewym górnym rogu tabeli. Zaznaczone są wszystkie komórki.</li>
+<li>Wybierz polecenie Create &gt; Hotview.</li>
+<li>W oknie dialogowym Add Hotview wybierz Raport w polu Add to i kliknij Add. Okno znowu pokazuje prezentację Raport, a hotview jest zaznaczony w lewym górnym rogu strony, na wierzchu wykresu.</li>
+<li>Przeciągnij hotview na pustą część strony, pod wykres.</li>
+</ol>
+<p>Strona ma teraz wykres, a pod nim tabelę przychodu.</p>
+<h2 id="sales-text-block"><a name="sales-text-block"></a>Dodaj blok tekstu z tytułem</h2>
+<ol>
+<li>Kliknij Text Block na pasku narzędzi.</li>
+<li>Przeciągnij przez puste miejsce nad wykresem, żeby narysować szeroki blok.</li>
+<li>Wpisz <code>Raport sprzedaży</code> i kliknij pustą część strony.</li>
+</ol>
+<p>Strona pokazuje tekst Raport sprzedaży nad wykresem.</p>
+<h2 id="sales-live"><a name="sales-live"></a>Zobacz, jak prezentacja nadąża za danymi</h2>
+<p>Wykresy i hotviewy pokazują bieżące dane swojego widoku.</p>
+<ol>
+<li>Na pasku bocznym kliknij Według produktu pod arkuszem Sprzedaż.</li>
+<li>Kliknij komórkę na przecięciu Kawa, Sztuki i K1, wpisz <code>1300</code> i naciśnij Return. Przychód dla Kawy w K1 zmienia się na 5850.</li>
+<li>Na pasku bocznym kliknij Raport.</li>
+</ol>
+<p>W serii Kawa na wykresie słupek K1 jest teraz wyższy, a hotview pokazuje 5850.</p>
+<p>Raport jest gotowy. W następnej lekcji, <a href="24-tutorial-sales-printing.html">Drukowanie raportu</a>, drukujesz widok i prezentację.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="22-tutorial-sales-views.html"><span>Poprzedni</span> Sprzedaż 4: Widoki i przestawianie</a>
+<a class="next" rel="next" href="24-tutorial-sales-printing.html"><span>Następny</span> Sprzedaż 6: Drukowanie raportu</a>
+</nav>
+</main>
+</body>
+</html>

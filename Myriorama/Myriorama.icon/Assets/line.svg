@@ -1,0 +1,9 @@
+<!-- Myriorama · Copyright © 2026 Maciej Bartosiak · SPDX-License-Identifier: GPL-3.0-or-later -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+	<!-- Layer: amber data line; strokes converted to fills (24 px band). -->
+	<g fill="#F0A433">
+		<path d="M 212 572 C 272 572 332 528 392 524 L 392 548 C 332 552 272 596 212 596 Z"/>
+		<path d="M 422 468 C 482 460 542 456 602 464 L 602 488 C 542 480 482 484 422 492 Z"/>
+		<path d="M 632 520 C 692 528 752 560 812 564 L 812 588 C 752 584 692 552 632 544 Z"/>
+	</g>
+</svg>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sales 2: Formulas on items</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-formulas"><a name="tutorial-sales-formulas"></a>Sales 2: Formulas on items</h1>
+<p>In this lesson you enter the units sold and the prices, then write one formula that calculates the revenue of every product in every quarter. Start with the model Sales from <a href="19-tutorial-sales-model.html">Building the sales model</a>.</p>
+<h2 id="sales-units"><a name="sales-units"></a>Enter the units sold</h2>
+<p>Type the units sold, one product at a time.</p>
+<ol>
+<li>Click the cell where Coffee, Units, and Q1 meet.</li>
+<li>Type <code>1200</code> and press Tab. The cell for Q2 is selected.</li>
+<li>Type <code>1350</code>, press Tab, type <code>1100</code>, press Tab, type <code>1500</code>, and press Return.</li>
+<li>Click the cell where Tea, Units, and Q1 meet, and enter <code>800</code>, <code>760</code>, <code>900</code>, and <code>950</code> in the same way, pressing Tab between them and Return after the last.</li>
+<li>Click the cell where Cocoa, Units, and Q1 meet, and enter <code>400</code>, <code>380</code>, <code>520</code>, and <code>610</code> the same way.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th style="text-align:right">Q1</th>
+<th style="text-align:right">Q2</th>
+<th style="text-align:right">Q3</th>
+<th style="text-align:right">Q4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffee</td>
+<td style="text-align:right">1200</td>
+<td style="text-align:right">1350</td>
+<td style="text-align:right">1100</td>
+<td style="text-align:right">1500</td>
+</tr>
+<tr>
+<td>Tea</td>
+<td style="text-align:right">800</td>
+<td style="text-align:right">760</td>
+<td style="text-align:right">900</td>
+<td style="text-align:right">950</td>
+</tr>
+<tr>
+<td>Cocoa</td>
+<td style="text-align:right">400</td>
+<td style="text-align:right">380</td>
+<td style="text-align:right">520</td>
+<td style="text-align:right">610</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sales-prices"><a name="sales-prices"></a>Enter the prices</h2>
+<p>Each product keeps its price all year.</p>
+<ol>
+<li>Click the cell where Coffee, Price, and Q1 meet, then Shift-click the cell where Coffee, Price, and Q4 meet.</li>
+<li>Choose Worksheet &gt; Data Fill…, enter <code>4.5</code> in Start and <code>0</code> in Step, and click the Fill button.</li>
+<li>In the same way, fill the Price cells of Tea with <code>3.2</code> and those of Cocoa with <code>3.8</code>.</li>
+</ol>
+<p><strong>Note:</strong> Enter numbers as your region writes them. In a region that uses a decimal comma, enter <code>4,5</code> instead of <code>4.5</code>.</p>
+<p>The Revenue rows are still empty.</p>
+<h2 id="sales-revenue-formula"><a name="sales-revenue-formula"></a>Write the formula</h2>
+<p>In Myriorama, a formula uses the names of items, not cell addresses. One formula calculates all Revenue cells.</p>
+<ol>
+<li>Click any row name Revenue.</li>
+<li>Type <code>=</code>. A new line opens in the formula pane below the table and reads <code>Revenue = </code>.</li>
+<li>Type <code>Units * Price</code> and press Return.</li>
+</ol>
+<p>The Revenue rows now show the revenue of each product in each quarter, such as 5400 for Coffee in Q1. The formula line shows a checkmark in a circle: the formula is Checked. Change a number of units, and the revenue follows at once.</p>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th style="text-align:right">Q1</th>
+<th style="text-align:right">Q2</th>
+<th style="text-align:right">Q3</th>
+<th style="text-align:right">Q4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coffee</td>
+<td style="text-align:right">5400</td>
+<td style="text-align:right">6075</td>
+<td style="text-align:right">4950</td>
+<td style="text-align:right">6750</td>
+</tr>
+<tr>
+<td>Tea</td>
+<td style="text-align:right">2560</td>
+<td style="text-align:right">2432</td>
+<td style="text-align:right">2880</td>
+<td style="text-align:right">3040</td>
+</tr>
+<tr>
+<td>Cocoa</td>
+<td style="text-align:right">1520</td>
+<td style="text-align:right">1444</td>
+<td style="text-align:right">1976</td>
+<td style="text-align:right">2318</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tip:</strong> Instead of typing names, you can point at them. While a formula line is open, click a row name, such as Units, to insert it at the insertion point.</p>
+<h2 id="sales-mark-cells"><a name="sales-mark-cells"></a>See which cells a formula calculates</h2>
+<p>Marking shows the cells a formula calculates.</p>
+<ol>
+<li>Look at the table. The formula line is still selected, so the Revenue cells are marked in the marking color, green by default. If they aren’t, click the formula line <code>Revenue = Units * Price</code> in the formula pane.</li>
+<li>Click a Units cell.</li>
+</ol>
+<p>The marking disappears, because no formula is selected.</p>
+<h2 id="sales-formula-error"><a name="sales-formula-error"></a>Make a mistake</h2>
+<p>Myriorama checks each formula and says what’s wrong with it.</p>
+<ol>
+<li>Double-click the formula line. The insertion point goes to the end of the formula.</li>
+<li>Press Delete five times to remove <code>Price</code>.</li>
+<li>Type <code>Prise</code> and press Return.</li>
+</ol>
+<p>The line now shows a red error icon, and the message below it reads Nothing in this worksheet is named “Prise”. Did you mean “Price”? The Revenue cells are empty, because a formula with an error doesn’t calculate.</p>
+<h2 id="sales-formula-fix"><a name="sales-formula-fix"></a>Fix the mistake</h2>
+<ol>
+<li>Double-click the formula line.</li>
+<li>Press Delete five times, type <code>Price</code>, and press Return.</li>
+</ol>
+<p>The formula is Checked again, and the revenue comes back.</p>
+<p>The model now calculates its revenue. In the next lesson, <a href="21-tutorial-sales-groups.html">Groups and summaries</a>, you add a yearly total.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="19-tutorial-sales-model.html"><span>Previous</span> Sales 1: Building the sales model</a>
+<a class="next" rel="next" href="21-tutorial-sales-groups.html"><span>Next</span> Sales 3: Groups and summaries</a>
+</nav>
+</main>
+</body>
+</html>

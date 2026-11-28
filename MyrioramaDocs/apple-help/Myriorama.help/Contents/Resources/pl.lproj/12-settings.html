@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Ustawienia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="settings"><a name="settings"></a>Ustawienia</h1>
+<p>Myriorama ma trzy poziomy ustawień: ustawienia programu, które dotyczą każdego modelu; ustawienia modelu, zapisywane z każdym modelem; oraz ustawienia widoku, zapisywane z każdym widokiem.</p>
+<h2 id="app-settings"><a name="app-settings"></a>Ustawienia programu</h2>
+<p>Wybierz polecenie Myriorama &gt; Settings… (Command-Przecinek). Wszystkie ustawienia są w panelu General. Kliknij Restore Defaults, żeby przywrócić wszystkim wartości domyślne.</p>
+<p><img src="images/12-settings.png" alt="Panel General w ustawieniach programu Myriorama"></p>
+<table>
+<thead>
+<tr>
+<th>Ustawienie</th>
+<th>Wartości</th>
+<th>Domyślnie</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Appearance</td>
+<td>System, Light, Dark</td>
+<td>System</td>
+<td>Wygląd okien programu Myriorama</td>
+</tr>
+<tr>
+<td>Show worksheet grid</td>
+<td>Włączone, wyłączone</td>
+<td>Wyłączone</td>
+<td>Pokazuje siatkę poza tabelą w widokach z włączonym ustawieniem Worksheet grid</td>
+</tr>
+<tr>
+<td>Auto-format cells</td>
+<td>Włączone, wyłączone</td>
+<td>Włączone</td>
+<td>Komórka w formacie General przyjmuje format tego, co w niej wpiszesz albo wkleisz</td>
+</tr>
+<tr>
+<td>Replicate styles when adding items</td>
+<td>Włączone, wyłączone</td>
+<td>Włączone</td>
+<td>Nowe elementy przyjmują style i rozmiar elementu, obok którego je dodajesz</td>
+</tr>
+<tr>
+<td>Default font</td>
+<td>System albo rodzina czcionek; rozmiar od 6 do 72</td>
+<td>System, 13</td>
+<td>Czcionka nowych modeli, nowych arkuszy, importowanych arkuszy i nowych obiektów w prezentacjach; istniejące arkusze zachowują swoją czcionkę</td>
+</tr>
+<tr>
+<td>Monospace font</td>
+<td>System Monospaced albo rodzina o stałej szerokości znaków; rozmiar od 6 do 72</td>
+<td>System Monospaced, 13</td>
+<td>Czcionka panelu formuł</td>
+</tr>
+<tr>
+<td>Automatic group summary</td>
+<td>None, Total, Average, Minimum, Maximum, Count, Standard Deviation, Custom</td>
+<td>None</td>
+<td>Podsumowanie, które dostaje każda nowa grupa</td>
+</tr>
+<tr>
+<td>Overlap info for new models</td>
+<td>Off, On, Audit</td>
+<td>On</td>
+<td>Ustawienie Overlap info nowych modeli</td>
+</tr>
+<tr>
+<td>Units</td>
+<td>Inches, Centimeters, Points, Picas</td>
+<td>Centimeters w regionach, które używają systemu metrycznego, Inches w pozostałych</td>
+<td>Jednostki marginesów i rozmiarów pokazywanych w czasie przeciągania</td>
+</tr>
+<tr>
+<td>Sort numbers</td>
+<td>First, Last</td>
+<td>First</td>
+<td>Czy liczby są sortowane przed tekstami, czy po nich w Worksheet &gt; Sort Items…</td>
+</tr>
+<tr>
+<td>Custom colors</td>
+<td>Osiem kolorów</td>
+<td>Biały, jasnoszary, szary, jasnożółty, jasnozielony, jasnoniebieski, jasnoróżowy, jasnopomarańczowy</td>
+<td>Paleta menu kolorów</td>
+</tr>
+<tr>
+<td>Marking color</td>
+<td>Green albo wybrany kolor</td>
+<td>Green</td>
+<td>Kolor oznaczonych komórek i formuł</td>
+</tr>
+</tbody>
+</table>
+<h3 id="auto-format-cells"><a name="auto-format-cells"></a>Auto-format cells</h3>
+<p>Gdy ustawienie Auto-format cells jest włączone, wpisanie <code>$1,200</code> w komórce w formacie General pokazuje wartość jako walutę, a wpisanie <code>25-Sep-93</code> pokazuje ją jako datę w tym formacie. Komórki, które mają już format liczbowy, zachowują go. Tekst wklejony z innego programu jest odczytywany tak samo. Zobacz <a href="03-data.html#entering-data">Wprowadzanie danych</a>.</p>
+<h3 id="custom-colors"><a name="custom-colors"></a>Custom colors</h3>
+<p>Osiem kolorów własnych pojawia się w menu kolorów karty Style (Text color, Fill color i Line color), na kartach Style i Chart prezentacji oraz w Marking color. Kliknij pole koloru w ustawieniach, żeby zmienić jeden z nich.</p>
+<h3 id="marking-color"><a name="marking-color"></a>Marking color</h3>
+<p>Kolor oznaczania pokazuje, które komórki oblicza formuła i które formuły obliczają komórkę. Wybierz jeden z kolorów własnych albo użyj próbnika kolorów; kliknij Green, żeby wrócić do koloru domyślnego. Zobacz <a href="04-formulas.html#marking-cells">Oznaczanie komórek</a>.</p>
+<h2 id="model-settings"><a name="model-settings"></a>Ustawienia modelu</h2>
+<p>Ustawienia modelu są zapisywane z modelem, a ich zmiany można cofnąć.</p>
+<p>Na karcie Recalc inspektora:</p>
+<table>
+<thead>
+<tr>
+<th>Ustawienie</th>
+<th>Wartości</th>
+<th>Domyślnie</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recalculate</td>
+<td>Automatically, Manually</td>
+<td>Automatically</td>
+<td>Czy formuły są przeliczane przy zmianie danych, czy tylko po kliknięciu Calc na pasku stanu albo wybraniu polecenia Worksheet &gt; Recalculate; powrót do Automatically uaktualnia wyniki</td>
+</tr>
+<tr>
+<td>Iterations</td>
+<td>Od 1 do 32 767</td>
+<td>1</td>
+<td>Ile razy są obliczane komórki, które zależą od siebie nawzajem</td>
+</tr>
+</tbody>
+</table>
+<p>Na karcie Formulas inspektora, pokazywanej zamiast Style i View, gdy formuła jest zaznaczona albo wpisywana:</p>
+<table>
+<thead>
+<tr>
+<th>Ustawienie</th>
+<th>Wartości</th>
+<th>Domyślnie</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Auto-check formulas</td>
+<td>Włączone, wyłączone</td>
+<td>Włączone</td>
+<td>Gdy jest wyłączone, wpisana albo wklejona formuła jest przechowywana bez sprawdzenia i nie jest obliczana, dopóki nie wybierzesz polecenia Worksheet &gt; Check Formulas albo nie klikniesz jej ikony stanu</td>
+</tr>
+<tr>
+<td>Inline formula errors</td>
+<td>Włączone, wyłączone</td>
+<td>Włączone</td>
+<td>Czy komunikaty pojawiają się pod liniami formuł</td>
+</tr>
+<tr>
+<td>Overlap info</td>
+<td>Off, On, Audit</td>
+<td>On</td>
+<td>Co linie formuł mówią o nakładających się formułach</td>
+</tr>
+<tr>
+<td>Auto-mark calculated cells</td>
+<td>Włączone, wyłączone</td>
+<td>Włączone</td>
+<td>Czy zaznaczenie formuły oznacza jej komórki</td>
+</tr>
+</tbody>
+</table>
+<p>Zobacz <a href="04-formulas.html">Formuły</a>.</p>
+<h2 id="view-settings-list"><a name="view-settings-list"></a>Ustawienia widoku</h2>
+<p>Ustawienia widoku są na karcie View inspektora i są zapisywane z każdym widokiem. Zobacz <a href="06-views.html#view-settings">Ustawienia widoku</a>.</p>
+<h2 id="presentation-settings"><a name="presentation-settings"></a>Ustawienia prezentacji</h2>
+<p>Ustawienia prezentacji są na karcie Page inspektora i są zapisywane z każdą prezentacją. Zobacz <a href="08-presentations.html#pages">Strony</a>.</p>
+<h2 id="text-input"><a name="text-input"></a>Wprowadzanie tekstu</h2>
+<p>Domyślnie Myriorama wyłącza inteligentne cudzysłowy, inteligentne myślniki, zastępowanie tekstu, automatyczną korektę pisowni, automatyczne wstawianie kropki, automatyczne wielkie litery, uzupełnianie tekstu, wykrywanie łączy i danych, sprawdzanie pisowni oraz sprawdzanie gramatyki, ponieważ zmieniałyby formuły i nazwy.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="11-windows.html"><span>Poprzedni</span> Okna</a>
+<a class="next" rel="next" href="13-files.html"><span>Następny</span> Pliki</a>
+</nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podróż 1: Import pliku CSV – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Język">
+<a href="../en/25-tutorial-trip-import.html" hreflang="en">English</a>
+<span aria-current="true">Polski</span>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Spis treści">
+<h2>Spis treści</h2>
+<ol>
+<li><a href="index.html">Pomoc programu Myriorama</a></li>
+<li><a href="01-introduction.html">Wprowadzenie</a></li>
+<li><a href="02-concepts.html">Pojęcia</a></li>
+<li><a href="03-data.html">Praca z danymi</a></li>
+<li><a href="04-formulas.html">Formuły</a></li>
+<li><a href="05-functions.html">Funkcje</a></li>
+<li><a href="06-views.html">Widoki</a></li>
+<li><a href="07-formats-and-styles.html">Formaty i style</a></li>
+<li><a href="08-presentations.html">Prezentacje</a></li>
+<li><a href="09-printing.html">Drukowanie</a></li>
+<li><a href="10-menus.html">Menu</a></li>
+<li><a href="11-windows.html">Okna</a></li>
+<li><a href="12-settings.html">Ustawienia</a></li>
+<li><a href="13-files.html">Pliki</a></li>
+<li><a href="14-keyboard-shortcuts.html">Skróty klawiszowe</a></li>
+<li><a href="15-troubleshooting.html">Rozwiązywanie problemów</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budżet 1: Twój pierwszy model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budżet 2: Wpisywanie liczb</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budżet 3: Dodawanie wymiaru</a></li>
+<li><a href="19-tutorial-sales-model.html">Sprzedaż 1: Budowa modelu sprzedaży</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sprzedaż 2: Formuły na elementach</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sprzedaż 3: Grupy i podsumowania</a></li>
+<li><a href="22-tutorial-sales-views.html">Sprzedaż 4: Widoki i przestawianie</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sprzedaż 5: Prezentacja z wykresem</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sprzedaż 6: Drukowanie raportu</a></li>
+<li class="current"><a href="25-tutorial-trip-import.html" aria-current="page">Podróż 1: Import pliku CSV</a>
+<ol class="onpage">
+<li><a href="#trip-make-file">Przygotuj plik tekstowy</a></li>
+<li><a href="#trip-import">Zaimportuj plik</a></li>
+<li><a href="#trip-name-categories">Nazwij kategorie</a></li>
+<li><a href="#trip-worksheet-name">Nazwij arkusz</a></li>
+<li><a href="#trip-save">Zapisz model</a></li>
+</ol>
+</li>
+<li><a href="26-tutorial-trip-days.html">Podróż 2: Dodawanie dni</a></li>
+<li><a href="27-tutorial-trip-budget.html">Podróż 3: Budżet w innym arkuszu</a></li>
+<li><a href="28-tutorial-trip-export.html">Podróż 4: Eksport i udostępnianie</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-import"><a name="tutorial-trip-import"></a>Podróż 1: Import pliku CSV</h1>
+<p>W tym samouczku śledzisz koszty wycieczki do miasta. Dane są najpierw w pliku tekstowym, tak jak wtedy, gdy pochodzą z innego programu. Ta lekcja przenosi je do Myriorama; następne lekcje dodają dni, sumy, budżet i eksport.</p>
+<h2 id="trip-make-file"><a name="trip-make-file"></a>Przygotuj plik tekstowy</h2>
+<p>Plik ma jeden wiersz na każdy dzień, a koszty są w nim oddzielone przecinkami.</p>
+<ol>
+<li>
+<p>Otwórz TextEdit i wybierz polecenie Plik &gt; Nowy.</p>
+</li>
+<li>
+<p>Wybierz polecenie Format &gt; Zamień na zwykły tekst.</p>
+</li>
+<li>
+<p>Wpisz te wiersze dokładnie tak, jak poniżej:</p>
+<pre><code>Dzień,Hotel,Posiłki,Transport,Muzea
+4.05.2026,140,45,20,25
+5.05.2026,140,60,15,0
+6.05.2026,120,50,35,30
+7.05.2026,120,40,10,15
+8.05.2026,0,30,60,0
+</code></pre>
+</li>
+<li>
+<p>Wybierz polecenie Plik &gt; Zachowaj, wpisz nazwę <code>podróż</code>, wybierz folder i kliknij Zachowaj. TextEdit zachowuje plik jako <code>podróż.txt</code>.</p>
+</li>
+</ol>
+<h2 id="trip-import"><a name="trip-import"></a>Zaimportuj plik</h2>
+<ol>
+<li>W Myriorama wybierz polecenie File &gt; Import Text…. Jeśli polecenie jest niedostępne, najpierw wybierz File &gt; New; Import Text działa z otwartego okna.</li>
+<li>Zaznacz <code>podróż.txt</code> i kliknij Open. Otwiera się okno dialogowe Import Text z podglądem danych.</li>
+<li>W Import as wybierz New model.</li>
+<li>W Delimiter wybierz Comma. Podgląd pokazuje teraz wartości w osobnych kolumnach.</li>
+<li>Upewnij się, że Use first row for item names jest zaznaczone, a potem zaznacz Use first column for item names.</li>
+<li>Kliknij Import.</li>
+</ol>
+<p>Otwiera się nowy model. Jego wiersze to pięć dni, od 4.05.2026 do 8.05.2026, a kolumny to Hotel, Posiłki, Transport i Muzea. Słowo Dzień z pierwszego wiersza nie jest używane, bo stoi w miejscu, gdzie spotykają się nazwy wierszy i nazwy kolumn.</p>
+<p><strong>Uwaga:</strong> Myriorama zaznacza opcje nazw elementów, gdy plik wygląda tak, jakby miał nazwy. Daty w pierwszej kolumnie wyglądają jak liczby, więc Use first column for item names zaznaczasz sam.</p>
+<h2 id="trip-name-categories"><a name="trip-name-categories"></a>Nazwij kategorie</h2>
+<p>Zaimportowane kategorie mają nazwy domyślne.</p>
+<ol>
+<li>Kliknij kafelek Category A, wpisz <code>Dzień</code> i naciśnij Return.</li>
+<li>Kliknij kafelek Category B, wpisz <code>Wydatek</code> i naciśnij Return.</li>
+</ol>
+<h2 id="trip-worksheet-name"><a name="trip-worksheet-name"></a>Nazwij arkusz</h2>
+<p>Zaimportowany arkusz nazywa się Worksheet1. Jedna z dalszych lekcji odwołuje się do niego po nazwie, więc nadaj mu krótką.</p>
+<ol>
+<li>W pasku bocznym kliknij wiersz Worksheet1 · View1 i naciśnij Return. Otwiera się pole nazwy.</li>
+<li>Naciśnij Command-A, wpisz <code>Podróż</code> i naciśnij Return.</li>
+</ol>
+<p>Wiersz brzmi teraz Podróż · View1.</p>
+<h2 id="trip-save"><a name="trip-save"></a>Zapisz model</h2>
+<ol>
+<li>Wybierz polecenie File &gt; Save.</li>
+<li>Wpisz <code>Podróż</code> w polu Save As, wybierz folder i kliknij Save.</li>
+</ol>
+<p>Model Podróż zawiera koszty pięciu dni w czterech rodzajach wydatków. W następnej lekcji, <a href="26-tutorial-trip-days.html">Dodawanie dni</a>, wydłużasz podróż o dwa dni.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="24-tutorial-sales-printing.html"><span>Poprzedni</span> Sprzedaż 6: Drukowanie raportu</a>
+<a class="next" rel="next" href="26-tutorial-trip-days.html"><span>Następny</span> Podróż 2: Dodawanie dni</a>
+</nav>
+</main>
+</div>
+<footer>Ostatnia zmiana: 2026-11-28</footer>
+</body>
+</html>

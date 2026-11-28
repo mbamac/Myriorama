@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/15-troubleshooting.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li class="current"><a href="15-troubleshooting.html" aria-current="page">Troubleshooting</a>
+<ol class="onpage">
+<li><a href="#name-messages">Names</a></li>
+<li><a href="#item-messages">Items and categories</a></li>
+<li><a href="#group-messages">Groups</a></li>
+<li><a href="#view-messages">Views and worksheets</a></li>
+<li><a href="#data-messages">Data and calculation</a></li>
+<li><a href="#formula-messages">Formula messages</a></li>
+<li><a href="#format-messages">Formats</a></li>
+<li><a href="#file-messages">Files</a></li>
+<li><a href="#chart-messages">Charts</a></li>
+<li><a href="#hints">Other messages and hints</a></li>
+</ol>
+</li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="troubleshooting"><a name="troubleshooting"></a>Troubleshooting</h1>
+<p>Myriorama says why it didn’t do something, or what to look at after a change. Most messages appear in the status bar; while a sheet is open, its messages appear in the sheet. When a change can be undone, an Undo button appears next to the message in the status bar. This chapter lists the messages, what causes them, and what to do. In the messages below, an ellipsis (…), with or without quotation marks, stands for text Myriorama fills in, such as a name, a function, or a list of worksheets.</p>
+<h2 id="name-messages"><a name="name-messages"></a>Names</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The name “…” is already used by another item or category.</td>
+<td>The name is used by a category, or by an item or group elsewhere in the worksheet.</td>
+<td>Choose another name. Items in different groups of the same category can share a name.</td>
+</tr>
+<tr>
+<td>A name can’t be empty.</td>
+<td>You cleared the name.</td>
+<td>Type a name, or press Esc.</td>
+</tr>
+<tr>
+<td>A name can’t contain line breaks.</td>
+<td>The name has a line break.</td>
+<td>Remove the line break.</td>
+</tr>
+<tr>
+<td>The name “…” is already used by another worksheet.</td>
+<td>Worksheet names must be unique.</td>
+<td>Choose another name.</td>
+</tr>
+<tr>
+<td>The name “…” is already used by another view of this worksheet.</td>
+<td>View names must be unique within a worksheet.</td>
+<td>Choose another name.</td>
+</tr>
+<tr>
+<td>Another part of the model is named “…”.</td>
+<td>A presentation, or a worksheet when you rename a presentation, already has the name.</td>
+<td>Choose another name.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="item-messages"><a name="item-messages"></a>Items and categories</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A category must keep at least one item.</td>
+<td>You tried to delete all items of a category.</td>
+<td>Keep one item. To remove the category, delete all items but one, then delete the category.</td>
+</tr>
+<tr>
+<td>Deleted 1 cell with data. / Deleted … cells with data.</td>
+<td>You deleted items or a group whose cells held data.</td>
+<td>Click Undo if you didn’t mean to delete them.</td>
+</tr>
+<tr>
+<td>A worksheet can have at most 12 categories.</td>
+<td>The worksheet has 12 categories.</td>
+<td>Use items of an existing category instead.</td>
+</tr>
+<tr>
+<td>An area can hold at most 4 categories.</td>
+<td>The rows, columns, or pages already hold four categories.</td>
+<td>Move a category to another area first.</td>
+</tr>
+<tr>
+<td>A worksheet must keep at least one category.</td>
+<td>You tried to delete the last category.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Delete all items but one before deleting the category.</td>
+<td>The category has more than one item.</td>
+<td>Delete its items until one is left.</td>
+</tr>
+<tr>
+<td>Rows and columns with data are not removed.</td>
+<td>You dragged back over items with data in the worksheet grid.</td>
+<td>Clear the data first if you want to remove them.</td>
+</tr>
+<tr>
+<td>Drag to add or remove items</td>
+<td>A hint while the pointer is over the worksheet grid.</td>
+<td>See <a href="03-data.html#adding-items">Adding items</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="group-messages"><a name="group-messages"></a>Groups</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only items next to each other in one group can be grouped.</td>
+<td>The selected items aren’t neighbors in one group.</td>
+<td>Select a run of neighboring items, or move them together first.</td>
+</tr>
+<tr>
+<td>Groups can be nested at most 8 levels deep.</td>
+<td>The new group would be the ninth level.</td>
+<td>Group fewer levels.</td>
+</tr>
+<tr>
+<td>A group summary can’t be moved into another group.</td>
+<td>You tried to move a summary.</td>
+<td>Move the other items instead.</td>
+</tr>
+<tr>
+<td>Add a group summary before collapsing the group.</td>
+<td>Only groups with a summary collapse.</td>
+<td>Choose Worksheet &gt; Add Group Summary… first.</td>
+</tr>
+<tr>
+<td>The group already has a summary.</td>
+<td>A group has at most one summary.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Select the name of a group first.</td>
+<td>A group command needs a selected group name.</td>
+<td>Click the group name.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="view-messages"><a name="view-messages"></a>Views and worksheets</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A model must keep at least one worksheet.</td>
+<td>You tried to delete the last worksheet.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A view must show at least one item of each category.</td>
+<td>Hiding would leave a category without items in the view.</td>
+<td>Hide fewer items.</td>
+</tr>
+<tr>
+<td>A worksheet can have at most 16 views.</td>
+<td>The worksheet has 16 views.</td>
+<td>Delete a view you don’t need.</td>
+</tr>
+<tr>
+<td>Hotviews and charts of the deleted view became pictures.</td>
+<td>You deleted a view or worksheet shown in presentations.</td>
+<td>Click Undo to get the view back with its live hotviews and charts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-messages"><a name="data-messages"></a>Data and calculation</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This value overrides a calculated value.</td>
+<td>You entered a value in a cell a formula calculates.</td>
+<td>Click Undo to get the calculated value back.</td>
+</tr>
+<tr>
+<td>Pasted values cover calculated values.</td>
+<td>Pasted cells are calculated by formulas.</td>
+<td>Click Undo if you meant to keep the results.</td>
+</tr>
+<tr>
+<td>Filled values cover calculated values.</td>
+<td>Data Fill filled cells calculated by formulas.</td>
+<td>Click Undo if you meant to keep the results.</td>
+</tr>
+<tr>
+<td>Only the cells that fit in the worksheet were pasted.</td>
+<td>The copied block is larger than the space from the selection.</td>
+<td>Click Undo, add items, and paste again, or paste at another place.</td>
+</tr>
+<tr>
+<td>Some cells were left out: the other categories have different numbers of items.</td>
+<td>You pasted items with their cells, and the other categories of the target have different numbers of items.</td>
+<td>Check the pasted cells, or click Undo.</td>
+</tr>
+<tr>
+<td>Copied cells can’t be pasted as items. Select a cell to paste cells.</td>
+<td>You pasted cells or formulas with item names selected.</td>
+<td>Select a cell and paste again.</td>
+</tr>
+<tr>
+<td>Start must be a number, a date or a time. (also Step, End)</td>
+<td>A Data Fill field can’t be read.</td>
+<td>Correct the field.</td>
+</tr>
+<tr>
+<td>To fill times, enter the step as a time, such as 0:30.</td>
+<td>Start is a time but Step isn’t.</td>
+<td>Enter the step as a time.</td>
+</tr>
+<tr>
+<td>Item names can’t be filled with times.</td>
+<td>You filled item names with times.</td>
+<td>Use numbers or dates.</td>
+</tr>
+<tr>
+<td>A geometric fill needs a start and a step other than 0.</td>
+<td>Start or Step is 0 with Geometric.</td>
+<td>Change Start or Step.</td>
+</tr>
+<tr>
+<td>Cells depend on each other in …</td>
+<td>Formulas form a circle in the listed worksheets. This is the help tag of the circular-arrows button in the status bar.</td>
+<td>Click the button to go to the formula; see <a href="04-formulas.html#circular-references">Circular references</a>.</td>
+</tr>
+<tr>
+<td>Some formulas have errors or warnings</td>
+<td>A formula has the state Error or Mismatch. This is the help tag of the warning triangle in the status bar.</td>
+<td>Click the triangle to go to the first one.</td>
+</tr>
+<tr>
+<td>Results are out of date</td>
+<td>Recalculation is manual and data changed. This is the help tag of the highlighted Calc button.</td>
+<td>Click Calc.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="formula-messages"><a name="formula-messages"></a>Formula messages</h2>
+<p>These messages appear below a formula line when you aren’t editing it. When Inline formula errors is off, click the state icon of the line to see the message in the status bar.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nothing in this worksheet is named “…”. Did you mean “…”?</td>
+<td>Correct the name, or use the suggested one.</td>
+</tr>
+<tr>
+<td>More than one item is named “…”. Write it with its group, like …</td>
+<td>Write the name with its group, such as <code>Europe.Total</code>.</td>
+</tr>
+<tr>
+<td>There is no function named “…”.</td>
+<td>Correct the function name; see <a href="05-functions.html">Functions</a>.</td>
+</tr>
+<tr>
+<td>A closing parenthesis is missing. / There is an extra closing parenthesis.</td>
+<td>Match the parentheses.</td>
+</tr>
+<tr>
+<td>A closing quotation mark is missing. / A closing apostrophe is missing. / A closing bracket is missing.</td>
+<td>Add the closing character.</td>
+</tr>
+<tr>
+<td>Something is missing after “…”.</td>
+<td>Complete the formula after that point.</td>
+</tr>
+<tr>
+<td>This formula needs an equals sign.</td>
+<td>Write the formula as <code>left side = right side</code>.</td>
+</tr>
+<tr>
+<td>The left side of a formula must name items or cells.</td>
+<td>Put names of items, groups, categories, or cells on the left.</td>
+</tr>
+<tr>
+<td>“…” can’t be used here.</td>
+<td>Remove or move what the message names.</td>
+</tr>
+<tr>
+<td>… needs 1 value. / … needs … values. / … needs at least 1 value. / … needs at least … values. / … needs … to … values. / … takes no values.</td>
+<td>Give the function the number of arguments its signature shows.</td>
+</tr>
+<tr>
+<td>… needs a reference to cells as value ….</td>
+<td>Give a name or a range for that argument, not a number.</td>
+</tr>
+<tr>
+<td>“…” and “…” are both in …; a reference can name only one item from each category.</td>
+<td>Join names of different categories only.</td>
+</tr>
+<tr>
+<td>A formula can’t use both PREV and NEXT in the same category.</td>
+<td>Use only one of them.</td>
+</tr>
+<tr>
+<td>PREV, NEXT and THIS can’t be used after In.</td>
+<td>Remove position words from the In clause.</td>
+</tr>
+<tr>
+<td>All position words in a formula must follow the same category.</td>
+<td>Use position words with one category or group.</td>
+</tr>
+<tr>
+<td>Only [THIS] or a position number can be used on the left side.</td>
+<td>Change the left side.</td>
+</tr>
+<tr>
+<td>Position words can’t be used with another worksheet.</td>
+<td>Remove position words from references to other worksheets.</td>
+</tr>
+<tr>
+<td>Put the worksheet name inside the function, like SUM(Retail::B).</td>
+<td>Write <code>SUM(Retail::Sales)</code>, not <code>Retail::SUM(Sales)</code>.</td>
+</tr>
+<tr>
+<td>The two sides of this formula cover a different number of items; some cells may show Error or stay empty.</td>
+<td>Make both sides cover the same items, or accept the Mismatch state.</td>
+</tr>
+<tr>
+<td>These cells depend on each other; results are found by repeating the calculation.</td>
+<td>See <a href="04-formulas.html#circular-references">Circular references</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="format-messages"><a name="format-messages"></a>Formats</h2>
+<p>These messages appear in the Formats sheet. See <a href="07-formats-and-styles.html#format-codes">Format codes</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This format is already in the list.</td>
+<td>Use the format from the list.</td>
+</tr>
+<tr>
+<td>This format can’t be used.</td>
+<td>Correct the code.</td>
+</tr>
+<tr>
+<td>A format can have at most three sections.</td>
+<td>Remove extra semicolons.</td>
+</tr>
+<tr>
+<td>A backslash must be followed by a character.</td>
+<td>Add the character, or remove the backslash.</td>
+</tr>
+<tr>
+<td>The quotation mark isn’t closed.</td>
+<td>Add the closing quotation mark.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="file-messages"><a name="file-messages"></a>Files</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This model was made with a newer version of Myriorama.</td>
+<td>The file comes from a newer version; an alert says so.</td>
+<td>Open it with the newer version.</td>
+</tr>
+<tr>
+<td>This file isn’t a Myriorama model or is damaged.</td>
+<td>The file can’t be read.</td>
+<td>Open a copy saved earlier, if you have one.</td>
+</tr>
+<tr>
+<td>The file can’t be opened.</td>
+<td>Import Text can’t read the file; the status bar says so.</td>
+<td>Check that the file exists and that you can read it.</td>
+</tr>
+<tr>
+<td>The file can’t be read in this encoding.</td>
+<td>The chosen encoding doesn’t fit the file; the Import Text sheet says so under the preview.</td>
+<td>Choose another encoding, or Automatic.</td>
+</tr>
+<tr>
+<td>The file is empty.</td>
+<td>The text file has no data; the Import Text sheet says so.</td>
+<td>Choose another file.</td>
+</tr>
+<tr>
+<td>Some item names were changed to keep them unique.</td>
+<td>Names in the imported file repeat or are empty; the message appears in the window of the new model or worksheet.</td>
+<td>Check the renamed items.</td>
+</tr>
+<tr>
+<td>The text file couldn’t be saved.</td>
+<td>Export Text couldn’t write the file.</td>
+<td>Choose another place or name.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chart-messages"><a name="chart-messages"></a>Charts</h2>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A scatter chart needs two series.</td>
+<td>Appears in the chart. Make a chart of data with two series, or choose another chart type.</td>
+</tr>
+<tr>
+<td>Select one chart to change it.</td>
+<td>Appears in the Chart tab. Select a single chart.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hints"><a name="hints"></a>Other messages and hints</h2>
+<table>
+<thead>
+<tr>
+<th>Text</th>
+<th>Where and when</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overlaps formula … / Overlaps formulas …</td>
+<td>Below a formula line, when Overlap info is On or Audit</td>
+<td>Formulas with the listed numbers calculate some of the same cells with lower priority.</td>
+</tr>
+<tr>
+<td>Overlapped by formula … / Overlapped by formulas …</td>
+<td>Below a formula line, when Overlap info is On or Audit</td>
+<td>Formulas with the listed numbers win in some of this formula’s cells.</td>
+</tr>
+<tr>
+<td>Values entered over results: … (and … more)</td>
+<td>Below a formula line, when Overlap info is Audit</td>
+<td>Cells where entered values cover the formula’s results.</td>
+</tr>
+<tr>
+<td>Click to change formula priority</td>
+<td>Help tag of the Formula Overlap button</td>
+<td>See <a href="04-formulas.html#priority-and-overlap">Priority and overlap</a>.</td>
+</tr>
+<tr>
+<td>Click a cell or a name of another category for the sort key; Esc goes back.</td>
+<td>Status bar, after Choose in Grid in Sort Items</td>
+<td>Click in the table to pick the key.</td>
+</tr>
+<tr>
+<td>Width: …, Height: …, Hide</td>
+<td>Status bar, while you drag the edge of an item name</td>
+<td>The new size; Hide means the item will be hidden.</td>
+</tr>
+<tr>
+<td>Drag to draw a line. (an oval, a rectangle, a text block)</td>
+<td>Presentation, with a drawing tool chosen</td>
+<td>Drag on the page.</td>
+</tr>
+<tr>
+<td>View not found</td>
+<td>In a hotview whose view is missing</td>
+<td>The view of the hotview isn’t there.</td>
+</tr>
+<tr>
+<td>Values calculated by formulas aren’t shown.</td>
+<td>Quick Look preview</td>
+<td>Calculating took more than 2 seconds. Open the model in Myriorama to see the values.</td>
+</tr>
+<tr>
+<td>Only part of this view fits on the page.</td>
+<td>Quick Look preview</td>
+<td>The table is larger than the preview page.</td>
+</tr>
+</tbody>
+</table>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="14-keyboard-shortcuts.html"><span>Previous</span> Keyboard shortcuts</a>
+<a class="next" rel="next" href="16-tutorial-budget-first-model.html"><span>Next</span> Budget 1: Your first model</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

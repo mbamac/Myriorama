@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trip 4: Exporting and sharing – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/28-tutorial-trip-export.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li class="current"><a href="28-tutorial-trip-export.html" aria-current="page">Trip 4: Exporting and sharing</a>
+<ol class="onpage">
+<li><a href="#trip-second-window">Open a worksheet in a second window</a></li>
+<li><a href="#trip-export">Export the budget</a></li>
+<li><a href="#trip-quick-look">Preview the model in the Finder</a></li>
+<li><a href="#trip-whats-next">What’s next</a></li>
+</ol>
+</li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-export"><a name="tutorial-trip-export"></a>Trip 4: Exporting and sharing</h1>
+<p>In this last lesson you look at two worksheets side by side, export the budget as a CSV file that other apps can read, and preview the model in the Finder. Start with the model Trip from <a href="27-tutorial-trip-budget.html">A budget on another worksheet</a>, with the worksheet Budget shown.</p>
+<h2 id="trip-second-window"><a name="trip-second-window"></a>Open a worksheet in a second window</h2>
+<p>A second window shows another part of the same model, so you can watch one worksheet while you change the other.</p>
+<ol>
+<li>In the sidebar, Command-click the line that starts with Trip. The worksheet Trip opens in a window of its own, and in the sidebar of the first window a window icon marks Trip as open in another window. If the new window opens as a tab, choose Window &gt; Move Tab to New Window.</li>
+<li>If the first window now shows Trip too, click the line that starts with Budget in its sidebar.</li>
+<li>In the new window, click the cell where 5/10/2026 and Transport meet, type <code>20</code>, and press Return.</li>
+<li>Look at the first window, which shows Budget. The Spent cell of Transport now shows 160, and its Left cell shows -10.</li>
+<li>Close the second window with File &gt; Close.</li>
+</ol>
+<p>Both windows showed the same model. Edit &gt; Undo in either window undoes changes made in both windows.</p>
+<h2 id="trip-export"><a name="trip-export"></a>Export the budget</h2>
+<p>Export Text writes the view shown in the window to a text file.</p>
+<ol>
+<li>Make sure the window shows the worksheet Budget.</li>
+<li>Choose File &gt; Export Text….</li>
+<li>Make sure Item names is selected and Formatted values is deselected.</li>
+<li>For Scope, select Current view.</li>
+<li>For Delimiter, choose Comma.</li>
+<li>Click Export. A save panel opens with the name <code>Trip.csv</code>.</li>
+<li>Choose a folder and click Save.</li>
+</ol>
+<p>The file holds one line for each row of the view, with the column names first:</p>
+<pre><code>Expense,Planned,Spent,Left
+Hotel,700,520,180
+Meals,300,285,15
+Transport,150,160,-10
+Museums,100,90,10
+</code></pre>
+<p>Other spreadsheet apps can open it.</p>
+<h2 id="trip-quick-look"><a name="trip-quick-look"></a>Preview the model in the Finder</h2>
+<p>Quick Look shows a model without opening Myriorama.</p>
+<ol>
+<li>In Myriorama, choose File &gt; Save, so that the file holds all your changes.</li>
+<li>In the Finder, select the file <code>Trip.myriorama</code>.</li>
+<li>Press Space bar.</li>
+</ol>
+<p>The preview shows each view of the model as a page, starting with the view last shown in a window. Press Space bar again to close it.</p>
+<h2 id="trip-whats-next"><a name="trip-whats-next"></a>What’s next</h2>
+<p>You have imported data, extended it with dates and formulas, linked two worksheets, and shared the result. To learn more:</p>
+<ul>
+<li><a href="13-files.html">Files</a> — all options of Import Text and Export Text, and Quick Look.</li>
+<li><a href="04-formulas.html#other-worksheets">Formulas</a> — references to other worksheets.</li>
+<li><a href="06-views.html#open-in-new-window">Views</a> — parts of a model in windows of their own.</li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a> — work faster with the keyboard.</li>
+</ul>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="27-tutorial-trip-budget.html"><span>Previous</span> Trip 3: A budget on another worksheet</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concepts – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/02-concepts.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li><a href="01-introduction.html">Introduction</a></li>
+<li class="current"><a href="02-concepts.html" aria-current="page">Concepts</a>
+<ol class="onpage">
+<li><a href="#model">Model</a></li>
+<li><a href="#worksheet">Worksheet</a></li>
+<li><a href="#category">Category</a></li>
+<li><a href="#item">Item</a></li>
+<li><a href="#group">Group</a></li>
+<li><a href="#cell">Cell</a></li>
+<li><a href="#formula">Formula</a></li>
+<li><a href="#view">View</a></li>
+<li><a href="#page">Page</a></li>
+<li><a href="#hidden-items">Hidden items</a></li>
+<li><a href="#style">Style</a></li>
+<li><a href="#number-format">Number format</a></li>
+<li><a href="#presentation">Presentation</a></li>
+<li><a href="#hotview">Hotview</a></li>
+<li><a href="#chart">Chart</a></li>
+</ol>
+</li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="concepts"><a name="concepts"></a>Concepts</h1>
+<p>Myriorama names data by what it means instead of by where it stands. This chapter defines the terms the rest of the help uses.</p>
+<h2 id="model"><a name="model"></a>Model</h2>
+<p>A model is one Myriorama document. It holds worksheets, presentations, the model settings, and the number formats you defined. Each model is saved as one file with the extension <code>.myriorama</code>. See <a href="13-files.html">Files</a>.</p>
+<h2 id="worksheet"><a name="worksheet"></a>Worksheet</h2>
+<p>A worksheet holds one set of data: its categories, items, cells, formulas, and views. A model has at least one worksheet; a new model starts with <code>Worksheet1</code>. To add a worksheet, choose Create &gt; Worksheet. Worksheets are listed in the sidebar. Formulas can use data of another worksheet; see <a href="04-formulas.html#other-worksheets">References to other worksheets</a>.</p>
+<h2 id="category"><a name="category"></a>Category</h2>
+<p>A category is a list of related items, such as months, products, or regions. A worksheet has at least one and at most 12 categories. A category always has at least one item. New categories get default names such as <code>Category A</code> and <code>Category B</code>; the letter stays with the category when you rename it and is used in the default names of its items. To add a category, choose Create &gt; Category. See <a href="03-data.html#adding-categories">Adding categories</a>.</p>
+<h2 id="item"><a name="item"></a>Item</h2>
+<p>An item is one member of a category, such as <code>January</code> in the category <code>Months</code>. Items are the row and column names of the table. Item names:</p>
+<ul>
+<li>Can’t be empty and can’t contain line breaks. Spaces at the start and end are removed.</li>
+<li>Must differ from the names of the categories, from the items and groups of the other categories, and from the other items and groups in the same group. Items in different groups of one category can share a name. Names are compared without regard to case, but letters with accents differ from letters without them.</li>
+</ul>
+<p>Items you add without a name get default names, such as <code>Item A1</code>, <code>Item A2</code>. The number keeps growing when you delete items. See <a href="03-data.html#adding-items">Adding items</a>.</p>
+<h2 id="group"><a name="group"></a>Group</h2>
+<p>A group is a named run of neighboring items of one category, such as <code>Q1</code> for <code>January</code>, <code>February</code>, and <code>March</code>. Groups can contain other groups, up to eight levels deep. A group can have a summary: an item at the end of the group that calculates a total, an average, or another figure from its members. You can collapse a group with a summary to show only its name and the summary. See <a href="03-data.html#groups">Groups</a>.</p>
+<h2 id="cell"><a name="cell"></a>Cell</h2>
+<p>A cell holds one value. There is one cell for every combination of one item from each category of the worksheet. A cell’s name lists its items, separated by colons, starting with the item of the most recently created category, such as <code>Item B1:Item A1</code>. The name doesn’t change when you rearrange the view. The status bar shows the name of the selected cell.</p>
+<p>A cell can hold a number, a text, a date or time, or nothing. Formulas can also put <code>Error</code> (the calculation failed) or <code>NA</code> (a value isn’t available) in a cell. To enter them yourself, type <code>@ERR</code> or <code>@NA</code>.</p>
+<h2 id="formula"><a name="formula"></a>Formula</h2>
+<p>A formula calculates cells from other cells, using item names, such as <code>Profit = Sales - Costs</code>. Formulas belong to the worksheet, not to cells: one formula can fill a whole row, column, or table. The formulas of a worksheet are listed in the formula pane; the number of a formula’s line is its priority, so when two formulas calculate the same cell, the one with the higher number, lower in the list, wins. A value you enter in a cell takes the place of a calculated result. Each formula has a state:</p>
+<ul>
+<li>Checked — the formula is correct and calculates.</li>
+<li>Error — the formula can’t be understood, such as a misspelled name; a message says what’s wrong.</li>
+<li>Mismatch — the two sides of the formula cover different numbers of items.</li>
+<li>Circular — cells calculated by the formula depend on each other.</li>
+<li>Unchecked — the formula was changed while automatic checking is off and isn’t calculated until you check it.</li>
+</ul>
+<p>See <a href="04-formulas.html">Formulas</a>.</p>
+<h2 id="view"><a name="view"></a>View</h2>
+<p>A view is one arrangement of a worksheet’s data. It places each category in one of three areas: rows, columns, or pages. Moving a category tile to another area rearranges the table without changing the data. A worksheet can have up to 16 views; each view keeps its own selection, hidden items, settings, note, and print setup, and can have its own styles. See <a href="06-views.html">Views</a>.</p>
+<h2 id="page"><a name="page"></a>Page</h2>
+<p>A category in the pages area shows one item at a time, like the pages of a book. The table shows the cells of that item; use the arrows next to the category tile to go to the other items. See <a href="06-views.html#pages">Pages</a>.</p>
+<h2 id="hidden-items"><a name="hidden-items"></a>Hidden items</h2>
+<p>A view can hide items without deleting them. When Item markers is on in the view settings, a marker on the edge of the item names shows where items are hidden; double-click it to show them again. You can hide an item everywhere in the view, or only where it occurs together with particular items of another category in the same area. A view always shows at least one item of each category. See <a href="03-data.html#hiding-items">Hiding and showing items</a>.</p>
+<h2 id="style"><a name="style"></a>Style</h2>
+<p>A style is the look of cells, item names, and lines: number format, font, colors, borders, and alignment. Styles normally belong to the worksheet and appear in all of its views. When you turn off Apply styles to all views for a view, the view gets its own copy of the styles. See <a href="07-formats-and-styles.html">Formats and styles</a>.</p>
+<h2 id="number-format"><a name="number-format"></a>Number format</h2>
+<p>A number format sets how a value appears in a cell without changing the value, such as <code>1,234.50</code>, <code>$1,235</code>, or <code>3/14/26</code>. The decimal and thousands separators and the currency symbol follow your region settings. See <a href="07-formats-and-styles.html#number-formats">Number formats</a>.</p>
+<h2 id="presentation"><a name="presentation"></a>Presentation</h2>
+<p>A presentation is a set of pages on which you place lines, ovals, rectangles, text blocks, pictures, hotviews, and charts. Presentations are listed in the sidebar under Presentations. See <a href="08-presentations.html">Presentations</a>.</p>
+<h2 id="hotview"><a name="hotview"></a>Hotview</h2>
+<p>A hotview is a live copy of a view, or of part of it, placed in a presentation. When the data changes, the hotview changes too. If you delete the view or its worksheet, its hotviews and charts become pictures that keep their last look. See <a href="08-presentations.html#hotviews">Hotviews</a>.</p>
+<h2 id="chart"><a name="chart"></a>Chart</h2>
+<p>A chart draws the data of a view, or of part of it, in a presentation. Like a hotview, it follows the data, and it becomes a picture when you delete its view or worksheet. See <a href="08-presentations.html#charts">Charts</a>.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="01-introduction.html"><span>Previous</span> Introduction</a>
+<a class="next" rel="next" href="03-data.html"><span>Next</span> Working with data</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

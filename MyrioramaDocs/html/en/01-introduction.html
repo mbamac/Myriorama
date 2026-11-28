@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction – Myriorama</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="site">
+<header class="top">
+<a class="home" href="index.html">Myriorama</a>
+<nav class="lang" aria-label="Language">
+<span aria-current="true">English</span>
+<a href="../pl/01-introduction.html" hreflang="pl">Polski</a>
+</nav>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="index.html">Myriorama Help</a></li>
+<li class="current"><a href="01-introduction.html" aria-current="page">Introduction</a>
+<ol class="onpage">
+<li><a href="#the-model-window">The model window</a></li>
+<li><a href="#undo">Undo</a></li>
+</ol>
+</li>
+<li><a href="02-concepts.html">Concepts</a></li>
+<li><a href="03-data.html">Working with data</a></li>
+<li><a href="04-formulas.html">Formulas</a></li>
+<li><a href="05-functions.html">Functions</a></li>
+<li><a href="06-views.html">Views</a></li>
+<li><a href="07-formats-and-styles.html">Formats and styles</a></li>
+<li><a href="08-presentations.html">Presentations</a></li>
+<li><a href="09-printing.html">Printing</a></li>
+<li><a href="10-menus.html">Menus</a></li>
+<li><a href="11-windows.html">Windows</a></li>
+<li><a href="12-settings.html">Settings</a></li>
+<li><a href="13-files.html">Files</a></li>
+<li><a href="14-keyboard-shortcuts.html">Keyboard shortcuts</a></li>
+<li><a href="15-troubleshooting.html">Troubleshooting</a></li>
+<li><a href="16-tutorial-budget-first-model.html">Budget 1: Your first model</a></li>
+<li><a href="17-tutorial-budget-data.html">Budget 2: Entering numbers</a></li>
+<li><a href="18-tutorial-budget-third-category.html">Budget 3: Adding a dimension</a></li>
+<li><a href="19-tutorial-sales-model.html">Sales 1: Building the sales model</a></li>
+<li><a href="20-tutorial-sales-formulas.html">Sales 2: Formulas on items</a></li>
+<li><a href="21-tutorial-sales-groups.html">Sales 3: Groups and summaries</a></li>
+<li><a href="22-tutorial-sales-views.html">Sales 4: Views and pivoting</a></li>
+<li><a href="23-tutorial-sales-presentation.html">Sales 5: A presentation with a chart</a></li>
+<li><a href="24-tutorial-sales-printing.html">Sales 6: Printing a report</a></li>
+<li><a href="25-tutorial-trip-import.html">Trip 1: Importing a CSV file</a></li>
+<li><a href="26-tutorial-trip-days.html">Trip 2: Adding days</a></li>
+<li><a href="27-tutorial-trip-budget.html">Trip 3: A budget on another worksheet</a></li>
+<li><a href="28-tutorial-trip-export.html">Trip 4: Exporting and sharing</a></li>
+</ol>
+</nav>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="introduction"><a name="introduction"></a>Introduction</h1>
+<p>Myriorama stores your work in a model: one document with the extension <code>.myriorama</code>. A model holds one or more worksheets with your data and formulas, the views that show each worksheet, and presentations. To start, choose File &gt; New. To explore a finished model, choose Help &gt; Open Sample Model.</p>
+<p>A new model has one worksheet, <code>Worksheet1</code>, with one view, <code>View1</code>, and one empty line in the formula pane. The worksheet has two categories: <code>Category A</code> in the rows, with the item <code>Item A1</code>, and <code>Category B</code> in the columns, with the item <code>Item B1</code>. Rename them and add items to build your table. See <a href="02-concepts.html">Concepts</a> for what these terms mean.</p>
+<p><img src="images/01-model-window.png" alt="A model window with the sidebar on the left, the data pane and the formula pane in the middle, and the inspector on the right"></p>
+<h2 id="the-model-window"><a name="the-model-window"></a>The model window</h2>
+<p>Each open model has its own window; when you open several models, they open as tabs of one window. The title of the window is the name of the file; below it is the part of the model the window shows, such as <code>Worksheet1 · View1</code>, or the name of a presentation.</p>
+<h3 id="sidebar"><a name="sidebar"></a>Sidebar</h3>
+<p>The sidebar on the left lists the parts of the model. Under Worksheets, a worksheet with one view takes one line, such as <code>Worksheet1 · View1</code>; a worksheet with several views has a line you can expand to see the views. Under Presentations are the presentations of the model, when there are any. Click a line to show that view or presentation in the window. To show or hide the sidebar, click the sidebar button at the left of the toolbar. See <a href="11-windows.html#sidebar-list">Sidebar</a> for more.</p>
+<h3 id="data-pane"><a name="data-pane"></a>Data pane</h3>
+<p>The data pane shows the current view as a table. Item names of the row categories run down the left side, item names of the column categories run along the top, and the cells hold the data. Category tiles show which category is in the rows, in the columns, and in the pages. See <a href="03-data.html">Working with data</a> and <a href="06-views.html">Views</a>.</p>
+<h3 id="formula-pane"><a name="formula-pane"></a>Formula pane</h3>
+<p>The formula pane, below the data pane, lists the formulas of the worksheet, one per line. The number of a line is the priority of the formula. To show or hide the pane, choose View &gt; Show Formula Pane or View &gt; Hide Formula Pane. Drag the divider above the pane to change its height; double-click the divider to collapse or restore the pane. See <a href="04-formulas.html">Formulas</a>.</p>
+<h3 id="status-bar"><a name="status-bar"></a>Status bar</h3>
+<p>The status bar at the bottom of the window shows, from left to right:</p>
+<ul>
+<li>The name of the selection.</li>
+<li>When the window shows a view, the font and number format of the selection, as pop-up menus that change them.</li>
+<li>The result of the last action, such as a warning. When the action can be undone, an Undo button appears next to the message.</li>
+<li>A circular-arrows button when cells depend on each other; click it to go to the formula that causes it.</li>
+<li>A warning triangle when some formulas have errors or warnings; click it to go to the first one.</li>
+<li>The Formula Overlap button when the selected formula shares cells with other formulas.</li>
+<li>The Calc button, which recalculates the model. When the model is recalculated manually and the results are out of date, the button is highlighted.</li>
+</ul>
+<h3 id="toolbar"><a name="toolbar"></a>Toolbar</h3>
+<p>The toolbar holds the commands you use most, as icons; hold the pointer over a button to see its name. When the window shows a view, the toolbar has New Formula, Add Item, Add Category, Group, Group Summary, Bold, Italic, Underline, Number Format, Hide Items, Show All, New View, Hotview, and Inspector. When the window shows a presentation, the toolbar has the drawing tools and the commands for objects. See <a href="11-windows.html#toolbar-buttons">Toolbar</a>.</p>
+<h3 id="inspector"><a name="inspector"></a>Inspector</h3>
+<p>The inspector, on the right side of the window, shows the settings of the selection. Click Inspector in the toolbar or choose View &gt; Show Inspector to show it. For a view, the inspector has the Style, View, Recalc, and Notes tabs; when formulas are selected or you are typing a formula, it has the Formulas, Recalc, and Notes tabs instead. For a presentation, it has the Style, Chart, Page, and Notes tabs. See <a href="11-windows.html#inspector-tabs">Inspector</a>.</p>
+<h2 id="undo"><a name="undo"></a>Undo</h2>
+<p>You can undo changes to the contents and settings of a model. Choose Edit &gt; Undo; the menu names the change, such as Undo Add Item. Selecting, going to another page, showing another part of the model, showing or hiding panes, and recalculating aren’t changes you undo.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="index.html"><span>Previous</span> Myriorama Help</a>
+<a class="next" rel="next" href="02-concepts.html"><span>Next</span> Concepts</a>
+</nav>
+</main>
+</div>
+<footer>Last updated: 2026-11-28</footer>
+</body>
+</html>

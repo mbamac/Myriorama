@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Okna</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="windows"><a name="windows"></a>Okna</h1>
+<p>Ten rozdział wymienia części okien programu Myriorama, jego menu podręczne i okna dialogowe otwierane nad oknem modelu.</p>
+<h2 id="model-window"><a name="model-window"></a>Okno modelu</h2>
+<p>Okno modelu ma pasek boczny po lewej, panel danych i panel formuł pośrodku (albo prezentację), pasek stanu u dołu i inspektor po prawej. Nowy lub otwarty model otwiera się jako karta okna modelu na pierwszym planie. Każde okno pamięta wysokość panelu formuł, to, czy panel formuł i inspektor są pokazane, oraz część, którą pokazuje. Jeśli w Ustawieniach systemowych nie włączysz opcji Zamykaj okna przy kończeniu pracy z aplikacją, po ponownym otwarciu programu Myriorama okna wracają w takim stanie, w jakim były przy zakończeniu pracy. Zobacz <a href="01-introduction.html#the-model-window">Wprowadzenie</a>.</p>
+<h3 id="sidebar-list"><a name="sidebar-list"></a>Pasek boczny</h3>
+<p>Pasek boczny wymienia arkusze z ich widokami pod Worksheets, a prezentacje pod Presentations, gdy model je ma. Arkusz z jednym widokiem zajmuje jeden wiersz, np. <code>Worksheet1 · View1</code>; arkusz z kilkoma widokami ma wiersz, który możesz rozwinąć.</p>
+<ul>
+<li>Kliknij wiersz, żeby pokazać tę część w oknie.</li>
+<li>Naciśnij Return albo kliknij wiersz dwukrotnie, żeby zmienić jego nazwę; naciśnij Esc, żeby anulować. W pojedynczym wierszu arkusza z jednym widokiem zmienia to nazwę arkusza; menu podręczne tego wiersza ma Rename Worksheet i Rename View.</li>
+<li>Naciśnij Delete, żeby usunąć zaznaczony widok albo prezentację. Usunięcie jedynego widoku arkusza usuwa arkusz; ostatniego arkusza nie można usunąć. Hotviewy i wykresy, które pokazywały usunięty widok, stają się obrazami. Żeby usunąć arkusz z kilkoma widokami, kliknij jego wiersz z klawiszem Control i wybierz Delete.</li>
+<li>Kliknij wiersz widoku albo prezentacji z klawiszem Command, żeby otworzyć go w osobnym oknie. Ikona okna oznacza części otwarte w innym oknie.</li>
+<li>Gdy pasek boczny ma fokus klawiatury, Edit &gt; Copy kopiuje pokazany widok, a Edit &gt; Paste wkleja skopiowany widok jako nowy arkusz.</li>
+<li>Kliknij + u dołu paska bocznego, żeby dodać arkusz.</li>
+</ul>
+<p>Zobacz <a href="06-views.html#worksheets-and-views">Arkusze i widoki</a>.</p>
+<h3 id="toolbar-buttons"><a name="toolbar-buttons"></a>Przyciski paska narzędzi</h3>
+<p>Pasek narzędzi pokazuje ikony bez podpisów; przytrzymaj wskaźnik nad przyciskiem, żeby zobaczyć jego nazwę. Gdy okno pokazuje widok:</p>
+<table>
+<thead>
+<tr>
+<th>Przycisk</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New Formula</td>
+<td>Otwiera linię formuły dla zaznaczenia, zakończoną <code>=</code></td>
+</tr>
+<tr>
+<td>Add Item</td>
+<td>Dodaje element za zaznaczonym</td>
+</tr>
+<tr>
+<td>Add Category</td>
+<td>Dodaje kategorię</td>
+</tr>
+<tr>
+<td>Group</td>
+<td>Grupuje zaznaczone elementy</td>
+</tr>
+<tr>
+<td>Group Summary</td>
+<td>Otwiera okno dialogowe Add Group Summary dla zaznaczonej grupy</td>
+</tr>
+<tr>
+<td>Bold, Italic, Underline</td>
+<td>Włączają albo wyłączają wyróżnienie zaznaczenia</td>
+</tr>
+<tr>
+<td>Number Format</td>
+<td>Ustawia format liczbowy zaznaczenia</td>
+</tr>
+<tr>
+<td>Hide Items</td>
+<td>Ukrywa zaznaczone elementy</td>
+</tr>
+<tr>
+<td>Show All</td>
+<td>Pokazuje wszystkie ukryte elementy</td>
+</tr>
+<tr>
+<td>New View</td>
+<td>Dodaje kopię bieżącego widoku</td>
+</tr>
+<tr>
+<td>Hotview</td>
+<td>Tworzy hotview z zaznaczenia</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Pokazuje albo ukrywa inspektor; jego podpowiedź brzmi Show Inspector albo Hide Inspector</td>
+</tr>
+</tbody>
+</table>
+<p>Gdy okno pokazuje prezentację:</p>
+<table>
+<thead>
+<tr>
+<th>Przycisk</th>
+<th>Działanie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Select, Line, Oval, Rectangle, Text Block</td>
+<td>Wybierają narzędzie; kliknij z klawiszem Option, żeby narzędzie zostało po narysowaniu</td>
+</tr>
+<tr>
+<td>Bring to Front, Send to Back</td>
+<td>Zmieniają, które obiekty leżą na wierzchu</td>
+</tr>
+<tr>
+<td>Group, Ungroup</td>
+<td>Łączą obiekty w jeden albo rozdzielają grupę</td>
+</tr>
+<tr>
+<td>Bold, Italic, Underline</td>
+<td>Zmieniają zaznaczone bloki tekstu</td>
+</tr>
+<tr>
+<td>Inspector</td>
+<td>Pokazuje albo ukrywa inspektor; jego podpowiedź brzmi Show Inspector albo Hide Inspector</td>
+</tr>
+</tbody>
+</table>
+<p>Paska narzędzi nie można dostosować.</p>
+<h3 id="inspector-tabs"><a name="inspector-tabs"></a>Karty inspektora</h3>
+<p>Inspektor ma stałą szerokość i u góry pokazuje nazwę zaznaczenia albo Formula i jej numer, gdy zaznaczona jest jedna linia formuły.</p>
+<p>Dla widoku:</p>
+<ul>
+<li>Style – format liczbowy, czcionka, kolory, linie i wyrównanie zaznaczenia. Zobacz <a href="07-formats-and-styles.html">Formaty i style</a>.</li>
+<li>View – co pokazuje widok. Zobacz <a href="06-views.html#view-settings">Ustawienia widoku</a>.</li>
+<li>Formulas – pojawia się zamiast Style i View, gdy formuła jest zaznaczona albo wpisywana. Zobacz <a href="12-settings.html#model-settings">Ustawienia modelu</a>.</li>
+<li>Recalc – przeliczanie i iteracje. Zobacz <a href="04-formulas.html#recalculation">Przeliczanie</a>.</li>
+<li>Notes – notatka widoku.</li>
+</ul>
+<p>Dla prezentacji:</p>
+<ul>
+<li>Style – położenie, rozmiar, linie, kolory, cień i tekst zaznaczonych obiektów. Zobacz <a href="08-presentations.html#object-style">Styl obiektu</a>.</li>
+<li>Chart – ustawienia zaznaczonego wykresu. Zobacz <a href="08-presentations.html#chart-settings">Ustawienia wykresu</a>.</li>
+<li>Page – siatka i strony. Zobacz <a href="08-presentations.html#pages">Strony</a>.</li>
+<li>Notes – notatka prezentacji.</li>
+</ul>
+<h2 id="shortcut-menus"><a name="shortcut-menus"></a>Menu podręczne</h2>
+<p>Kliknij element z klawiszem Control, żeby zobaczyć jego menu podręczne. Jeśli element należy do zaznaczenia, polecenie działa na całe zaznaczenie; w przeciwnym razie działa na element, który kliknięto z klawiszem Control. Rename, polecenia kafelków kategorii i polecenia paska bocznego zawsze działają na ten element.</p>
+<table>
+<thead>
+<tr>
+<th>Miejsce</th>
+<th>Polecenia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Komórki</td>
+<td>Cut, Copy, Paste, Paste Special…, Clear…, New Formula, Mark Formulas, Hide Items, Chart (niedostępne, gdy zaznaczenie nie daje żadnej serii albo daje ich więcej niż 23), Number Format</td>
+</tr>
+<tr>
+<td>Nazwy elementów</td>
+<td>Add Item, Add Item Before, Delete Item (Delete Items, Delete Group), Rename, Create Item Group, Ungroup Items, Add Group Summary…, Collapse Group, Expand Group, Hide Items, Show Items, Sort Items…, New Formula</td>
+</tr>
+<tr>
+<td>Kafelki kategorii</td>
+<td>Add Category, Rename, Delete Category, Move to Rows, Move to Columns, Move to Pages, Move Earlier, Move Later</td>
+</tr>
+<tr>
+<td>Linie formuł</td>
+<td>Check, Mark Cells, Formula Overlap…, Cut, Copy, Paste, Delete</td>
+</tr>
+<tr>
+<td>Pasek boczny, pusta część</td>
+<td>New Worksheet, New Presentation, Paste</td>
+</tr>
+<tr>
+<td>Pasek boczny, widok</td>
+<td>Open in New Window, New View, Duplicate Worksheet, Rename (Rename Worksheet i Rename View w pojedynczym wierszu arkusza z jednym widokiem), Copy, Paste, Delete</td>
+</tr>
+<tr>
+<td>Pasek boczny, arkusz</td>
+<td>New View, Duplicate Worksheet, Rename, Paste, Delete</td>
+</tr>
+<tr>
+<td>Pasek boczny, prezentacja</td>
+<td>Open in New Window, New Presentation, Rename, Delete</td>
+</tr>
+</tbody>
+</table>
+<p>Komórki nie mają menu podręcznego podczas wpisywania formuły; nie ma go też pusta linia formuły ani linia w trakcie edycji. Strona prezentacji i jej obiekty nie mają menu podręcznego.</p>
+<h2 id="sheets"><a name="sheets"></a>Okna dialogowe</h2>
+<p>Te okna dialogowe otwierają się nad oknem modelu. W każdym naciśnij Return, żeby wybrać przycisk domyślny, i Esc, żeby anulować.</p>
+<table>
+<thead>
+<tr>
+<th>Okno dialogowe</th>
+<th>Otwiera je</th>
+<th>Zobacz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Create Items</td>
+<td>Create &gt; Items…</td>
+<td><a href="03-data.html#adding-items">Dodawanie elementów</a></td>
+</tr>
+<tr>
+<td>Add Group Summary</td>
+<td>Worksheet &gt; Add Group Summary…</td>
+<td><a href="03-data.html#group-summaries">Podsumowania grup</a></td>
+</tr>
+<tr>
+<td>Clear</td>
+<td>Edit &gt; Clear…</td>
+<td><a href="03-data.html#clearing-cells">Czyszczenie komórek</a></td>
+</tr>
+<tr>
+<td>Paste Special</td>
+<td>Edit &gt; Paste Special…</td>
+<td><a href="03-data.html#paste-special">Paste Special</a></td>
+</tr>
+<tr>
+<td>Data Fill</td>
+<td>Worksheet &gt; Data Fill…</td>
+<td><a href="03-data.html#data-fill">Data Fill</a></td>
+</tr>
+<tr>
+<td>Sort Items</td>
+<td>Worksheet &gt; Sort Items…</td>
+<td><a href="03-data.html#sorting-items">Sortowanie elementów</a></td>
+</tr>
+<tr>
+<td>Formats (tylko Done, bez Cancel)</td>
+<td>Worksheet &gt; Edit Formats…</td>
+<td><a href="07-formats-and-styles.html#format-codes">Kody formatów</a></td>
+</tr>
+<tr>
+<td>Functions</td>
+<td>Functions… na pasku formuły, podczas wpisywania formuły</td>
+<td><a href="05-functions.html#using-functions">Używanie funkcji</a></td>
+</tr>
+<tr>
+<td>Import Text</td>
+<td>File &gt; Import Text…</td>
+<td><a href="13-files.html#importing-text">Import tekstu</a></td>
+</tr>
+<tr>
+<td>Export Text</td>
+<td>File &gt; Export Text…</td>
+<td><a href="13-files.html#exporting-text">Eksport tekstu</a></td>
+</tr>
+<tr>
+<td>Add Hotview, Add Chart</td>
+<td>Create &gt; Hotview, Create &gt; Chart, gdy model ma prezentacje</td>
+<td><a href="08-presentations.html#hotviews">Hotviewy</a></td>
+</tr>
+<tr>
+<td>Paste Special (prezentacja)</td>
+<td>Edit &gt; Paste Special… w prezentacji</td>
+<td><a href="08-presentations.html#arranging-objects">Zaznaczanie i układanie obiektów</a></td>
+</tr>
+</tbody>
+</table>
+<p>Page Setup i Print używają paneli systemu; zobacz <a href="09-printing.html">Drukowanie</a>.</p>
+<h3 id="functions-sheet"><a name="functions-sheet"></a>Functions</h3>
+<p>Okno dialogowe Functions wymienia wszystkie funkcje z ich sygnaturami i kategoriami. Wpisz część nazwy w polu Search, żeby zawęzić listę. Zaznacz funkcję, żeby przeczytać jej opis pod listą, a potem kliknij Insert, naciśnij Return albo kliknij funkcję dwukrotnie. Formuła dostaje nazwę funkcji z symbolami zastępczymi jej argumentów; pierwszy z nich jest zaznaczony, więc możesz od razu wpisać w jego miejsce.</p>
+<h2 id="functions-reference-window"><a name="functions-reference-window"></a>Functions Reference</h2>
+<p>Wybierz Help &gt; Functions Reference, żeby otworzyć okno ze wszystkimi funkcjami. Zaznacz All Functions albo kategorię po lewej i wpisz część nazwy w polu Search na pasku narzędzi okna, żeby zawęzić listę. Zaznacz funkcję, żeby zobaczyć po prawej jej sygnaturę, kategorię i opis. Gdy żadna funkcja nie pasuje, lista pokazuje No functions match the search.</p>
+<h2 id="about-window"><a name="about-window"></a>About Myriorama</h2>
+<p>Wybierz Myriorama &gt; About Myriorama, żeby zobaczyć wersję. Naciśnij Esc, kliknij przycisk zamykania albo kliknij inne okno programu Myriorama, żeby zamknąć to okno.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="10-menus.html"><span>Poprzedni</span> Menu</a>
+<a class="next" rel="next" href="12-settings.html"><span>Następny</span> Ustawienia</a>
+</nav>
+</main>
+</body>
+</html>

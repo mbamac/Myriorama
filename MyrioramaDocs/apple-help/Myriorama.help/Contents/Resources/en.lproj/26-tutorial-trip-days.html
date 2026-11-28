@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Trip 2: Adding days</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-trip-days"><a name="tutorial-trip-days"></a>Trip 2: Adding days</h1>
+<p>In this lesson the trip gets two more days, a daily total, and a running total of what you spent so far. Start with the model Trip from <a href="25-tutorial-trip-import.html">Importing a CSV file</a>: five days, from 5/4/26 to 5/8/26, in the rows, and Hotel, Meals, Transport, and Museums in the columns.</p>
+<p><strong>Note:</strong> This tutorial assumes the United States date order, month first, as set in System Settings &gt; General &gt; Language &amp; Region. In a region that writes the day first, the dates you enter and the names Data Fill gives differ from those shown here.</p>
+<h2 id="trip-add-days"><a name="trip-add-days"></a>Add two days</h2>
+<p>New items continue the series of the selected name, but a date isn’t a series Myriorama knows: after <code>5/8/26</code> it adds <code>5/8/27</code>, the next number at the end. Data Fill then gives the new items the right dates.</p>
+<ol>
+<li>Click the row name 5/8/26.</li>
+<li>Choose Create &gt; Items…, replace the number in Number of items to create with <code>2</code>, and click Create. Two rows, 5/8/27 and 5/8/28, appear below 5/8/26, and they are selected.</li>
+<li>Choose Edit &gt; Select Item Names, so that Data Fill fills the names, not the cells.</li>
+<li>Choose Worksheet &gt; Data Fill….</li>
+<li>Enter <code>5/9/26</code> in Start and <code>1</code> in Step, and choose By days for Step type.</li>
+<li>Click the Fill button.</li>
+</ol>
+<p>The new rows now read 5/9/2026 and 5/10/2026.</p>
+<h2 id="trip-new-costs"><a name="trip-new-costs"></a>Enter the costs of the new days</h2>
+<ol>
+<li>Click the cell where 5/9/2026 and Meals meet, and type <code>35</code>. Press Tab twice, type <code>20</code>, and press Return.</li>
+<li>Click the cell where 5/10/2026 and Meals meet, and type <code>25</code>. Press Tab, type <code>40</code>, and press Return.</li>
+</ol>
+<p>On 5/9/2026 you spent 35 on meals and 20 on museums; on 5/10/2026, 25 on meals and 40 on transport.</p>
+<h2 id="trip-daily-total"><a name="trip-daily-total"></a>Add a daily total</h2>
+<p>A formula with a range adds up the expenses of each day.</p>
+<ol>
+<li>Click the column name Museums and press Return. A new column appears after Museums, with its name selected.</li>
+<li>Type <code>Total</code> and press Return.</li>
+<li>Type <code>=</code>. A new line opens in the formula pane and reads <code>Total = </code>.</li>
+<li>Type <code>SUM(Hotel .. Museums)</code> and press Return.</li>
+</ol>
+<p>Two periods join the first and the last item of a range. The Total column shows 230, 215, 235, 185, 90, 55, and 65.</p>
+<h2 id="trip-running-total"><a name="trip-running-total"></a>Add a running total</h2>
+<p>A running total adds each day’s total to the running total of the day before. Positions in brackets, such as <code>[PREV]</code>, name items by their place in a category.</p>
+<ol>
+<li>Click the column name Total and press Return.</li>
+<li>Type <code>Running</code> and press Return.</li>
+<li>Click the empty last line of the formula pane.</li>
+<li>Type <code>Running:Day[THIS] = Running:Day[PREV] + Total:Day[THIS]</code> and press Return.</li>
+</ol>
+<p><code>Day[THIS]</code> is the day of the cell being calculated, and <code>Day[PREV]</code> the day before it. The first day has no day before it, so its running total is its own total. The Running column shows 230, 445, 680, 865, 955, 1010, and 1075: the whole trip cost 1075.</p>
+<p>The model now has seven days with their totals. In the next lesson, <a href="27-tutorial-trip-budget.html">A budget on another worksheet</a>, you compare the costs with a plan.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="25-tutorial-trip-import.html"><span>Previous</span> Trip 1: Importing a CSV file</a>
+<a class="next" rel="next" href="27-tutorial-trip-budget.html"><span>Next</span> Trip 3: A budget on another worksheet</a>
+</nav>
+</main>
+</body>
+</html>

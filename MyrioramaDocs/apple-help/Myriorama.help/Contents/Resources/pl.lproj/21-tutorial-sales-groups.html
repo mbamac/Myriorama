@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sprzedaż 3: Grupy i podsumowania</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Pomoc Myriorama</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-groups"><a name="tutorial-sales-groups"></a>Sprzedaż 3: Grupy i podsumowania</h1>
+<p>W tej lekcji grupujesz cztery kwartały w rok, dodajesz sumę roczną i decydujesz, która formuła oblicza komórkę, gdy chcą ją obliczać dwie formuły. Zacznij od modelu Sprzedaż z lekcji <a href="20-tutorial-sales-formulas.html">Formuły na elementach</a>.</p>
+<h2 id="sales-group-year"><a name="sales-group-year"></a>Zgrupuj kwartały</h2>
+<p><strong>Uwaga:</strong> Jeśli ustawienie Automatic group summary w Myriorama &gt; Settings… ma wartość inną niż None, przed rozpoczęciem ustaw je na None albo, jeśli ma wartość Total, pomiń kroki 4 i 5.</p>
+<ol>
+<li>Kliknij nazwę kolumny K1, a potem kliknij z klawiszem Shift nazwę kolumny K4. Cztery kolumny zostają zaznaczone.</li>
+<li>Wybierz polecenie Create &gt; Item Group. Nad czterema kolumnami pojawia się nazwa nowej grupy, zaznaczona do wpisania.</li>
+<li>Wpisz <code>Rok</code> i naciśnij Return.</li>
+<li>Wybierz polecenie Worksheet &gt; Add Group Summary….</li>
+<li>Sprawdź, czy Summary ma wartość Total, i kliknij Add.</li>
+</ol>
+<p>Za kolumną K4 pojawia się nowa kolumna Total, a panel formuł ma drugą formułę: <code>Rok.Total = GROUPSUM(Rok)</code>.</p>
+<h2 id="sales-read-totals"><a name="sales-read-totals"></a>Odczytaj sumy</h2>
+<p>Kolumna Total sumuje cztery kwartały w każdym wierszu. W tabeli poniżej komórki Total każdego produktu są zestawione obok siebie:</p>
+<table>
+<thead>
+<tr>
+<th>Produkt</th>
+<th style="text-align:right">Sztuki</th>
+<th style="text-align:right">Cena</th>
+<th style="text-align:right">Przychód</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kawa</td>
+<td style="text-align:right">5150</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">23175</td>
+</tr>
+<tr>
+<td>Herbata</td>
+<td style="text-align:right">3410</td>
+<td style="text-align:right">12,8</td>
+<td style="text-align:right">10912</td>
+</tr>
+<tr>
+<td>Kakao</td>
+<td style="text-align:right">1910</td>
+<td style="text-align:right">15,2</td>
+<td style="text-align:right">7258</td>
+</tr>
+</tbody>
+</table>
+<p>Sztuki i przychód się zgadzają, ale suma czterech cen nic nie znaczy. Poprawisz to w następnej sekcji.</p>
+<p>Suma przychodu się zgadza, bo komórki, w których spotykają się Przychód i Total, obliczają dwie formuły: <code>Przychód = Sztuki * Cena</code> (linia 1) i <code>Rok.Total = GROUPSUM(Rok)</code> (linia 2). Gdy formuły się nakładają, wygrywa ta o wyższym numerze linii, więc te komórki sumują przychód z kwartałów.</p>
+<h2 id="sales-average-price"><a name="sales-average-price"></a>Oblicz średnią cenę</h2>
+<p>Roczna cena produktu to jego przychód podzielony przez liczbę sztuk. Mówi o tym formuła dla komórek Cena w kolumnie Total.</p>
+<ol>
+<li>Kliknij pustą ostatnią linię panelu formuł.</li>
+<li>Wpisz <code>Cena:Total = Przychód / Sztuki</code> i naciśnij Return.</li>
+</ol>
+<p>Dwukropek łączy nazwy z różnych kategorii, więc <code>Cena:Total</code> oznacza komórki, w których spotykają się Cena i Total. Nowa formuła ma linię 3, więc w tych komórkach wygrywa z linią 2. Kolumna Total pokazuje teraz ceny 4,5; 3,2 i 3,8.</p>
+<h2 id="sales-overlap"><a name="sales-overlap"></a>Zobacz nakładanie się formuł</h2>
+<p>Gdy formuły się nakładają, mówią o tym ich linie.</p>
+<ol>
+<li>Spójrz na panel formuł: linia 1 mówi Overlapped by formula 2, linia 2 mówi Overlaps formula 1 i Overlapped by formula 3, a linia 3 mówi Overlaps formula 2.</li>
+<li>Kliknij linię 3, żeby ją zaznaczyć, a potem kliknij Formula Overlap na pasku stanu.</li>
+</ol>
+<p>Okno wyskakujące wymienia linię 3 i formuły, które mają z nią wspólne komórki. Przeciągnięcie uchwytu linii 3 w górę lub w dół zmieniłoby jej priorytet; naciśnij Esc, żeby zamknąć okno wyskakujące bez zmian.</p>
+<h2 id="sales-collapse"><a name="sales-collapse"></a>Zwiń rok</h2>
+<p>Grupę z podsumowaniem można pokazać jako samo podsumowanie.</p>
+<ol>
+<li>Kliknij nazwę kolumny Rok.</li>
+<li>Wybierz polecenie Worksheet &gt; Collapse Group. Pod nazwą Rok zostaje tylko kolumna Total, a znacznik pokazuje, że grupa jest zwinięta.</li>
+<li>Wybierz polecenie Worksheet &gt; Expand Group.</li>
+</ol>
+<p>Kwartały wracają.</p>
+<p>Model ma teraz sumy roczne. W następnej lekcji, <a href="22-tutorial-sales-views.html">Widoki i przestawianie</a>, tworzysz drugi widok tych samych danych.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="20-tutorial-sales-formulas.html"><span>Poprzedni</span> Sprzedaż 2: Formuły na elementach</a>
+<a class="next" rel="next" href="22-tutorial-sales-views.html"><span>Następny</span> Sprzedaż 4: Widoki i przestawianie</a>
+</nav>
+</main>
+</body>
+</html>

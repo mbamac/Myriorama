@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="anchors">
+<title>Sales 5: A presentation with a chart</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="help">
+<header class="top">
+<a class="home" href="index.html">Myriorama Help</a>
+</header>
+<main>
+<article>
+<!--
+Myriorama
+Copyright © 2026 Maciej Bartosiak
+SPDX-License-Identifier: GPL-3.0-or-later
+-->
+<h1 id="tutorial-sales-presentation"><a name="tutorial-sales-presentation"></a>Sales 5: A presentation with a chart</h1>
+<p>A presentation puts live charts, tables, and text on pages that you can print. In this lesson you make a one-page report with a chart of the revenue, a table, and a title. Start with the model Sales from <a href="22-tutorial-sales-views.html">Views and pivoting</a>, with the view Revenue shown.</p>
+<h2 id="sales-create-chart"><a name="sales-create-chart"></a>Create a chart</h2>
+<p>A chart draws the selected cells of a view: each row becomes a series.</p>
+<ol>
+<li>Make sure the pop-up menu next to the tile Measure reads Revenue.</li>
+<li>Click the cell where Cocoa and Q1 meet, then Shift-click the cell where Tea and Q4 meet. 12 cells are selected: three products by four quarters.</li>
+<li>Choose Create &gt; Chart.</li>
+</ol>
+<p>The model had no presentation yet, so Myriorama creates one, Presentation1, and shows it in the window. The chart is a bar chart titled Revenue, after its view, with one series for each product and the quarters along the bottom. It’s selected, at the top-left corner of the page, and the Presentations section of the sidebar lists Presentation1.</p>
+<h2 id="sales-move-chart"><a name="sales-move-chart"></a>Make room at the top</h2>
+<p>Move the chart down to leave room for a title above it.</p>
+<ol>
+<li>With the chart selected, press Shift-Down Arrow six times. Each press moves the chart 10 points down.</li>
+</ol>
+<h2 id="sales-name-presentation"><a name="sales-name-presentation"></a>Name the presentation</h2>
+<ol>
+<li>In the sidebar, select Presentation1 and press Return. A field for the name opens.</li>
+<li>Press Command-A, type <code>Report</code>, and press Return.</li>
+</ol>
+<p>The Presentations section of the sidebar now lists Report.</p>
+<h2 id="sales-chart-title"><a name="sales-chart-title"></a>Change the chart title</h2>
+<ol>
+<li>Click the chart to select it, then press Return. A field with the title Revenue opens in the chart.</li>
+<li>Press Command-A, type <code>Revenue by quarter</code>, and press Return.</li>
+</ol>
+<p>The chart now shows the title Revenue by quarter.</p>
+<h2 id="sales-chart-type"><a name="sales-chart-type"></a>Change the chart type</h2>
+<ol>
+<li>With the chart selected, choose View &gt; Show Inspector if the inspector isn’t shown.</li>
+<li>Click Chart at the top of the inspector.</li>
+<li>In Type, click Line. The chart now draws one line for each product.</li>
+<li>In Type, click Bar.</li>
+</ol>
+<p>The chart shows bars again.</p>
+<h2 id="sales-hotview"><a name="sales-hotview"></a>Add a table</h2>
+<p>A hotview shows a view, or a part of it, in a presentation, and changes when the data changes.</p>
+<ol>
+<li>In the sidebar, click Revenue under Sales.</li>
+<li>Click the empty box at the top-left corner of the table. All cells are selected.</li>
+<li>Choose Create &gt; Hotview.</li>
+<li>In the Add Hotview sheet, choose Report in Add to, and click Add. The window shows the presentation Report again, with the hotview selected at the top-left corner of the page, on top of the chart.</li>
+<li>Drag the hotview to an empty part of the page, below the chart.</li>
+</ol>
+<p>The page now has the chart and, below it, the table of revenue.</p>
+<h2 id="sales-text-block"><a name="sales-text-block"></a>Add a title text block</h2>
+<ol>
+<li>Click Text Block in the toolbar.</li>
+<li>Drag across the empty space above the chart to draw a wide block.</li>
+<li>Type <code>Sales report</code> and click an empty part of the page.</li>
+</ol>
+<p>The page shows the text Sales report above the chart.</p>
+<h2 id="sales-live"><a name="sales-live"></a>See the presentation follow the data</h2>
+<p>Charts and hotviews show the current data of their view.</p>
+<ol>
+<li>In the sidebar, click By product under Sales.</li>
+<li>Click the cell where Coffee, Units, and Q1 meet, type <code>1300</code>, and press Return. The Coffee revenue in Q1 becomes 5850.</li>
+<li>In the sidebar, click Report.</li>
+</ol>
+<p>In the Coffee series of the chart, the Q1 bar is now higher, and the hotview shows 5850.</p>
+<p>The report is ready. In the next lesson, <a href="24-tutorial-sales-printing.html">Printing a report</a>, you print the view and the presentation.</p>
+</article>
+<nav class="pager">
+<a class="prev" rel="prev" href="22-tutorial-sales-views.html"><span>Previous</span> Sales 4: Views and pivoting</a>
+<a class="next" rel="next" href="24-tutorial-sales-printing.html"><span>Next</span> Sales 6: Printing a report</a>
+</nav>
+</main>
+</body>
+</html>
